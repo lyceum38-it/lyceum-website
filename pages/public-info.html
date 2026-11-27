@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="uk" data-i18n-title-key="page_title_public">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Публічна інформація — Ліцей №38 імені Івана Павловського м. Полтава</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-brands/css/uicons-brands.css">
+    <link href="../css/fonts.css" rel="stylesheet">
+    <link href="../css/portal-theme.css" rel="stylesheet">
+    <script>try{if(localStorage.getItem('l38-a11y')==='1')document.documentElement.classList.add('a11y');if(localStorage.getItem('l38-lang')==='en')document.documentElement.lang='en';}catch(e){}</script>
+    <style>
+        .topbar-search input,
+        .topbar-lang,
+        .topbar-lang a {
+            clip-path: none;
+            border-radius: 999px;
+        }
+        .portal-subpage-header {
+            background: transparent;
+            clip-path: none;
+            box-shadow: none;
+            border: none;
+            border-bottom: 1px solid var(--border-light);
+            padding: 8px 0 20px;
+            margin: 0 24px 28px;
+        }
+        .pub-law-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: var(--primary-blue-light);
+            color: var(--primary-blue-dark);
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .pub-law-pill:hover {
+            background: var(--primary-blue);
+            color: #ffffff;
+        }
+        .pub-law-pill:focus-visible {
+            outline: 2px solid var(--primary-blue);
+            outline-offset: 2px;
+        }
+        .pub-stat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px 28px;
+        }
+        .pub-stat-item {
+            padding-top: 16px;
+            border-top: 1px solid var(--border-light);
+        }
+        .pub-stat-item h3 {
+            font-size: 0.94rem;
+            font-weight: 700;
+            color: var(--text-navy);
+            margin: 0 0 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .pub-stat-item h3 i {
+            color: var(--primary-blue);
+        }
+        .pub-stat-item p {
+            font-size: 0.86rem;
+            color: #334155;
+            margin: 0;
+            line-height: 1.6;
+        }
+        .pub-stat-item a {
+            color: var(--primary-blue);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .pub-stat-item a:hover {
+            text-decoration: underline;
+        }
+        .pub-section {
+            margin-bottom: 36px;
+        }
+        .pub-section--divided {
+            padding-top: 28px;
+            border-top: 1px solid var(--border-light);
+        }
+        .pub-docs-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+        .pub-docs-3 .doc-download-card {
+            clip-path: none;
+            border-radius: 4px;
+            background: #ffffff;
+        }
+        .pub-docs-3 .doc-download-card:focus-visible,
+        .pub-list-item:focus-visible,
+        .pub-link:focus-visible {
+            outline: 2px solid var(--primary-blue);
+            outline-offset: 2px;
+        }
+        .pub-docs-3 .doc-info-meta,
+        .pub-list-item .doc-info-meta {
+            color: #475569;
+        }
+        .pub-docs-3 .doc-icon-box {
+            clip-path: none;
+            border-radius: 4px;
+        }
+        .pub-list-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+        }
+        .pub-list-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 16px 0;
+            border-top: 1px solid var(--border-light);
+            text-decoration: none;
+            color: inherit;
+        }
+        .pub-list-item:hover .doc-info-title {
+            color: var(--primary-blue);
+        }
+        .pub-list-item .doc-icon-box {
+            clip-path: none;
+            border-radius: 999px;
+        }
+        .pub-table-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--border-light);
+            border-radius: 4px;
+            clip-path: none;
+            background: #ffffff;
+        }
+        .pub-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+            color: #334155;
+            background: #ffffff;
+        }
+        .pub-table th,
+        .pub-table td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .pub-table thead th {
+            background: #f8fafc;
+            color: var(--text-navy);
+            font-weight: 700;
+            font-size: 0.84rem;
+        }
+        .pub-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        .pub-table tbody tr:hover {
+            background: #f8fafc;
+        }
+        .pub-id {
+            font-variant-numeric: tabular-nums;
+            font-weight: 600;
+            color: var(--text-navy);
+            white-space: nowrap;
+        }
+        .pub-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--primary-blue);
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .pub-link:hover {
+            color: var(--primary-blue-dark);
+            text-decoration: underline;
+        }
+        .pub-info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+        .pub-info-box {
+            background: #ffffff;
+            padding: 22px 24px;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            clip-path: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+        }
+        .pub-info-box h3 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin: 0 0 8px;
+            color: var(--text-navy);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .pub-info-box h3 i {
+            color: var(--primary-blue);
+        }
+        .pub-info-box p {
+            font-size: 0.88rem;
+            color: #334155;
+            margin: 0;
+            line-height: 1.55;
+        }
+        .pub-info-pill {
+            display: inline-flex;
+            align-self: flex-start;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: var(--primary-blue-light);
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--primary-blue-dark);
+            font-variant-numeric: tabular-nums;
+        }
+        @media (max-width: 1024px) {
+            .pub-docs-3,
+            .pub-info-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        @media (max-width: 720px) {
+            .pub-docs-3,
+            .pub-list-2,
+            .pub-stat-grid,
+            .pub-info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="portal-layout">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="side" id="side" aria-label="Меню сайту">
+        <a href="../index.html" class="side__brand">
+            <img src="../images/logo_school_38.svg" alt="Емблема Ліцею №38" width="76" height="76">
+            <b data-i18n="brand_name">Ліцей №38</b>
+            <span data-i18n="brand_sub">імені Івана Павловського</span>
+            <small data-i18n="brand_city">м. Полтава</small>
+        </a>
+        <nav class="side__nav">
+            <a href="../index.html"><i class="fi fi-rr-home"></i><span data-i18n="nav_home">Головна</span></a>
+            <a href="about.html"><i class="fi fi-rr-bank"></i><span data-i18n="nav_about">Про ліцей</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+            <a href="education.html"><i class="fi fi-rr-book-open-cover"></i><span data-i18n="nav_education">Освітній процес</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+            <a href="students.html"><i class="fi fi-rr-graduation-cap"></i><span data-i18n="nav_students">Учням</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+            <a href="admissions.html"><i class="fi fi-rr-users-alt"></i><span data-i18n="nav_admissions">Батькам</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+            <a href="../index.html#news"><i class="fi fi-rr-newspaper"></i><span data-i18n="nav_news">Новини</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+            <a href="public-info.html" class="is-active" aria-current="page"><i class="fi fi-rr-document"></i><span data-i18n="nav_public_info">Публічна інформація</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+            <a href="contacts.html"><i class="fi fi-rr-comment-alt"></i><span data-i18n="nav_contacts">Контакти</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+        </nav>
+        <div class="side__foot">
+            <p class="side__quote" data-i18n="sidebar_quote">Освіта — це свобода вибору і можливість змінити світ.</p>
+            <div class="side__soc">
+                <a href="https://www.facebook.com/profile.php?id=61566362163102" target="_blank" rel="noopener" aria-label="Facebook"><i class="fi fi-brands-facebook"></i></a>
+                <a href="https://www.youtube.com/@poltavaschool38" target="_blank" rel="noopener" aria-label="YouTube"><i class="fi fi-brands-youtube"></i></a>
+                <a href="mailto:poltava.school38@gmail.com" aria-label="Email"><i class="fi fi-rr-envelope"></i></a>
+            </div>
+        </div>
+    </aside>
+    <div class="scrim" id="scrim" hidden></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="portal-main">
+
+        <header class="portal-topbar">
+            <button class="topbar-menu-toggle" id="menuToggle" aria-label="Відкрити меню" aria-expanded="false" aria-controls="side">
+                <i class="fi fi-rr-menu-burger"></i>
+            </button>
+            <div class="topbar-search">
+                <i class="fi fi-rr-search"></i>
+                <input type="search" placeholder="Пошук..." aria-label="Пошук по сайту" data-i18n-placeholder="search_placeholder">
+            </div>
+            <div class="topbar-lang">
+                <a href="#" class="active" data-lang-switch="uk" aria-label="Українська версія">UA</a>
+                <span style="color: #cbd5e1;">|</span>
+                <a href="#" data-lang-switch="en" aria-label="English version">EN</a>
+            </div>
+            <button type="button" class="top__a11y-btn" id="a11yBtn" aria-pressed="false" title="Версія для людей з порушенням зору" aria-label="Збільшити шрифт і контраст" data-i18n-title="a11y_title" data-i18n-aria="a11y_aria"><i class="fi fi-rr-eye"></i></button>
+        </header>
+
+        <section class="portal-subpage-header">
+            <nav class="portal-breadcrumbs">
+                <a href="../index.html">Головна</a>
+                <span>/</span>
+                <span>Публічна інформація</span>
+            </nav>
+            <h1 class="subpage-title">Прозорість та інформаційна відкритість</h1>
+            <a href="https://zakon.rada.gov.ua/laws/show/2145-19#Text" target="_blank" rel="noopener" class="pub-law-pill">
+                <i class="fi fi-rr-scale"></i> Стаття 30 Закону України «Про освіту» (№ 2145-VIII)
+            </a>
+        </section>
+
+        <div class="portal-content-wrap">
+
+            <!-- Official Documents Folders Grid (3x4 = 12 items, crisp rectangles) -->
+            <section class="pub-section">
+                <div class="card-heading-group">
+                    <h2 class="card-main-title"><i class="fi fi-rr-folder-open"></i> Офіційні документи та звіти</h2>
+                </div>
+
+                <div class="pub-docs-3">
+                    <a href="https://drive.google.com/drive/folders/1W15YdcKuYPWiDT8ZuIuxLTejAlcHZt5v?usp=sharing" target="_blank" rel="noopener" class="doc-download-card">
+                        <div class="doc-icon-box"><i class="fi fi-rr-file-invoice"></i></div>
+                        <div>
+                            <div class="doc-info-title">Установчі документи (Статут, ліцензії)</div>
+                            <div class="doc-info-meta">Статут ліцею, ліцензії на освітню діяльність</div>
+                        </div>
+                    </a>
+
+                    <a href="https://docs.google.com/presentation/d/1TbB6l9UzW--2yyjsCSnbjKzf0T0jtwma/edit?usp=sharing&ouid=114517100879949554042&rtpof=true&sd=true" target="_blank" rel="noopener" class="doc-download-card">
+                        <div class="doc-icon-box"><i class="fi fi-rr-sitemap"></i></div>
+                        <div>
+                            <div class="doc-info-title">Структура та органи управління</div>
+                            <div class="doc-info-meta">Схема управління та органи самоврядування закладу</div>
+                        </div>
+                    </a>
+
+                    <a href="about.html#moSection" class="doc-download-card">
+                        <div class="doc-icon-box"><i class="fi fi-rr-users-alt"></i></div>
+                        <div>
+                            <div class="doc-info-title">Кадровий склад закладу</div>
+                            <div class="doc-info-meta">Педагогічний колектив згідно з ліцензійними умовами</div>
+                        </div>
+                    </a>
+
+                    <a href="education.html" class="doc-download-card">
+                        <div class="doc-icon-box"><i class="fi fi-rr-book-open-cover"></i></div>
+                        <div>
+                            <div class="doc-info-title">Освітні програми</div>
+                            <div class="doc-info-meta">Освітні програми та перелік освітніх компонентів</div>
+                        </div>
+                    </a>
+
+                    <a href="https://drive.google.com/file/d/1gVOiwRNhdzq9VMVZH5KWN_WIGmvUu2co/view?usp=sharing" target="_blank" rel="noopener" class="doc-download-card">
+                        <div class="doc-icon-box"><i class="fi fi-rr-marker"></i></div>
+                        <div>
+                            <div class="doc-info-title">Територія обслуговування</div>
+                            <div class="doc-info-meta">Закріплена за ліцеєм територія мікрорайону</div>
+                        </div>
+                    </a>
+
+                    <a href="admissions.html" class="doc-download-card">
+                        <div class="doc-icon-box"><i class="fi fi-rr-backpack"></i></div>
+                        <div>
+                            <div class="doc-info-title">Правила прийому до закладу</div>
+                            <div class="doc-info-meta">Умови зарахування до 1-го та 10-го профільних класів</div>
+                        </div>
+                    </a>
+
+                    <a href="https://drive.google.com/file/d/1KmtzwEbVgvTSDKF9GVjWxeD5gfX9TAW6/view?usp=sharing" target="_blank" rel="noopener" class="doc-download-card">
+                        <div class="doc-icon-box"><i class="fi fi-rr-building"></i></div>
+                        <div>
+                            <div class="doc-info-title">Матеріально-технічна база</div>
+                            <div class="doc-info-meta">Інфраструктура, навчальні кабінети та обладнання</div>
+                        </div>
+                    </a>
+
+                    <a href="https://drive.google.com/drive/folders/1q-AxS4YK9RM0JhxNncR46MdFfKs-dXZQ?usp=sharing" target="_blank" rel="noopener" class="doc-download-card">
+                        <div class="doc-icon-box"><i class="fi fi-rr-document"></i></div>
+                        <div>
+                            <div class="doc-info-title">Річний звіт директора</div>
+                            <div class="doc-info-meta">Річний звіт про діяльність закладу освіти</div>
+                        </div>
+                    </a>
+
+                    <a href="https://drive.google.com/drive/folders/13ywtiVEyOg7Xp55JxBtjq2WyNe0uvZci?usp=sharing" target="_blank" rel="noopener" class="doc-download-card">
+                        <div class="doc-icon-box"><i class="fi fi-rr-chart-line-up"></i></div>
+                        <div>
+                            <div class="doc-info-title">Результати моніторингу</div>
+                            <div class="doc-info-meta">Результати моніторингу якості освіти</div>
+                        </div>
+                    </a>
+
+                    <a href="https://drive.google.com/drive/folders/1swSxTrAwmhJHzFjC5oQmWbixKk5VTQ-v?usp=sharing" target="_blank" rel="noopener" class="doc-download-card">
+                        <div class="doc-icon-box"><i class="fi fi-rr-book-alt"></i></div>
+                        <div>
+                            <div class="doc-info-title">Забезпечення підручниками</div>
+                            <div class="doc-info-meta">Перелік електронних та друкованих підручників</div>
+                        </div>
+                    </a>
+
+                    <a href="https://drive.google.com/file/d/1ETd0Nt_iHvCq8ouPOzJ6FCdwwDEF3YLf/view?usp=sharing" target="_blank" rel="noopener" class="doc-download-card">
+                        <div class="doc-icon-box"><i class="fi fi-rr-shield-check"></i></div>
+                        <div>
+                            <div class="doc-info-title">Правила доступу і поведінки</div>
+                            <div class="doc-info-meta">Правила поведінки здобувачів, доступу і перебування</div>
+                        </div>
+                    </a>
+
+                    <a href="https://drive.google.com/drive/folders/1cOtL4XhBX5EIkLjsMNLSmwAfQ_TVq-8-?usp=sharing" target="_blank" rel="noopener" class="doc-download-card">
+                        <div class="doc-icon-box"><i class="fi fi-rr-coins"></i></div>
+                        <div>
+                            <div class="doc-info-title">Кошторис, фінанси та благодійна допомога</div>
+                            <div class="doc-info-meta">Надходження, використання коштів і благодійна допомога (ч. 3)</div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Statutory Disclosures (Art. 30 Part 2, 2x2 boxless hairline grid) -->
+            <section class="pub-section pub-section--divided">
+                <div class="card-heading-group">
+                    <h2 class="card-main-title"><i class="fi fi-rr-document"></i> Обов'язкові відомості закладу (ст. 30 ч. 2)</h2>
+                </div>
+
+                <div class="pub-stat-grid">
+                    <div class="pub-stat-item">
+                        <h3><i class="fi fi-rr-graduation-cap"></i> Ліцензований обсяг та контингент учнів</h3>
+                        <p>
+                            Ліцензований обсяг відповідає проєктній потужності закладу. Фактична кількість здобувачів освіти 1–11 класів щороку оприлюднюється у річному звіті директора.
+                        </p>
+                    </div>
+
+                    <div class="pub-stat-item">
+                        <h3><i class="fi fi-rr-briefcase"></i> Вакантні посади та порядок конкурсу</h3>
+                        <p>
+                            Інформація про наявність вакантних посад, порядок і умови проведення конкурсу на їх заміщення публікується у разі відкриття вакансій. Звернення — через <a href="contacts.html">канцелярію ліцею</a>.
+                        </p>
+                    </div>
+
+                    <div class="pub-stat-item">
+                        <h3><i class="fi fi-rr-receipt"></i> Додаткові освітні та інші послуги</h3>
+                        <p>
+                            Освітні послуги в межах державного стандарту загальної середньої освіти надаються безоплатно. Платні додаткові освітні послуги закладом не надаються.
+                        </p>
+                    </div>
+
+                    <div class="pub-stat-item">
+                        <h3><i class="fi fi-rr-book-open-cover"></i> Освітні компоненти та оцінювання</h3>
+                        <p>
+                            Перелік освітніх компонентів, профільних напрямів та критеріїв оцінювання навчальних досягнень оприлюднено в розділі <a href="education.html">Освітній процес</a>.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Public Participation & Integrity (boxless hairline list) -->
+            <section class="pub-section pub-section--divided">
+                <div class="card-heading-group">
+                    <h2 class="card-main-title"><i class="fi fi-rr-users-alt"></i> Громадські обговорення та доброчесність</h2>
+                </div>
+
+                <div class="pub-list-2">
+                    <a href="https://oblrada-pl.gov.ua/interview" target="_blank" rel="noopener" class="pub-list-item">
+                        <div class="doc-icon-box"><i class="fi fi-rr-comment-alt"></i></div>
+                        <div>
+                            <div class="doc-info-title">Громадські обговорення</div>
+                            <div class="doc-info-meta">Портал консультацій та опитувань Полтавської обласної ради</div>
+                        </div>
+                    </a>
+
+                    <a href="https://drive.google.com/drive/u/0/folders/1WfgUZC6vkn6HveMW-GVl1hb94lsqXYQ8" target="_blank" rel="noopener" class="pub-list-item">
+                        <div class="doc-icon-box"><i class="fi fi-rr-diploma"></i></div>
+                        <div>
+                            <div class="doc-info-title">Тиждень доброчесності</div>
+                            <div class="doc-info-meta">Матеріали та заходи з академічної доброчесності (Google Drive)</div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- State Procurement Justifications (Prozorro) Table -->
+            <section class="pub-section pub-section--divided">
+                <div class="card-heading-group">
+                    <h2 class="card-main-title"><i class="fi fi-rr-shopping-cart-check"></i> Державні закупівлі — Реєстр обґрунтувань</h2>
+                </div>
+
+                <div class="pub-table-wrap">
+                    <table class="pub-table">
+                        <thead>
+                            <tr>
+                                <th>Ідентифікатор закупівлі</th>
+                                <th>Предмет закупівлі</th>
+                                <th>Обґрунтування</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="pub-id">UA-2024-03-13-007315-a</td>
+                                <td>Ремонт вентиляції закладу</td>
+                                <td><a href="https://docs.google.com/document/d/1pgeHBxlwYyKWViKxaLmBmDO3CRA8Knqj/edit?usp=sharing" target="_blank" rel="noopener" class="pub-link"><i class="fi fi-rr-document"></i> Відкрити</a></td>
+                            </tr>
+                            <tr>
+                                <td class="pub-id">UA-2024-03-19-003467-a</td>
+                                <td>Портативна зарядна станція</td>
+                                <td><a href="https://docs.google.com/document/d/1eSvz-Xq9QXeyi5BSH0i-VGYqWOckc82a/edit?usp=sharing" target="_blank" rel="noopener" class="pub-link"><i class="fi fi-rr-document"></i> Відкрити</a></td>
+                            </tr>
+                            <tr>
+                                <td class="pub-id">UA-2024-04-27-005887-a</td>
+                                <td>Машини для обробки даних (комп'ютери)</td>
+                                <td><a href="https://docs.google.com/document/d/1NAJE7moD-5LpCdMmwC3318EnylFKQfvj/edit?usp=sharing" target="_blank" rel="noopener" class="pub-link"><i class="fi fi-rr-document"></i> Відкрити</a></td>
+                            </tr>
+                            <tr>
+                                <td class="pub-id">UA-2024-06-30-005521-a</td>
+                                <td>Капітальний ремонт сходової клітки</td>
+                                <td><a href="https://docs.google.com/document/d/1Fb0pYrFDjnYvNplaPR_stUKmUPcxiVSm/edit?usp=sharing" target="_blank" rel="noopener" class="pub-link"><i class="fi fi-rr-document"></i> Відкрити</a></td>
+                            </tr>
+                            <tr>
+                                <td class="pub-id">UA-2024-07-17-004318-a</td>
+                                <td>Ремонт санвузлів закладу освіти</td>
+                                <td><a href="https://docs.google.com/document/d/1RSjrh4KyKJ2ltWWdWGzFMKHt1uBzWcA4/edit?usp=sharing" target="_blank" rel="noopener" class="pub-link"><i class="fi fi-rr-document"></i> Відкрити</a></td>
+                            </tr>
+                            <tr>
+                                <td class="pub-id">UA-2024-08-06-007780-a</td>
+                                <td>Поточний ремонт навчальних кабінетів (каб. 60–62)</td>
+                                <td><a href="https://docs.google.com/document/d/14j6JYF_GYuYM90jyRe-MNbuZoiL_RYTz/edit?usp=sharing" target="_blank" rel="noopener" class="pub-link"><i class="fi fi-rr-document"></i> Відкрити</a></td>
+                            </tr>
+                            <tr>
+                                <td class="pub-id">UA-2024-08-19-005091-a</td>
+                                <td>Шкільні меблі для навчальних кабінетів</td>
+                                <td><a href="https://docs.google.com/document/d/1hZSNQWp-SijvjJrIPqYjoyUcn_RDKbbF/edit?usp=sharing" target="_blank" rel="noopener" class="pub-link"><i class="fi fi-rr-document"></i> Відкрити</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Safety & Inclusive Environment (softly rounded cards + oval pills) -->
+            <section class="pub-section pub-section--divided">
+                <div class="card-heading-group">
+                    <h2 class="card-main-title"><i class="fi fi-rr-heart"></i> Безпечне освітнє середовище та інклюзія</h2>
+                </div>
+                <div class="pub-info-grid">
+                    <div class="pub-info-box">
+                        <div>
+                            <h3><i class="fi fi-rr-shield-exclamation"></i> Протидія булінгу</h3>
+                            <p>
+                                Порядок реагування на випадки цькування, план заходів щодо запобігання та протидії насильству в ліцеї.
+                            </p>
+                        </div>
+                        <span class="pub-info-pill">Гаряча лінія: 116 111 / 1545</span>
+                    </div>
+
+                    <div class="pub-info-box">
+                        <div>
+                            <h3><i class="fi fi-rr-wheelchair"></i> Умови доступності</h3>
+                            <p>
+                                Вхід до будівлі обладнано пандусом з нормативним ухилом, дверні отвори забезпечують безперешкодний рух осіб на кріслах колісних.
+                            </p>
+                        </div>
+                        <span class="pub-info-pill">Доступно для маломобільних груп</span>
+                    </div>
+
+                    <div class="pub-info-box">
+                        <div>
+                            <h3><i class="fi fi-rr-comment-heart"></i> Мова освітнього процесу</h3>
+                            <p>
+                                Відповідно до ст. 7 Закону України «Про освіту», мовою освітнього процесу в Комунальному закладі «Полтавський ліцей №38» є державна українська мова.
+                            </p>
+                        </div>
+                        <span class="pub-info-pill">Ст. 7 Закону «Про освіту»</span>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <footer class="skyline-footer">
+            <div class="skyline-motto">Ліцей №38 — разом до успіху</div>
+            <img src="../images/poltava_skyline.svg" alt="Панорама Полтави" class="skyline-svg">
+        </footer>
+
+    </main>
+</div>
+
+<script>
+    const menuToggle = document.getElementById('menuToggle');
+    const side = document.getElementById('side');
+    const scrim = document.getElementById('scrim');
+    if (menuToggle && side) {
+        const toggleMenu = (open) => {
+            side.classList.toggle('is-open', open);
+            menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            if (scrim) scrim.hidden = !open;
+            document.body.style.overflow = open ? 'hidden' : '';
+        };
+        menuToggle.addEventListener('click', () => toggleMenu(!side.classList.contains('is-open')));
+        if (scrim) scrim.addEventListener('click', () => toggleMenu(false));
+        window.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleMenu(false); });
+        side.addEventListener('click', (e) => {
+            if (e.target.closest('a') && window.innerWidth <= 1060) toggleMenu(false);
+        });
+    }
+    const a11yBtn = document.getElementById('a11yBtn');
+    if (a11yBtn) {
+        const isA11y = document.documentElement.classList.contains('a11y');
+        a11yBtn.setAttribute('aria-pressed', isA11y ? 'true' : 'false');
+        a11yBtn.addEventListener('click', () => {
+            const on = document.documentElement.classList.toggle('a11y');
+            a11yBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+            try { localStorage.setItem('l38-a11y', on ? '1' : '0'); } catch (e) {}
+        });
+    }
+</script>
+<script src="../js/i18n.js" defer></script>
+<script src="../js/search.js" defer></script>
+</body>
+</html>

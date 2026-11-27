@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="uk" data-i18n-title-key="page_title_index">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ліцей №38 імені Івана Павловського — Полтава</title>
+<meta name="description" content="Ліцей №38 імені Івана Павловського Полтавської міської ради: новини, вступ, розклад дзвінків, освітній процес і контакти.">
+<meta name="theme-color" content="#eaf3fc">
+<link rel="icon" href="images/logo_school_38.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+<link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-brands/css/uicons-brands.css">
+<link href="css/fonts.css" rel="stylesheet">
+<link href="css/lyceum.css" rel="stylesheet">
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('l38-a11y')==='1')document.documentElement.classList.add('a11y');if(localStorage.getItem('l38-lang')==='en')document.documentElement.lang='en';}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip_to_content">Перейти до змісту</a>
+
+<!-- ================= SIDEBAR ================= -->
+<aside class="side" id="side" aria-label="Меню сайту">
+  <a href="index.html" class="side__brand">
+    <img src="images/logo_school_38.svg" alt="Емблема Ліцею №38" width="76" height="76">
+    <b data-i18n="brand_name">Ліцей №38</b>
+    <span data-i18n="brand_sub">імені Івана Павловського</span>
+    <small data-i18n="brand_city">м. Полтава</small>
+  </a>
+  <nav class="side__nav">
+    <a href="index.html" class="is-active" aria-current="page"><i class="fi fi-rr-home"></i><span data-i18n="nav_home">Головна</span></a>
+    <a href="pages/about.html"><i class="fi fi-rr-bank"></i><span data-i18n="nav_about">Про ліцей</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+    <a href="pages/education.html"><i class="fi fi-rr-book-open-cover"></i><span data-i18n="nav_education">Освітній процес</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+    <a href="pages/students.html"><i class="fi fi-rr-graduation-cap"></i><span data-i18n="nav_students">Учням</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+    <a href="pages/admissions.html"><i class="fi fi-rr-users-alt"></i><span data-i18n="nav_admissions">Батькам</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+    <a href="#news"><i class="fi fi-rr-newspaper"></i><span data-i18n="nav_news">Новини</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+    <a href="pages/public-info.html"><i class="fi fi-rr-document"></i><span data-i18n="nav_public_info">Публічна інформація</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+    <a href="pages/contacts.html"><i class="fi fi-rr-comment-alt"></i><span data-i18n="nav_contacts">Контакти</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+  </nav>
+  <div class="side__foot">
+    <p class="side__quote" data-i18n="sidebar_quote">Освіта — це свобода вибору і можливість змінити світ.</p>
+    <div class="side__soc">
+      <a href="https://www.facebook.com/profile.php?id=61566362163102" target="_blank" rel="noopener" aria-label="Facebook"><i class="fi fi-brands-facebook"></i></a>
+      <a href="https://www.youtube.com/@poltavaschool38" target="_blank" rel="noopener" aria-label="YouTube"><i class="fi fi-brands-youtube"></i></a>
+      <a href="mailto:poltava.school38@gmail.com" aria-label="Email"><i class="fi fi-rr-envelope"></i></a>
+    </div>
+  </div>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+
+<!-- ================= MAIN ================= -->
+<main class="main" id="main">
+
+  <!-- Зимові морозні гілочки на фоні (колихаються легенько за текстом) -->
+  <div class="leaves" aria-hidden="true">
+    <img src="images/leaves_soft.png" class="leaf leaf--top" alt="">
+    <img src="images/leaves_blur.png" class="leaf leaf--right" alt="">
+    <img src="images/leaves_soft.png" class="leaf leaf--mid" alt="">
+    <img src="images/leaves_soft.png" class="leaf leaf--bells" alt="">
+    <img src="images/leaves_blur.png" class="leaf leaf--foot" alt="">
+  </div>
+
+  <header class="top">
+    <button class="top__menu" id="menuBtn" aria-label="Відкрити меню" aria-expanded="false" aria-controls="side"><i class="fi fi-rr-menu-burger"></i></button>
+    <a href="index.html" class="top__brand"><img src="images/logo_school_38.svg" alt="" width="36" height="36"><b data-i18n="brand_name">Ліцей №38</b></a>
+    <form class="top__search" role="search" onsubmit="return false">
+      <i class="fi fi-rr-search"></i>
+      <input type="search" placeholder="Пошук..." aria-label="Пошук по сайту" data-i18n-placeholder="search_placeholder">
+    </form>
+    <div class="top__actions">
+      <div class="top__lang">
+        <a href="#" class="is-active" data-lang-switch="uk" aria-label="Українська версія">UA</a>
+        <span class="top__lang-sep">|</span>
+        <a href="#" data-lang-switch="en" aria-label="English version">EN</a>
+      </div>
+      <a href="#bells" class="top__bell-chip" id="topBellChip" aria-label="Перейти до розкладу дзвінків"><span class="top__bell-dot" id="topBellDot"></span><span id="topBellText" data-i18n="top_bells">Розклад</span></a>
+      <button type="button" class="top__a11y-btn" id="a11yBtn" aria-pressed="false" title="Версія для людей з порушенням зору" aria-label="Збільшити шрифт і контраст" data-i18n-title="a11y_title" data-i18n-aria="a11y_aria"><i class="fi fi-rr-eye"></i></button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Вітання">
+    <div class="hero__bg" aria-hidden="true">
+      <img class="hero__sky" src="images/hero_sky_flag.jpg" alt="">
+      <img class="hero__school" src="images/hero_school_winter.jpg" alt="Будівля Ліцею №38">
+      <img class="hero__flag" src="images/hero_flag.png" alt="">
+    </div>
+
+    <blockquote class="hero__quote reveal" style="--d:.4s">
+      <i class="fi fi-rr-sparkles"></i>
+      <div>
+        <span class="hero__quote-label" data-i18n="hero_mission_label">Місія ліцею</span>
+        <p data-i18n="hero_mission_text">«Успішна дитина — щаслива родина.»</p>
+      </div>
+    </blockquote>
+
+    <div class="hero__copy">
+      <p class="hero__eyebrow hero__line hero__line--sub" data-i18n="hero_eyebrow">Вас вітає</p>
+      <h1 class="hero__title" id="heroTitle" data-i18n-html="hero_title_html"><span class="hero__line">Ліцей №38</span><span class="hero__line">імені Івана</span><span class="hero__line">Павловського</span></h1>
+      <div class="hero__vision reveal" style="--d:.16s">
+        <i class="fi fi-rr-compass-alt" aria-hidden="true"></i>
+        <div>
+          <span class="hero__quote-label" data-i18n="hero_vision_label">Наша візія</span>
+          <p class="hero__lead" data-i18n="hero_lead">Ліцей успішних щасливих учнів, умотивованих кваліфікованих педагогів та відкритих до співпраці батьків.</p>
+        </div>
+      </div>
+    </div>
+
+    <figure class="emblem reveal" style="--d:.2s">
+      <span class="emblem__ring" aria-hidden="true"></span>
+      <span class="emblem__ring emblem__ring--2" aria-hidden="true"></span>
+      <img src="images/logo_school_38.svg" alt="Емблема ліцею: «Успішна дитина — щаслива родина!» #38">
+    </figure>
+  </section>
+
+  <!-- QUICK LINKS STRIP -->
+  <nav class="hero-strip reveal" aria-label="Швидкі переходи">
+    <a href="pages/public-info.html" class="hero-pill">
+      <span class="hero-pill__text" data-i18n="hero_btn_about">Публічна інформація</span>
+      <span class="hero-pill__icon" aria-hidden="true">
+        <i class="fi fi-rr-document"></i>
+      </span>
+    </a>
+    <a href="pages/admissions.html" class="hero-pill hero-pill--send">
+      <span class="hero-pill__text" data-i18n="hero_btn_admit">Вступ 2027</span>
+      <span class="hero-pill__icon" aria-hidden="true">
+        <svg viewBox="0 0 512.005 512.005" focusable="false"><path d="M511.658 51.675c2.496-11.619-8.895-21.416-20.007-17.176l-482 184a15 15 0 00-.054 28.006L145 298.8v164.713a15 15 0 0028.396 6.75l56.001-111.128 136.664 101.423c8.313 6.17 20.262 2.246 23.287-7.669C516.947 34.532 511.431 52.726 511.658 51.675zm-118.981 52.718L157.874 271.612 56.846 232.594zM175 296.245l204.668-145.757c-176.114 185.79-166.916 176.011-167.684 177.045-1.141 1.535 1.985-4.448-36.984 72.882zm191.858 127.546l-120.296-89.276 217.511-229.462z"/></svg>
+      </span>
+    </a>
+  </nav>
+
+  <!-- ================= FACEBOOK NEWS & COMMUNITY ================= -->
+  <section class="fb-news reveal" id="news" aria-label="Новини ліцею">
+    <div class="fb-news__layout">
+      <!-- Left: Facebook Page Plugin -->
+      <div class="fb-widget-card">
+        <div class="fb-widget-header">
+          <i class="fi fi-brands-facebook fb-icon"></i>
+          <h3 data-i18n="fb_widget_title">Офіційна стрічка Facebook</h3>
+        </div>
+        <!--
+          FACEBOOK PAGE PLUGIN
+          Official Facebook Page: https://www.facebook.com/profile.php?id=61566362163102
+        -->
+        <div class="fb-iframe-container has-frame" id="fbEmbed" data-fb-page="https://www.facebook.com/profile.php?id=61566362163102" data-fb-group="https://www.facebook.com/549811235813519/">
+          <iframe
+            src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fprofile.php%3Fid%3D61566362163102&tabs=timeline&width=500&height=600&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true&locale=uk_UA"
+            width="500"
+            height="600"
+            style="border:none;overflow:hidden;width:100%;height:600px;border-radius:0 0 16px 16px;"
+            scrolling="no"
+            frameborder="0"
+            allowfullscreen="true"
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+            loading="lazy"
+            title="Facebook стрічка Ліцею №38">
+          </iframe>
+          <div class="fb-fallback" id="fbFallback">
+            <i class="fi fi-brands-facebook fb-fallback__icon" aria-hidden="true"></i>
+            <h4 data-i18n="fb_fallback_title">Стрічка ліцею у Facebook</h4>
+            <p data-i18n="fb_fallback_desc">Фото, анонси та оголошення ліцейної спільноти публікуються у нашій Facebook-групі.</p>
+            <a href="https://www.facebook.com/profile.php?id=61566362163102" target="_blank" rel="noopener" class="btn btn--primary btn--sm"><span data-i18n="fb_fallback_btn">Відкрити у Facebook</span> <i class="fi fi-rr-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Community Card + Lyceum Space Gallery -->
+      <div class="fb-side-cards">
+        <!-- Community Connect Card -->
+        <div class="community-card">
+          <div class="community-card__body">
+            <h3 data-i18n="community_title">Приєднуйтесь до нашої спільноти</h3>
+            <div class="community-links">
+              <a href="https://www.facebook.com/profile.php?id=61566362163102" target="_blank" rel="noopener" class="comm-btn comm-btn--fb">
+                <i class="fi fi-brands-facebook"></i>
+                <div>
+                  <strong>Facebook</strong>
+                  <span data-i18n="comm_fb_sub">Офіційна сторінка</span>
+                </div>
+                <i class="fi fi-rr-arrow-small-right comm-arr"></i>
+              </a>
+              <a href="https://www.youtube.com/@poltavaschool38" target="_blank" rel="noopener" class="comm-btn comm-btn--yt">
+                <i class="fi fi-brands-youtube"></i>
+                <div>
+                  <strong>YouTube</strong>
+                  <span data-i18n="comm_yt_sub">Відеоархів & концерти</span>
+                </div>
+                <i class="fi fi-rr-arrow-small-right comm-arr"></i>
+              </a>
+              <a href="https://t.me/dlc_poltava" target="_blank" rel="noopener" class="comm-btn comm-btn--tg">
+                <i class="fi fi-brands-telegram"></i>
+                <div>
+                  <strong>Telegram DLC</strong>
+                  <span data-i18n="comm_tg_sub">Цифровий центр ліцею</span>
+                </div>
+                <i class="fi fi-rr-arrow-small-right comm-arr"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Embedded Lyceum Space with Photos -->
+        <div class="pinned-news space-embed" id="space" aria-labelledby="spaceTitle">
+          <div class="space-embed__head">
+            <h4 class="pinned-news__heading" id="spaceTitle"><i class="fi fi-rr-picture"></i> <span data-i18n="space_title">Простір ліцею</span></h4>
+            <a href="pages/about.html" class="more"><span data-i18n="space_more">Галерея</span> <i class="fi fi-rr-arrow-small-right"></i></a>
+          </div>
+          <div class="space-embed__grid">
+            <article class="card card--photo">
+              <div class="card__img"><img src="images/gallery/class_opt.jpg" alt="Сучасні класи" loading="lazy"></div>
+              <div class="card__body"><h3 data-i18n="space_card1">Сучасні класи</h3></div>
+            </article>
+            <article class="card card--photo">
+              <div class="card__img"><img src="images/gallery/equip_opt.jpg" alt="Нове обладнання" loading="lazy"></div>
+              <div class="card__body"><h3 data-i18n="space_card2">Нове обладнання</h3></div>
+            </article>
+            <article class="card card--photo">
+              <div class="card__img"><img src="images/gallery/relax_opt.jpg" alt="Зони відпочинку" loading="lazy"></div>
+              <div class="card__body"><h3 data-i18n="space_card3">Зони відпочинку</h3></div>
+            </article>
+            <article class="card card--photo">
+              <div class="card__img"><img src="images/gallery/gym_opt.jpg" alt="Спортивний зал" loading="lazy"></div>
+              <div class="card__body"><h3 data-i18n="space_card4">Спортивний зал</h3></div>
+            </article>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- BELLS -->
+  <section class="bells reveal" id="bells" aria-labelledby="bellsTitle">
+    <div class="bells__head">
+      <div class="bells__title-col">
+        <h2 class="title-mark" id="bellsTitle" data-i18n="bells_title">Розклад дзвінків</h2>
+        <div class="bells__tabs" role="tablist" aria-labelledby="bellsTitle">
+          <button class="bells__tab" type="button" role="tab" aria-selected="false" data-target="tl-1"><span data-i18n="bells_tab1">1-і класи</span></button>
+          <button class="bells__tab" type="button" role="tab" aria-selected="false" data-target="tl-2a"><span data-i18n="bells_tab2a">2–4 · І зміна</span></button>
+          <button class="bells__tab" type="button" role="tab" aria-selected="false" data-target="tl-2b"><span data-i18n="bells_tab2b">2–4 · ІІ зміна</span></button>
+          <button class="bells__tab is-active" type="button" role="tab" aria-selected="true" data-target="tl-3"><span data-i18n="bells_tab3">5–11 класи</span></button>
+        </div>
+      </div>
+
+      <div class="live" id="livePanel" aria-live="polite">
+        <span class="live__dot" id="liveDot"></span>
+        <div class="live__meta">
+          <b id="liveState" data-i18n="live_state_init">Розклад дзвінків</b>
+          <small id="liveSub" data-i18n="live_sub_init">1-й урок о 08:00</small>
+        </div>
+        <div class="live__clock-box">
+          <time id="liveClock">--:--</time>
+        </div>
+      </div>
+    </div>
+
+    <div class="chrono" id="chronoWidget">
+      <div class="chrono__ruler-wrap">
+        <div class="chrono__ruler" id="chronoRuler" aria-hidden="true">
+          <div class="chrono__cursor" id="chronoCursor">
+            <span class="chrono__cursor-tag" id="chronoCursorTag">08:00</span>
+          </div>
+          <div class="chrono__bar" id="chronoBar"></div>
+          <div class="chrono__ticks" id="chronoTicks"></div>
+        </div>
+        <div class="chrono__meta-row">
+          <span class="chrono__span" id="chronoSpan">08:00 — 15:50 · 45 хв</span>
+        </div>
+      </div>
+
+      <div class="chrono__track" id="chronoTrack" aria-live="off"></div>
+    </div>
+
+    <div class="bells__timelines" hidden>
+      <ol class="tl" id="tl-1">
+        <li data-s="08:00" data-e="08:35"><span>1</span>08:00–08:35</li>
+        <li data-s="08:55" data-e="09:30"><span>2</span>08:55–09:30</li>
+        <li data-s="09:55" data-e="10:30"><span>3</span>09:55–10:30</li>
+        <li data-s="10:55" data-e="11:30"><span>4</span>10:55–11:30</li>
+        <li data-s="11:50" data-e="12:25"><span>5</span>11:50–12:25</li>
+      </ol>
+      <ol class="tl" id="tl-2a">
+        <li data-s="08:00" data-e="08:40"><span>1</span>08:00–08:40</li>
+        <li data-s="08:55" data-e="09:35"><span>2</span>08:55–09:35</li>
+        <li data-s="09:55" data-e="10:35"><span>3</span>09:55–10:35</li>
+        <li data-s="10:50" data-e="11:30"><span>4</span>10:50–11:30</li>
+        <li data-s="11:50" data-e="12:30"><span>5</span>11:50–12:30</li>
+      </ol>
+      <ol class="tl" id="tl-2b">
+        <li data-s="12:10" data-e="12:50"><span>0</span>12:10–12:50</li>
+        <li data-s="13:15" data-e="13:55"><span>1</span>13:15–13:55</li>
+        <li data-s="14:10" data-e="14:50"><span>2</span>14:10–14:50</li>
+        <li data-s="15:00" data-e="15:40"><span>3</span>15:00–15:40</li>
+        <li data-s="15:50" data-e="16:30"><span>4</span>15:50–16:30</li>
+        <li data-s="16:40" data-e="17:20"><span>5</span>16:40–17:20</li>
+      </ol>
+      <ol class="tl is-active" id="tl-3">
+        <li data-s="08:00" data-e="08:45"><span>1</span>08:00–08:45</li>
+        <li data-s="08:55" data-e="09:40"><span>2</span>08:55–09:40</li>
+        <li data-s="09:55" data-e="10:40"><span>3</span>09:55–10:40</li>
+        <li data-s="10:55" data-e="11:40"><span>4</span>10:55–11:40</li>
+        <li data-s="12:10" data-e="12:55"><span>5</span>12:10–12:55</li>
+        <li data-s="13:15" data-e="14:00"><span>6</span>13:15–14:00</li>
+        <li data-s="14:10" data-e="14:55"><span>7</span>14:10–14:55</li>
+        <li data-s="15:05" data-e="15:50"><span>8</span>15:05–15:50</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- USEFUL LINKS -->
+  <section class="links-strip" id="usefulLinks" aria-labelledby="links-strip-title">
+    <h2 class="links-strip__title" id="links-strip-title" data-i18n="useful_links_title">Корисні посилання</h2>
+    <div class="links-strip__grid">
+      <a class="links-strip__item" href="https://steamcentre.github.io/index.html" target="_blank" rel="noopener noreferrer" title="STEAM Center">
+        <img src="images/links/steam.png" alt="STEAM Center" loading="lazy">
+      </a>
+      <a class="links-strip__item" href="https://man.gov.ua/" target="_blank" rel="noopener noreferrer" title="Мала академія наук України">
+        <img src="images/links/man.png" alt="Мала академія наук України" loading="lazy">
+      </a>
+      <a class="links-strip__item" href="http://poltav-oblosvita.gov.ua/" target="_blank" rel="noopener noreferrer" title="Департамент освіти і науки Полтавської ОДА">
+        <img src="images/links/department.png" alt="Департамент освіти і науки Полтавської ОДА" loading="lazy">
+      </a>
+      <a class="links-strip__item" href="https://testportal.gov.ua/" target="_blank" rel="noopener noreferrer" title="Український центр оцінювання якості освіти">
+        <img src="images/links/ucoya.png" alt="Український центр оцінювання якості освіти" loading="lazy">
+      </a>
+      <a class="links-strip__item" href="https://mon.gov.ua/ua" target="_blank" rel="noopener noreferrer" title="Міністерство освіти і науки України">
+        <img src="images/links/mon.png" alt="Міністерство освіти і науки України" loading="lazy">
+      </a>
+      <a class="links-strip__item" href="http://easy.gov.ua" target="_blank" rel="noopener noreferrer" title="Easy — освітня платформа">
+        <img src="images/links/easy.webp" alt="Easy — освітня платформа" loading="lazy">
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="foot">
+    <div class="foot__sky">
+      <p class="foot__motto" data-i18n="footer_motto">Ліцей №38 — разом до успіху!</p>
+      <img src="images/poltava_skyline.svg" alt="" class="foot__skyline">
+    </div>
+    <div class="foot__info">
+      <span><i class="fi fi-rr-marker"></i><span data-i18n="footer_addr">вул. Юліана Матвійчука, 74, Полтава</span></span>
+      <a href="tel:+380532562271"><i class="fi fi-rr-phone-call"></i>(0532) 56-22-71</a>
+      <a href="mailto:poltava.school38@gmail.com"><i class="fi fi-rr-envelope"></i>poltava.school38@gmail.com</a>
+      <span class="foot__copy">© <span id="year">2026</span> <span data-i18n="footer_copy">Ліцей №38 м. Полтава</span></span>
+    </div>
+  </footer>
+</main>
+
+<script src="js/i18n.js" defer></script>
+<script src="js/lyceum.js" defer></script>
+<script src="js/search.js" defer></script>
+<script src="js/snow.js" defer></script>
+</body>
+</html>

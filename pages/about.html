@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="uk" data-i18n-title-key="page_title_about">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Про ліцей — Ліцей №38 імені Івана Павловського м. Полтава</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-brands/css/uicons-brands.css">
+    <link href="../css/fonts.css" rel="stylesheet">
+    <link href="../css/portal-theme.css" rel="stylesheet">
+    <style>
+        /* Deliberate shape hierarchy + Montserrat & high-contrast polish */
+        .topbar-search input, .topbar-lang, .topbar-lang a, .mo-view-btn, .mo-stage__tag { clip-path: none !important; border-radius: 999px !important; }
+        .portal-subpage-header { background: transparent; border: none; border-bottom: 1px solid var(--border-light); box-shadow: none; clip-path: none; border-radius: 0; padding-bottom: 28px; }
+        .stat-badge { background: transparent; border: none; border-left: 2px solid var(--primary-blue); clip-path: none; border-radius: 0; padding: 4px 0 4px 14px; box-shadow: none; }
+        .stat-badge-num { font-variant-numeric: tabular-nums; }
+        .stat-badge-lbl { color: #334155; }
+        .portal-section-card { clip-path: none; border-radius: 12px; }
+        .doc-download-card { clip-path: none; border-radius: 4px; }
+        .doc-download-card:focus-visible, .mo-view-btn:focus-visible, .mo-ctrl-btn:focus-visible { outline: 2px solid var(--primary-blue); outline-offset: 2px; }
+        .sub-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+        .sub-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+        .sub-split-patron { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; align-items: start; }
+        .sub-card { background: transparent; padding: 16px 0 0; border: none; border-top: 2px solid var(--border-light); clip-path: none; border-radius: 0; display: flex; flex-direction: column; height: 100%; min-width: 0; overflow-wrap: anywhere; }
+        .sub-card--rect { background: #f8fafc; padding: 20px 24px; border: 1px solid var(--border-light); border-radius: 4px; clip-path: none; min-width: 0; overflow-wrap: anywhere; }
+        .sub-card h3, .sub-card h4 { font-size: 1rem; margin: 0 0 8px; color: var(--primary-blue-dark); font-weight: 700; }
+        .sub-card p { margin: 0; color: #334155; font-size: 0.9rem; line-height: 1.65; }
+        .sub-card p + p { margin-top: 8px; }
+        .sub-note { background: var(--primary-blue-light); padding: 14px 18px; border-radius: 4px; clip-path: none; font-size: 0.88rem; color: var(--primary-blue-dark); margin-top: 14px; font-weight: 500; }
+        .sub-kv { font-size: 0.88rem; color: #334155; margin: 4px 0; line-height: 1.55; font-variant-numeric: tabular-nums; }
+        .sub-kv strong { color: var(--text-navy); }
+
+        /* Circular Arc Wheel Gallery (inspired by CodePen MYebgqj, landscape 16:10) */
+        .mo-wheel-section { overflow: hidden; }
+        .mo-wheel-lead { color: #334155; font-size: 0.92rem; line-height: 1.65; margin: 0 0 8px; max-width: 720px; }
+        .mo-arc-stage {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            padding: 28px 0 18px;
+            user-select: none;
+            touch-action: pan-y;
+        }
+        .mo-arc-track {
+            position: relative;
+            width: 100%;
+            height: clamp(210px, 30vw, 310px);
+        }
+        .mo-arc-card {
+            position: absolute;
+            left: 50%;
+            top: 8px;
+            width: clamp(250px, 42vw, 440px);
+            aspect-ratio: 16 / 10;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+            background: #e2e8f0;
+            transform-origin: center center;
+            transition: transform 0.55s cubic-bezier(.22, 1, .36, 1), opacity 0.45s ease, filter 0.45s ease, box-shadow 0.45s ease;
+            will-change: transform, opacity, filter;
+            padding: 0;
+        }
+        .mo-arc-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 22%;
+            display: block;
+            pointer-events: none;
+        }
+        .mo-arc-card.is-center {
+            box-shadow: 0 18px 38px -12px rgba(15, 30, 60, 0.22);
+            border-color: rgba(27, 98, 184, 0.28);
+            cursor: default;
+        }
+        .mo-arc-card:not(.is-center) {
+            cursor: pointer;
+        }
+        .mo-arc-card:focus-visible {
+            outline: 2px solid var(--primary-blue);
+            outline-offset: 3px;
+        }
+        .mo-arc-caption {
+            max-width: 580px;
+            margin: 12px auto 0;
+            text-align: center;
+            padding: 0 12px;
+        }
+        .mo-arc-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-navy);
+            margin: 0 0 8px;
+            line-height: 1.3;
+        }
+        .mo-arc-desc {
+            font-size: 0.9rem;
+            color: #334155;
+            line-height: 1.6;
+            margin: 0 0 18px;
+            min-height: 2.9em;
+        }
+        .mo-arc-controls {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .mo-arc-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 999px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: var(--text-navy);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+        .mo-arc-btn:hover {
+            background: var(--primary-blue);
+            border-color: var(--primary-blue);
+            color: #ffffff;
+        }
+        .mo-arc-btn:focus-visible {
+            outline: 2px solid var(--primary-blue);
+            outline-offset: 2px;
+        }
+        .mo-arc-counter {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: #334155;
+            font-variant-numeric: tabular-nums;
+            min-width: 56px;
+            text-align: center;
+        }
+        @media (max-width: 900px) {
+            .sub-grid-2, .sub-grid-3, .sub-split-patron { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            .mo-arc-stage { padding: 18px 0 10px; }
+            .mo-arc-track { height: 205px; }
+            .mo-arc-card { width: min(78vw, 290px); }
+            .mo-arc-title { font-size: 1.02rem; }
+            .mo-arc-desc { font-size: 0.86rem; min-height: 3.4em; }
+        }
+    </style>
+    <script>try{if(localStorage.getItem('l38-a11y')==='1')document.documentElement.classList.add('a11y');if(localStorage.getItem('l38-lang')==='en')document.documentElement.lang='en';}catch(e){}</script>
+</head>
+<body>
+
+<div class="portal-layout">
+
+    <!-- LEFT SIDEBAR -->
+        <!-- ================= SIDEBAR ================= -->
+    <aside class="side" id="side" aria-label="Меню сайту">
+        <a href="../index.html" class="side__brand">
+            <img src="../images/logo_school_38.svg" alt="Емблема Ліцею №38" width="76" height="76">
+            <b data-i18n="brand_name">Ліцей №38</b>
+            <span data-i18n="brand_sub">імені Івана Павловського</span>
+            <small data-i18n="brand_city">м. Полтава</small>
+        </a>
+        <nav class="side__nav">
+        <a href="../index.html"><i class="fi fi-rr-home"></i><span data-i18n="nav_home">Головна</span></a>
+        <a href="about.html" class="is-active" aria-current="page"><i class="fi fi-rr-bank"></i><span data-i18n="nav_about">Про ліцей</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+        <a href="education.html"><i class="fi fi-rr-book-open-cover"></i><span data-i18n="nav_education">Освітній процес</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+        <a href="students.html"><i class="fi fi-rr-graduation-cap"></i><span data-i18n="nav_students">Учням</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+        <a href="admissions.html"><i class="fi fi-rr-users-alt"></i><span data-i18n="nav_admissions">Батькам</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+        <a href="../index.html#news"><i class="fi fi-rr-newspaper"></i><span data-i18n="nav_news">Новини</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+        <a href="public-info.html"><i class="fi fi-rr-document"></i><span data-i18n="nav_public_info">Публічна інформація</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+        <a href="contacts.html"><i class="fi fi-rr-comment-alt"></i><span data-i18n="nav_contacts">Контакти</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+        </nav>
+        <div class="side__foot">
+            <p class="side__quote" data-i18n="sidebar_quote">Освіта — це свобода вибору і можливість змінити світ.</p>
+            <div class="side__soc">
+                <a href="https://www.facebook.com/profile.php?id=61566362163102" target="_blank" rel="noopener" aria-label="Facebook"><i class="fi fi-brands-facebook"></i></a>
+                <a href="https://www.youtube.com/@poltavaschool38" target="_blank" rel="noopener" aria-label="YouTube"><i class="fi fi-brands-youtube"></i></a>
+                <a href="mailto:poltava.school38@gmail.com" aria-label="Email"><i class="fi fi-rr-envelope"></i></a>
+            </div>
+        </div>
+    </aside>
+    <div class="scrim" id="scrim" hidden></div>
+
+<!-- MAIN CONTENT -->
+    <main class="portal-main">
+
+                <header class="portal-topbar">
+            <button class="topbar-menu-toggle" id="menuToggle" aria-label="Відкрити меню" aria-expanded="false" aria-controls="side">
+                <i class="fi fi-rr-menu-burger"></i>
+            </button>
+            <div class="topbar-search">
+                <i class="fi fi-rr-search"></i>
+                <input type="search" placeholder="Пошук..." aria-label="Пошук по сайту" data-i18n-placeholder="search_placeholder">
+            </div>
+            <div class="topbar-lang">
+                <a href="#" class="active" data-lang-switch="uk" aria-label="Українська версія">UA</a>
+                <span style="color: #cbd5e1;">|</span>
+                <a href="#" data-lang-switch="en" aria-label="English version">EN</a>
+            </div>
+            <button type="button" class="top__a11y-btn" id="a11yBtn" aria-pressed="false" title="Версія для людей з порушенням зору" aria-label="Збільшити шрифт і контраст" data-i18n-title="a11y_title" data-i18n-aria="a11y_aria"><i class="fi fi-rr-eye"></i></button>
+        </header>
+
+        <!-- Subpage Header -->
+        <section class="portal-subpage-header">
+            <nav class="portal-breadcrumbs">
+                <a href="../index.html">Головна</a>
+                <span>/</span>
+                <span>Про ліцей</span>
+            </nav>
+            <h1 class="subpage-title">Про Ліцей №38</h1>
+            <p class="subpage-desc">
+                Комунальний заклад «Полтавський ліцей №38 імені Івана Павловського Полтавської міської ради» — простір успішних дітей, відкритих педагогів та щасливих родин.
+            </p>
+
+            <div class="stats-badge-strip">
+                <div class="stat-badge">
+                    <span class="stat-badge-num">1990</span>
+                    <span class="stat-badge-lbl">Рік заснування</span>
+                </div>
+                <div class="stat-badge">
+                    <span class="stat-badge-num">35+</span>
+                    <span class="stat-badge-lbl">Років традицій</span>
+                </div>
+                <div class="stat-badge">
+                    <span class="stat-badge-num">1711</span>
+                    <span class="stat-badge-lbl">Учнів ліцею</span>
+                </div>
+                <div class="stat-badge">
+                    <span class="stat-badge-num">97</span>
+                    <span class="stat-badge-lbl">Кваліфікованих вчителів</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="portal-content-wrap">
+
+            <!-- Teachers & Collective (Circular Arc Wheel Gallery) -->
+            <section class="portal-section-card mo-wheel-section" id="moSection" tabindex="-1" aria-label="Педагогічний колектив">
+                <div class="card-heading-group">
+                    <h2 class="card-main-title"><i class="fi fi-rr-graduation-cap"></i> <span data-i18n="about_staff_title">Педагогічний колектив</span></h2>
+                </div>
+                <p class="mo-wheel-lead" data-i18n="about_staff_lead">
+                    У нашому ліцеї викладають 97 досвідчених учителів, серед яких учителі-методисти, старші вчителі та відмінники освіти. Навчальний процес координується фаховими кафедрами:
+                </p>
+
+                <div class="mo-arc-stage" id="moArcStage">
+                    <div class="mo-arc-track" id="moArcTrack" role="region" aria-roledescription="carousel" aria-label="Методичні об'єднання ліцею">
+                        <button type="button" class="mo-arc-card is-center" data-index="0" data-title="МО української мови та літератури" data-desc="Плекаємо культуру рідного слова, літературну творчість і готуємо переможців мовних конкурсів імені П. Яцика та Т. Шевченка." aria-label="МО української мови та літератури">
+                            <img src="../images/departments/mo_ukr.jpg" alt="Колектив МО української мови та літератури">
+                        </button>
+                        <button type="button" class="mo-arc-card" data-index="1" data-title="МО іноземних мов" data-desc="Формуємо вільне володіння європейськими мовами, комунікативну впевненість та участь у міжнародних освітніх проєктах." aria-label="МО іноземних мов">
+                            <img src="../images/departments/mo_foreign.jpg" alt="Колектив МО іноземних мов" loading="lazy">
+                        </button>
+                        <button type="button" class="mo-arc-card" data-index="2" data-title="МО математики" data-desc="Розвиваємо логічне й аналітичне мислення, забезпечуємо ґрунтовну профільну підготовку до НМТ, олімпіад та конкурсів МАН." aria-label="МО математики">
+                            <img src="../images/departments/mo_math.jpg" alt="Колектив МО математики" loading="lazy">
+                        </button>
+                        <button type="button" class="mo-arc-card" data-index="3" data-title="МО інформатики" data-desc="Навчаємо сучасного програмування, алгоритміки, кібербезпеки, робототехніки та роботи з цифровими технологіями в DLC." aria-label="МО інформатики">
+                            <img src="../images/departments/mo_it.jpg" alt="Колектив МО інформатики" loading="lazy">
+                        </button>
+                        <button type="button" class="mo-arc-card" data-index="4" data-title="МО суспільно-гуманітарних наук" data-desc="Досліджуємо історію України та рідної Полтавщини, виховуємо громадянську свідомість, правову культуру й критичне мислення." aria-label="МО суспільно-гуманітарних наук">
+                            <img src="../images/departments/mo_humanities.jpg" alt="Колектив МО суспільно-гуманітарних наук" loading="lazy">
+                        </button>
+                        <button type="button" class="mo-arc-card" data-index="5" data-title="МО природничих дисциплін" data-desc="Поєднуємо фундаментальну науку з лабораторними експериментами з фізики, хімії, біології, географії та екології." aria-label="МО природничих дисциплін">
+                            <img src="../images/departments/mo_science.jpg" alt="Колектив МО природничих дисциплін" loading="lazy">
+                        </button>
+                        <button type="button" class="mo-arc-card" data-index="6" data-title="МО мистецтва та зарубіжної літератури" data-desc="Відкриваємо скарби світової літератури, образотворчого та музичного мистецтва, розвиваючи естетичний смак і креативність." aria-label="МО мистецтва та зарубіжної літератури">
+                            <img src="../images/departments/mo_arts.jpg" alt="Колектив МО мистецтва та зарубіжної літератури" loading="lazy">
+                        </button>
+                        <button type="button" class="mo-arc-card" data-index="7" data-title="МО початкових класів та ГПД" data-desc="Створюємо тепле, безпечне й натхненне середовище Нової української школи для наймолодших ліцеїстів 1–4 класів." aria-label="МО початкових класів та ГПД">
+                            <img src="../images/departments/mo_primary.jpg" alt="Колектив МО початкових класів та ГПД" loading="lazy">
+                        </button>
+                        <button type="button" class="mo-arc-card" data-index="8" data-title="МО фізичної культури та захисту" data-desc="Гартуємо здоров’я, командний дух, спортивну майстерність, навички домедичної допомоги та оборонної підготовки." aria-label="МО фізичної культури та захисту">
+                            <img src="../images/departments/mo_sport.jpg" alt="Колектив МО фізичної культури та захисту" loading="lazy">
+                        </button>
+                    </div>
+
+                    <div class="mo-arc-caption">
+                        <h3 class="mo-arc-title" id="moArcTitle">МО української мови та літератури</h3>
+                        <p class="mo-arc-desc" id="moArcDesc">Плекаємо культуру рідного слова, літературну творчість і готуємо переможців мовних конкурсів імені П. Яцика та Т. Шевченка.</p>
+                        <div class="mo-arc-controls">
+                            <button type="button" class="mo-arc-btn" id="moArcPrev" aria-label="Попередня кафедра">
+                                <i class="fi fi-rr-arrow-small-left"></i>
+                            </button>
+                            <span class="mo-arc-counter" id="moArcCounter">01 / 09</span>
+                            <button type="button" class="mo-arc-btn" id="moArcNext" aria-label="Наступна кафедра">
+                                <i class="fi fi-rr-arrow-small-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mission & Vision -->
+            <section class="portal-section-card">
+                <div class="card-heading-group">
+                    <h2 class="card-main-title"><i class="fi fi-rr-compass-alt"></i> Наша філософія</h2>
+                </div>
+                <div class="sub-grid-2">
+                    <div class="sub-card">
+                        <h3>Наша візія</h3>
+                        <p>
+                            Ліцей успішних щасливих учнів, умотивованих кваліфікованих педагогів та відкритих до плідної співпраці батьків.
+                        </p>
+                    </div>
+                    <div class="sub-card">
+                        <h3>Наша місія та девіз</h3>
+                        <p>
+                            <strong>«Успішна дитина — щаслива родина»</strong>. Ми створюємо умови, за яких кожен учень відчуває підтримку, розкриває свої таланти й вірить у власні сили.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- History & Symbols -->
+            <section class="portal-section-card" id="history">
+                <div class="card-heading-group">
+                    <h2 class="card-main-title"><i class="fi fi-rr-time-past"></i> Історія та символіка закладу</h2>
+                </div>
+                <div class="sub-grid-2">
+                    <div class="sub-card">
+                        <h3>Історія ліцею</h3>
+                        <p>
+                            Заклад заснований у 1990 році як Полтавська загальноосвітня школа I–III ступенів №38. За понад 35 років роботи він виріс у сучасний багатопрофільний ліцей із потужною математичною, природничою та цифровою підготовкою.
+                        </p>
+                        <p>
+                            У 2024 році за підсумками громадського обговорення ліцею присвоєно ім'я видатного полтавського історика й педагога Івана Павловського.
+                        </p>
+                    </div>
+                    <div class="sub-card">
+                        <h3>Символіка закладу</h3>
+                        <p>
+                            Офіційна емблема Ліцею №38 поєднує традиційні синьо-білі кольори освіти, книгу знань та образ Полтави як міста науки і культури.
+                        </p>
+                        <p>
+                            Гасло закладу — <strong>«Успішна дитина — щаслива родина»</strong> — об'єднує учнів, батьків і педагогічний колектив навколо спільних цінностей.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ivan Pavlovsky Section -->
+            <section class="portal-section-card">
+                <div class="card-heading-group">
+                    <h2 class="card-main-title"><i class="fi fi-rr-diploma"></i> Патрон закладу — Іван Францович Павловський</h2>
+                </div>
+                <div class="sub-split-patron">
+                    <div style="text-align: center;">
+                        <img src="../images/pavlovsky_medallion.png" alt="Іван Павловський" style="width: 100%; max-width: 210px; border-radius: 50%; border: 1px solid var(--border-light);">
+                        <p style="font-size: 0.86rem; font-weight: 700; color: var(--text-navy); margin: 12px 0 2px;">Іван Павловський</p>
+                        <span style="font-size: 0.78rem; color: var(--text-muted);">1851 — 1922</span>
+                    </div>
+                    <div>
+                        <p style="color: #334155; line-height: 1.65; margin: 0 0 14px; font-size: 0.94rem;">
+                            <strong>Іван Францович Павловський</strong> — видатний український історик Полтавщини, архівіст, педагог, викладач Петровського Полтавського кадетського корпусу (1874–1913), ініціатор створення та перший завідувач музею Полтавської битви (1909–1918).
+                        </p>
+                        <p style="color: #334155; line-height: 1.65; margin: 0; font-size: 0.94rem;">
+                            Виступав організатором народних читань та недільних шкіл на Полтавщині, є автором понад 150 наукових праць з історії краю XVIII–XIX століть. Будинок історика розташовувався неподалік теперішньої території ліцею. На фасаді нашого закладу відкрито меморіальну дошку в пам'ять про вченого.
+                        </p>
+                        <div class="sub-note">
+                            <i class="fi fi-rr-check-circle me-2"></i> У 2024 році заклад пройшов процедуру громадського обговорення та офіційно отримав почесне ім'я Івана Павловського.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Media About Us -->
+            <section class="portal-section-card" id="media">
+                <div class="card-heading-group">
+                    <h2 class="card-main-title"><i class="fi fi-rr-signal-alt-2"></i> ЗМІ про нас та офіційні канали</h2>
+                </div>
+                <div class="docs-grid">
+                    <a href="https://www.youtube.com/@poltavaschool38" target="_blank" rel="noopener" class="doc-download-card">
+                        <div class="doc-icon-box"><i class="fi fi-brands-youtube"></i></div>
+                        <div>
+                            <div class="doc-info-title">YouTube-канал Ліцею №38</div>
+                            <div class="doc-info-meta">Відеорепортажі, події та проєкти ліцеїстів</div>
+                        </div>
+                    </a>
+                    <a href="https://www.facebook.com/profile.php?id=61566362163102" target="_blank" rel="noopener" class="doc-download-card">
+                        <div class="doc-icon-box"><i class="fi fi-brands-facebook"></i></div>
+                        <div>
+                            <div class="doc-info-title">Офіційна сторінка у Facebook</div>
+                            <div class="doc-info-meta">Актуальні новини, фотозвіти та публікації</div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Requisites & Charity Support -->
+            <section class="portal-section-card">
+                <div class="card-heading-group">
+                    <h2 class="card-main-title"><i class="fi fi-rr-heart"></i> Офіційні реквізити та благодійність</h2>
+                </div>
+                <div class="sub-grid-2">
+                    <div class="sub-card sub-card--rect">
+                        <h4>Юридичні реквізити</h4>
+                        <p class="sub-kv"><strong>ЄДРПОУ:</strong> 22539573</p>
+                        <p class="sub-kv"><strong>Адреса:</strong> 36014, м. Полтава, вул. Юліана Матвійчука, 74</p>
+                        <p class="sub-kv"><strong>Телефон:</strong> (0532) 56-22-71</p>
+                        <p class="sub-kv"><strong>E-mail:</strong> poltava.school38@gmail.com</p>
+                    </div>
+                    <div class="sub-card sub-card--rect">
+                        <h4>Благодійний розрахунковий рахунок</h4>
+                        <p class="sub-kv"><strong>IBAN:</strong> UA508201720314271013301184984</p>
+                        <p class="sub-kv"><strong>Банк:</strong> ДКСУ м. Київ</p>
+                        <p class="sub-kv"><strong>МФО:</strong> 820172</p>
+                        <p class="sub-kv"><strong>Призначення:</strong> Благодійний внесок на розвиток закладу</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <footer class="skyline-footer">
+            <div class="skyline-motto">Ліцей №38 — разом до успіху</div>
+            <img src="../images/poltava_skyline.svg" alt="Панорама Полтави" class="skyline-svg">
+        </footer>
+
+    </main>
+</div>
+
+<script>
+    const menuToggle = document.getElementById('menuToggle');
+    const side = document.getElementById('side');
+    const scrim = document.getElementById('scrim');
+    if (menuToggle && side) {
+        const toggleMenu = (open) => {
+            side.classList.toggle('is-open', open);
+            menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            if (scrim) scrim.hidden = !open;
+            document.body.style.overflow = open ? 'hidden' : '';
+        };
+        menuToggle.addEventListener('click', () => toggleMenu(!side.classList.contains('is-open')));
+        if (scrim) scrim.addEventListener('click', () => toggleMenu(false));
+        window.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleMenu(false); });
+        side.addEventListener('click', (e) => {
+            if (e.target.closest('a') && window.innerWidth <= 1060) toggleMenu(false);
+        });
+    }
+    const a11yBtn = document.getElementById('a11yBtn');
+    if (a11yBtn) {
+        const isA11y = document.documentElement.classList.contains('a11y');
+        a11yBtn.setAttribute('aria-pressed', isA11y ? 'true' : 'false');
+        a11yBtn.addEventListener('click', () => {
+            const on = document.documentElement.classList.toggle('a11y');
+            a11yBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+            try { localStorage.setItem('l38-a11y', on ? '1' : '0'); } catch (e) {}
+        });
+    }
+
+    /* Circular Arc Wheel Gallery for Methodological Departments (МО) */
+    (() => {
+        const section = document.getElementById('moSection');
+        const stage = document.getElementById('moArcStage');
+        const cards = [...document.querySelectorAll('#moArcTrack .mo-arc-card')];
+        const titleEl = document.getElementById('moArcTitle');
+        const descEl = document.getElementById('moArcDesc');
+        const counterEl = document.getElementById('moArcCounter');
+        const prevBtn = document.getElementById('moArcPrev');
+        const nextBtn = document.getElementById('moArcNext');
+        if (!stage || !cards.length) return;
+
+        const N = cards.length;
+        let active = 0;
+
+        const layout = () => {
+            const w = stage.clientWidth || 900;
+            const isMobile = w < 600;
+            const stepX = isMobile ? Math.round(w * 0.68) : Math.min(340, Math.round(w * 0.34));
+            const arcY1 = isMobile ? 22 : 34;
+            const arcY2 = isMobile ? 64 : 102;
+
+            cards.forEach((card, i) => {
+                let d = i - active;
+                if (d > N / 2) d -= N;
+                if (d < -N / 2) d += N;
+
+                const absD = Math.abs(d);
+                const isCenter = d === 0;
+                card.classList.toggle('is-center', isCenter);
+                card.setAttribute('aria-current', isCenter ? 'true' : 'false');
+
+                if (isCenter) {
+                    card.style.transform = 'translate3d(-50%, 0, 0) rotate(0deg) scale(1)';
+                    card.style.filter = 'grayscale(0) blur(0px)';
+                    card.style.opacity = '1';
+                    card.style.zIndex = '10';
+                    card.style.pointerEvents = 'auto';
+                } else if (absD === 1) {
+                    card.style.transform = `translate3d(calc(-50% + ${d * stepX}px), ${arcY1}px, 0) rotate(${d * 11}deg) scale(0.88)`;
+                    card.style.filter = 'grayscale(0.75) blur(2.5px)';
+                    card.style.opacity = '0.78';
+                    card.style.zIndex = '6';
+                    card.style.pointerEvents = 'auto';
+                } else if (absD === 2) {
+                    card.style.transform = `translate3d(calc(-50% + ${d * stepX * 0.96}px), ${arcY2}px, 0) rotate(${d * 11}deg) scale(0.76)`;
+                    card.style.filter = 'grayscale(1) blur(5px)';
+                    card.style.opacity = isMobile ? '0' : '0.42';
+                    card.style.zIndex = '3';
+                    card.style.pointerEvents = isMobile ? 'none' : 'auto';
+                } else {
+                    const sign = Math.sign(d) || 1;
+                    card.style.transform = `translate3d(calc(-50% + ${sign * stepX * 2.4}px), ${arcY2 + 64}px, 0) rotate(${sign * 30}deg) scale(0.65)`;
+                    card.style.filter = 'grayscale(1) blur(6px)';
+                    card.style.opacity = '0';
+                    card.style.zIndex = '1';
+                    card.style.pointerEvents = 'none';
+                }
+            });
+
+            const cur = cards[active];
+            if (titleEl) titleEl.textContent = cur.dataset.title || '';
+            if (descEl) descEl.textContent = cur.dataset.desc || '';
+            if (counterEl) {
+                const pad = (n) => String(n).padStart(2, '0');
+                counterEl.textContent = `${pad(active + 1)} / ${pad(N)}`;
+            }
+        };
+
+        const goTo = (idx) => {
+            active = ((idx % N) + N) % N;
+            layout();
+        };
+
+        cards.forEach((card, i) => {
+            card.addEventListener('click', () => {
+                if (i !== active) goTo(i);
+            });
+        });
+
+        if (prevBtn) prevBtn.addEventListener('click', () => goTo(active - 1));
+        if (nextBtn) nextBtn.addEventListener('click', () => goTo(active + 1));
+
+        if (section) {
+            section.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(active - 1); }
+                if (e.key === 'ArrowRight') { e.preventDefault(); goTo(active + 1); }
+            });
+        }
+
+        let touchStartX = 0;
+        stage.addEventListener('touchstart', (e) => {
+            if (e.touches.length) touchStartX = e.touches[0].clientX;
+        }, { passive: true });
+        stage.addEventListener('touchend', (e) => {
+            if (!e.changedTouches.length) return;
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            if (Math.abs(dx) > 40) goTo(dx < 0 ? active + 1 : active - 1);
+        }, { passive: true });
+
+        window.addEventListener('resize', layout);
+        layout();
+    })();
+</script>
+<script src="../js/i18n.js" defer></script>
+<script src="../js/search.js" defer></script>
+</body>
+</html>

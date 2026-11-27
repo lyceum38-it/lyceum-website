@@ -1,0 +1,799 @@
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'l38-lang';
+  const DEFAULT_LANG = 'uk';
+
+  const translations = {
+    uk: {
+      // Common & Layout
+      page_title_index: 'Ліцей №38 імені Івана Павловського — Полтава',
+      brand_name: 'Ліцей №38',
+      brand_sub: 'імені Івана Павловського',
+      brand_city: 'м. Полтава',
+      brand_badge: 'Ліцей №38 Полтава',
+      nav_home: 'Головна',
+      nav_about: 'Про ліцей',
+      nav_education: 'Освітній процес',
+      nav_students: 'Учням',
+      nav_admissions: 'Батькам',
+      nav_admissions_full: 'Вступ та батькам',
+      nav_news: 'Новини',
+      nav_public_info: 'Публічна інформація',
+      nav_contacts: 'Контакти',
+      sidebar_quote: 'Освіта — це свобода вибору і можливість змінити світ.',
+      search_placeholder: 'Пошук...',
+      top_bells: 'Розклад',
+      a11y_btn: 'Доступність',
+      a11y_title: 'Версія для людей з порушенням зору',
+      a11y_aria: 'Збільшити шрифт і контраст',
+      skip_to_content: 'Перейти до змісту',
+      footer_motto: 'Ліцей №38 — разом до успіху!',
+      footer_addr: 'вул. Юліана Матвійчука, 74, Полтава',
+      footer_copy: 'Ліцей №38 м. Полтава',
+
+      // Hero
+      hero_eyebrow: 'Вас вітає',
+      hero_title_html: '<span class="hero__line">Ліцей №38</span><span class="hero__line">імені Івана</span><span class="hero__line">Павловського</span>',
+      hero_vision_label: 'Наша візія',
+      hero_lead: 'Ліцей успішних щасливих учнів, умотивованих кваліфікованих педагогів та відкритих до співпраці батьків.',
+      hero_btn_about: 'Публічна інформація',
+      hero_btn_admit: 'Вступ 2027',
+      hero_mission_label: 'Місія ліцею',
+      hero_mission_text: '«Успішна дитина — щаслива родина.»',
+
+      // Features
+      feat_1_title: 'Якісна освіта',
+      feat_1_desc: 'Сучасні методики та досвідчені вчителі',
+      feat_2_title: 'Розвиток талантів',
+      feat_2_desc: 'Наукові, творчі, спортивні можливості',
+      feat_3_title: 'Дружня спільнота',
+      feat_3_desc: 'Підтримка, повага, командна робота',
+      feat_4_title: 'Патріотичне виховання',
+      feat_4_desc: 'Любов до України та рідного міста',
+      feat_5_title: 'Сучасна інфраструктура',
+      feat_5_desc: 'Комфортні умови для навчання',
+      feat_6_title: 'Особистісний розвиток',
+      feat_6_desc: 'Кожен учень важливий',
+
+      // News & Facebook Section
+      news_title: 'Новини ліцею',
+      news_subtitle: 'Офіційні події, досягнення учнів та щоденне життя ліцейної родини',
+      news_fb_link: 'Facebook-сторінка',
+      fb_widget_title: 'Офіційна стрічка Facebook',
+      fb_widget_sub: 'Прямий ефір подій Полтавського ліцею №38',
+      fb_fallback_title: 'Стрічка ліцею у Facebook',
+      fb_fallback_desc: 'Фото, анонси та оголошення ліцейної спільноти публікуються у нашій Facebook-групі.',
+      fb_fallback_btn: 'Відкрити у Facebook',
+      community_badge: 'Медіа-простір',
+      community_title: 'Приєднуйтесь до нашої спільноти',
+      community_desc: 'Стежте за шкільним життям, дивіться відеозвіти заходів та отримуйте оперативні оголошення у зручних соцмережах.',
+      comm_fb_sub: 'Офіційна сторінка',
+      comm_yt_sub: 'Відеоархів & концерти',
+      comm_tg_sub: 'Цифровий центр ліцею',
+      pinned_heading: 'Важливі події та анонси',
+      pinned_tag1: 'Подія',
+      pinned_date1: '02 жовтня 2026',
+      pinned_title1: 'День працівників освіти',
+      pinned_desc1: 'Святковий концерт, теплі привітання від учнівського самоврядування та творчі виставки.',
+      pinned_tag2: 'Олімпіади',
+      pinned_date2: '28 вересня 2026',
+      pinned_title2: 'Призові місця на міських олімпіадах',
+      pinned_desc2: 'Ліцеїсти продемонстрували найвищий рівень знань з математики та фізики в міських змаганнях.',
+
+      // Space Gallery Section
+      space_title: 'Простір ліцею',
+      space_more: 'Галерея',
+      space_card1: 'Сучасні класи',
+      space_card2: 'Нове обладнання',
+      space_card3: 'Зони відпочинку',
+      space_card4: 'Спортивний зал',
+      admit_script: 'Тут<br>народжуються<br>мрії',
+      admit_title: 'Вступ 2026',
+      admit_desc: 'Дізнайтесь про умови вступу, перелік документів та важливі дати.',
+      admit_btn: 'Детальніше',
+
+      // Bells Schedule Section
+      bells_title: 'Розклад дзвінків',
+      bells_tab1: '1-і класи',
+      bells_tab2a: '2–4 · І зміна',
+      bells_tab2b: '2–4 · ІІ зміна',
+      bells_tab3: '5–11 класи',
+      bells_ruler_hint: 'Наведіть на шкалу, щоб перевірити будь-який час дня',
+      live_state_init: 'Розклад дзвінків',
+      live_sub_init: '1-й урок о 08:00',
+
+      // Pages: About
+      page_title_about: 'Про ліцей — Ліцей №38 імені Івана Павловського м. Полтава',
+      about_badge: 'Візитна картка закладу',
+      about_title: 'Про Ліцей №38',
+      about_desc: 'Комунальний заклад «Полтавський ліцей №38 імені Івана Павловського Полтавської міської ради» — простір успішних дітей, відкритих педагогів та щасливих родин.',
+      about_stat1_num: '1990',
+      about_stat1_lbl: 'Рік заснування',
+      about_stat2_num: '35+',
+      about_stat2_lbl: 'Років традицій',
+      about_stat3_num: '1711',
+      about_stat3_lbl: 'Учнів ліцею',
+      about_stat4_num: '97',
+      about_stat4_lbl: 'Кваліфікованих вчителів',
+      about_phil_title: 'Наша філософія',
+      about_vision_h3: 'Наша візія',
+      about_vision_p: 'Ліцей успішних щасливих учнів, умотивованих кваліфікованих педагогів та відкритих до плідної співпраці батьків.',
+      about_mission_h3: 'Наша місія та девіз',
+      about_mission_p_html: '<strong>«Успішна дитина — щаслива родина»</strong>. Ми створюємо умови, за яких кожен учень відчуває підтримку, розкриває свої таланти й вірить у власні сили.',
+      about_patron_title: 'Патрон закладу — Іван Францович Павловський',
+      about_patron_p1: 'Іван Францович Павловський (1851–1922) — видатний український історик, архіваріус, дослідник минулого Полтавщини, педагог і громадський діяч.',
+      about_patron_p2: 'Присвоєння імені вченого ліцею у 2021 році стало символом зв’язку академічних традицій Полтави з інноваційною шкільною освітою.',
+      about_admin_title: 'Керівництво ліцею',
+      about_req_title: 'Юридичні реквізити та контакти',
+      about_staff_title: 'Педагогічний колектив',
+      about_staff_count: '9 методичних об\'єднань',
+      about_staff_lead: 'У нашому ліцеї викладають 97 досвідчених учителів, серед яких учителі-методисти, старші вчителі та відмінники освіти. Навчальний процес координується фаховими кафедрами:',
+      mo_photo_badge: 'Фото колективу',
+      mo_view_stage: 'Інтерактивна вітрина',
+      mo_view_grid: 'Усі 9 кафедр',
+      mo_1_title: 'МО української мови та літ.',
+      mo_1_desc: 'Плекаємо культуру рідного слова, літературну творчість і готуємо переможців мовних конкурсів імені П. Яцика та Т. Шевченка.',
+      mo_2_title: 'МО іноземних мов',
+      mo_2_desc: 'Формуємо вільне володіння європейськими мовами, комунікативну впевненість та участь у міжнародних освітніх проєктах.',
+      mo_3_title: 'МО математики',
+      mo_3_desc: 'Розвиваємо логічне й аналітичне мислення, забезпечуємо ґрунтовну профільну підготовку до НМТ, олімпіад та конкурсів МАН.',
+      mo_4_title: 'МО інформатики',
+      mo_4_desc: 'Навчаємо сучасного програмування, алгоритміки, кібербезпеки, робототехніки та роботи з цифровими технологіями в DLC.',
+      mo_5_title: 'МО суспільно-гуманітарних наук',
+      mo_5_desc: 'Досліджуємо історію України та рідної Полтавщини, виховуємо громадянську свідомість, правову культуру й критичне мислення.',
+      mo_6_title: 'МО природничих дисциплін',
+      mo_6_desc: 'Поєднуємо фундаментальну науку з лабораторними експериментами з фізики, хімії, біології, географії та екології.',
+      mo_7_title: 'МО мистецтва та зарубіжної літ.',
+      mo_7_desc: 'Відкриваємо скарби світової літератури, образотворчого та музичного мистецтва, розвиваючи естетичний смак і креативність.',
+      mo_8_title: 'МО початкових класів та ГПД',
+      mo_8_desc: 'Створюємо тепле, безпечне й натхненне середовище Нової української школи для наймолодших ліцеїстів 1–4 класів.',
+      mo_9_title: 'МО фізичної культури та захисту',
+      mo_9_desc: 'Гартуємо здоров’я, командний дух, спортивну майстерність, навички домедичної допомоги та оборонної підготовки.',
+
+      // Pages: Education
+      page_title_education: 'Освітній процес — Ліцей №38 м. Полтава',
+      edu_badge: 'Організація навчання',
+      edu_title: 'Освітній процес',
+      edu_desc: 'Розклад дзвінків, форми здобуття освіти, критерії оцінювання, STEM-освіта, атестація та підготовка до випробувань.',
+      edu_shifts_title: 'Режим роботи та розклад дзвінків',
+      edu_mode_tag: 'Змішана форма навчання',
+      edu_shift_schedule: 'Змінність занять:',
+      edu_shift_1: '1–2 класи: I зміна (ранкова)',
+      edu_shift_2: '3–4 класи: II зміна (післяобідня)',
+      edu_gpd_title: 'Група продовженого дня:',
+      edu_gpd_hours: 'Робота ГПД: 12:00 – 18:00',
+      edu_gpd_desc: 'Харчування, прогулянки, розвиваючі заняття',
+      edu_lib_title: 'Бібліотека ліцею:',
+      edu_lib_hours: 'Графік роботи: 08:00 – 17:00',
+      edu_lib_desc: 'Читальна зала та медіатека',
+      edu_lesson_schedule: 'Графік уроків:',
+      edu_forms_h2: 'Доступні форми навчання',
+      edu_form1_title: 'Очна та змішана форма',
+      edu_form1_desc: 'Поєднання очних занять у спеціально обладнаних кабінетах із безпечним укриттям та синхронного онлайн-навчання.',
+      edu_form2_title: 'Дистанційна форма',
+      edu_form2_desc: 'Організація навчального процесу на базі хмарних платформ Google Workspace for Education для учнів, які перебувають за межами міста.',
+      edu_form3_title: 'Сімейна (домашня) та екстернат',
+      edu_form3_desc: 'Індивідуальна освітня траєкторія з проходженням обов’язкового семестрового та річного оцінювання вчителями ліцею.',
+      edu_criteria_h2: 'Критерії оцінювання навчальних досягнень',
+      edu_criteria_desc: 'Оцінювання учнів здійснюється за 12-бальною шкалою згідно з наказами МОН України від 21.08.2013 № 1222 (основна школа) та від 13.04.2011 № 329 (старша школа). Ознайомтеся з детальними критеріями за предметами:',
+      edu_dlc_h2: 'Цифровий освітній центр (DLC) та STEM',
+      edu_dlc_tag: 'Інноваційний простір',
+      edu_dlc_p1: '<strong>DLC (Digital Learning Center)</strong> у Ліцеї №38 — це сучасний високотехнологічний хаб для школярів, обладнаний сучасною комп’ютерною технікою, робототехнічними наборами та інтерактивними панелями.',
+      edu_dlc_p2: 'Тут учні мають змогу надолужувати освітні втрати, готувати проєкти, опановувати програмування та брати участь у тренінгах із медіаграмотності.',
+      edu_dlc_btn: 'Телеграм-канал DLC центру',
+      edu_atest_h2: 'Атестація педагогів 2025–2026',
+      edu_atest_desc: 'Офіційні графіки засідань атестаційної комісії, перелік педагогів, які атестуються, та матеріали підвищення кваліфікації:',
+      edu_atest_link: 'Матеріали атестації та курсів 2025–2026',
+      edu_atest_sub: 'Відкрити теку з протоколами та наказами (Google Drive)',
+
+      // Pages: Public Info
+      page_title_public: 'Публічна інформація — Ліцей №38 м. Полтава',
+      pub_badge: 'Ст. 30 ЗУ «Про освіту»',
+      pub_title: 'Прозорість та інформаційна відкритість',
+      pub_desc: 'Повний перелік нормативних документів, фінансових звітів, статуту, освітніх програм та реєстр обґрунтувань публічних закупівель закладу.',
+      pub_drive_title: 'Офіційні документи та звіти (Google Drive)',
+      pub_doc1_title: 'Установчі документи',
+      pub_doc1_meta: 'Статут ліцею, ліцензія, структура (Google Drive)',
+      pub_doc2_title: 'Кошторис та фінанси',
+      pub_doc2_meta: 'Фінансові звіти, надходження та використання коштів',
+      pub_doc3_title: 'Річний звіт та моніторинг',
+      pub_doc3_meta: 'Звіт директора, результати якості освіти',
+      pub_doc4_title: 'Освітні програми',
+      pub_doc4_meta: 'Навчальні плани та профільні програми',
+      pub_doc5_title: 'Забезпечення підручниками',
+      pub_doc5_meta: 'Перелік електронних та друкованих підручників',
+      pub_doc6_title: 'Матеріально-технічна база',
+      pub_doc6_meta: 'Презентація інфраструктури та кабінетів',
+      pub_prozorro_title: 'Державні закупівлі — Реєстр обґрунтувань',
+      pub_prozorro_law: 'Відповідно до постанови КМУ №710',
+      pub_prozorro_desc: 'Технічні та якісні характеристики предмета закупівлі, розміру бюджетного призначення та очікуваної вартості:',
+      pub_safe_title: 'Безпечне освітнє середовище та інклюзія',
+      pub_safe_c1_title: 'Протидія булінгу (Стоп-булінг)',
+      pub_safe_c1_desc: 'Порядок реагування на випадки цькування, план заходів щодо запобігання та протидії насильству в ліцеї.',
+      pub_safe_c1_hotline: 'Гаряча лінія: 116 111 / 1545',
+      pub_safe_c2_title: 'Умови доступності (Інклюзія)',
+      pub_safe_c2_desc: 'Вхід до будівлі обладнано пандусом з нормативним ухилом, дверні отвори забезпечують безперешкодний рух осіб на кріслах колісних.',
+      pub_safe_c2_badge: 'Заклад доступний для маломобільних груп',
+      pub_safe_c3_title: 'Мова освітнього процесу',
+      pub_safe_c3_desc: 'Відповідно до ст. 7 Закону України «Про освіту», мовою освітнього процесу в Комунальному закладі «Полтавський ліцей №38» є державна українська мова.',
+
+      // Pages: Admissions
+      page_title_admissions: 'Вступ та батькам — Ліцей №38 м. Полтава',
+      admissions_badge: 'Приймальна кампанія',
+      admissions_title: 'Вступ та інформація для батьків',
+      admissions_desc: 'Усе про прийом до 1-го та 10-го класів, перелік документів, закріплену територію мікрорайону та безпекові умови в ліцеї.',
+      admit_promo_tag: 'Кампанія 2026',
+      admit_promo_title: 'Тут народжуються мрії!',
+      admit_promo_desc: 'Полтавський ліцей №38 імені Івана Павловського радо відкриває двері для майбутніх першокласників та ліцеїстів старших профільних класів. Ми забезпечуємо якісну освіту, психологічний комфорт та безпечне сучасне середовище.',
+      admit_promo_btn1: 'До 1-го класу',
+      admit_promo_btn10: 'До 10-го класу',
+      admit_g1_title: 'Прийом документів до 1-го класу',
+      admit_g1_badge: 'Право першочергового зарахування',
+      admit_g1_docs_title: 'Необхідний пакет документів:',
+      admit_g1_doc1: 'Заява одного з батьків (або законних представників);',
+      admit_g1_doc2: 'Копія свідоцтва про народження дитини (оригінал пред\'являється);',
+      admit_g1_doc3: 'Оригінал медичної довідки за формою первинної облікової документації № 086-1/о;',
+      admit_g1_doc4: 'Документ, що підтверджує місце проживання дитини на території обслуговування закладу (для першочергового права).',
+      admit_g1_prio_title: 'Хто має право першочергового вступу:',
+      admit_g1_prio1: 'Діти, які проживають на закріпленій території обслуговування ліцею;',
+      admit_g1_prio2: 'Рідні (усиновлені) брати та сестри учнів, які вже здобувають освіту в ліцеї;',
+      admit_g1_prio3: 'Діти працівників нашого закладу освіти;',
+      admit_g1_prio4: 'Діти з особливими освітніми потребами, які проживають на території мікрорайону.',
+      admit_g10_title: 'Набір до 10-х профільних класів',
+      admit_g10_desc: 'У старшій школі Ліцею №38 організовано профільне навчання за академічними спрямуваннями:',
+      admit_g10_math_title: 'Математичний профіль',
+      admit_g10_math_desc: 'Поглиблене вивчення алгебри, геометрії, інформатики та IT-технологій.',
+      admit_g10_phil_title: 'Філологічний профіль',
+      admit_g10_phil_desc: 'Українська мова/література та поглиблена англійська мова.',
+      admit_g10_sci_title: 'Природничий профіль',
+      admit_g10_sci_desc: 'Біологія, хімія та фізика для майбутніх медиків та науковців.',
+      admit_safe_title: 'Безпека: Укриття та електропостачання',
+      admit_safe_tag: 'Пріоритет №1',
+      admit_safe_c1_title: 'Облаштоване укриття',
+      admit_safe_c1_desc: 'Ліцей має сертифіковане укриття з вентиляцією, двома евакуаційними виходами, санвузлами, запасом питної води та медикаментів.',
+      admit_safe_c2_title: 'Аварійне живлення',
+      admit_safe_c2_desc: 'Забезпечено портативними зарядними станціями та автономними лампами для стабільного освітлення коридорів, санвузлів та укриття.',
+
+      // Pages: Students
+      page_title_students: 'Учням — Ліцей №38 м. Полтава',
+      students_badge: 'Шкільне життя',
+      students_title: 'Простір учнівського життя',
+      students_desc: 'Самоврядування, сучасний цифровий освітній центр DLC, творчі студії, олімпіади та психологічна підтримка ліцеїстів.',
+      students_search_ph: 'Пошук гуртків, активностей, порад...',
+      students_top_contact: 'Зв’язок',
+      students_dlc_badge: 'Інноваційний хаб',
+      students_dlc_title: 'DLC — Цифровий Освітній Центр Ліцею №38',
+      students_dlc_desc: 'Сучасний простір для навчання, творчості, неформальної освіти та якісного відпочинку школярів. Центр оснащений сучасними лептопами, інтерактивними панелями та швидкісним інтернетом, де учні можуть виконувати проєкти, відвідувати майстер-класи та тренінги.',
+      students_dlc_c1_title: 'Цифрова грамотність',
+      students_dlc_c1_desc: 'Основи програмування, робота з ШІ-інструментами, хмарними сервісами та медіаграмотність.',
+      students_dlc_c2_title: 'Клуби настільних ігор',
+      students_dlc_c2_desc: 'Розвиток критичного мислення, командної взаємодії та інтелектуальні турніри після уроків.',
+      students_dlc_c3_title: 'Психоемоційне розвантаження',
+      students_dlc_c3_desc: 'Арт-терапевтичні заняття, тренінги зі стресостійкості та підтримка ментального здоров’я.',
+      students_gov_title: 'Учнівське самоврядування',
+      students_gov_badge: 'Голос учнів',
+      students_gov_desc: 'Учнівський парламент Ліцею №38 — це команда лідерів, яка представляє інтереси учнівського колективу, бере участь у плануванні ліцейських подій, благодійних ярмарків, культурних та спортивних ініціатив.',
+      students_gov_c1_title: 'Президентська рада',
+      students_gov_c1_desc: 'Координація взаємодії з дирекцією ліцею та педагогічною радою, відстоювання прав учнів.',
+      students_gov_c2_title: 'Волонтерський корпус',
+      students_gov_c2_desc: 'Організація регулярних зборів на підтримку ЗСУ, допомога військовим шпиталям та тваринам.',
+      students_gov_c3_title: 'Медіа-центр ліцею',
+      students_gov_c3_desc: 'Висвітлення подій шкільного життя в соцмережах, фоторепортажі та інтерв’ю з переможцями конкурсів.',
+      students_clubs_title: 'Творчі студії та позакласна діяльність',
+      students_clubs_tag: 'Розвиток талантів',
+      students_club1_title: 'Вокальна студія',
+      students_club1_desc: 'Участь у міських та всеукраїнських пісенних фестивалях, розвиток слуху та сценічної майстерності.',
+      students_club2_title: 'Спортивні секції',
+      students_club2_desc: 'Волейбол, баскетбол, настільний теніс та шахи на базі двох спортивних залів ліцею.',
+      students_club3_title: 'Образотворче мистецтво',
+      students_club3_desc: 'Живопис, графіка, декоративно-прикладне мистецтво та оформлення виставок до святкових дат.',
+      students_club4_title: 'Робототехніка та STEM',
+      students_club4_desc: 'Конструювання, схемотехніка, алгоритміка та підготовка до змагань на базі DLC.',
+      students_man_title: 'Олімпіади та Мала академія наук (МАН)',
+      students_man_badge: 'Інтелектуальні вершини',
+      students_man_desc: 'Ліцей №38 щороку посідає високі сходинки в рейтингу результативності участі у Всеукраїнських учнівських олімпіадах та конкурсі-захисті науково-дослідницьких робіт МАН України.',
+      students_man_card_title: 'Результати олімпіад та МАН за поточний рік',
+      students_man_card_desc: 'Список переможців II (міського) та III (обласного) етапів олімпіад і конкурсів МАН.',
+      students_man_btn: 'Переглянути протоколи',
+      students_psy_title: 'Психологічна служба та безпечне середовище',
+      students_psy_tag: 'Стоп Булінг',
+      students_psy_c1_title: 'Протидія булінгу та насиллю',
+      students_psy_c1_desc: 'Якщо ви стали свідком або жертвою цькування, ви не самотні! Повідомте класного керівника, шкільного психолога або дирекцію закладу конфіденційно.',
+      students_psy_c1_link: 'Порядок подання та розгляду заяв про булінг →',
+      students_psy_c2_title: 'Консультації психолога та соцпедагога',
+      students_psy_c2_desc: 'Індивідуальні бесіди щодо адаптації до школи, подолання тривожності, профорієнтації випускників та взаєморозуміння з однолітками.',
+      students_psy_c2_room: 'Кабінет психолога: 2 поверх (щодня 08:30 – 16:00)',
+
+      // Pages: Contacts
+      page_title_contacts: 'Контакти — Ліцей №38 м. Полтава',
+      contacts_title: 'Контактна інформація',
+      contacts_desc: 'Зв’язок з адміністрацією, канцелярією та педагогічним колективом Ліцею №38 імені Івана Павловського.',
+      contacts_search_ph: 'Пошук контактів, графіка прийому...',
+      contacts_c1_title: 'Адреса ліцею',
+      contacts_c1_val: '36014, Україна, м. Полтава, вул. Юліана Матвійчука, 74',
+      contacts_c1_old: '(колишня вул. Пушкіна)',
+      contacts_c2_title: 'Телефони',
+      contacts_c2_reception: 'Приймальня:',
+      contacts_c2_duty: 'Черговий:',
+      contacts_c2_hours: 'Пн–Пт: 08:00 – 17:00',
+      contacts_c3_title: 'Електронна пошта',
+      contacts_c3_desc: 'Офіційне листування та звернення громадян',
+      contacts_hours_title: 'Графік прийому громадян',
+      contacts_h_dir_role: 'Директор ліцею',
+      contacts_h_dir_name: 'Веркалець Тетяна Ярославівна',
+      contacts_h_dir_time: 'Понеділок: 14:00 – 17:00 | Четвер: 09:00 – 12:00',
+      contacts_h_dep_role: 'Заступники з навчально-виховної роботи',
+      contacts_h_dep_name: 'Старостенко Наталія Анатоліївна та заступники директора',
+      contacts_h_dep_time: 'Вівторок: 10:00 – 13:00 | П’ятниця: 14:00 – 16:30',
+      contacts_h_sec_role: 'Канцелярія та видача довідок',
+      contacts_h_sec_name: 'Секретар закладу',
+      contacts_h_sec_time: 'Щодня (Пн–Пт): 09:00 – 16:00 (обідня перерва 12:30 – 13:00)',
+      contacts_form_title: 'Зворотний зв’язок',
+      contacts_lbl_name: 'Ваше ім’я та прізвище *',
+      contacts_lbl_phone: 'Телефон *',
+      contacts_lbl_email: 'E-mail',
+      contacts_lbl_topic: 'Тема звернення',
+      contacts_opt_1: 'Питання щодо вступу до 1 чи 10 класу',
+      contacts_opt_2: 'Отримання довідки з місця навчання',
+      contacts_opt_3: 'Організація освітнього процесу та розклад',
+      contacts_opt_4: 'Співпраця та благодійна допомога',
+      contacts_opt_5: 'Інше питання',
+      contacts_lbl_msg: 'Повідомлення *',
+      contacts_msg_ph: 'Напишіть ваше повідомлення тут...',
+      contacts_send_btn: 'Надіслати звернення',
+      contacts_map_title: 'Як до нас дістатися',
+      contacts_map_tag: 'Зупинки громадського транспорту',
+      contacts_routes_title: 'Маршрути транспорту',
+      contacts_routes_trolley: 'Тролейбуси: №1, №4, №12 (зупинка «вул. Юліана Матвійчука» або «Парк Перемоги»).',
+      contacts_routes_minibus: 'Маршрутні таксі: міські маршрути сполучення «Центр — Сади-1, 2», «Південний вокзал — Алмазний».',
+      contacts_entrance_tip: 'Центральний вхід до школи облаштований зручним пандусом та кнопкою виклику чергового.'
+    },
+
+    en: {
+      // Common & Layout
+      page_title_index: 'Poltava Ivan Pavlovskyi Lyceum 38',
+      brand_name: 'Poltava Ivan Pavlovskyi Lyceum 38',
+      brand_sub: '',
+      brand_city: '',
+      brand_badge: 'Poltava Ivan Pavlovskyi Lyceum 38',
+      nav_home: 'Home',
+      nav_about: 'About Us',
+      nav_education: 'Academics',
+      nav_students: 'For Students',
+      nav_admissions: 'Parents',
+      nav_admissions_full: 'Admissions & Parents',
+      nav_news: 'News',
+      nav_public_info: 'Public Info',
+      nav_contacts: 'Contacts',
+      sidebar_quote: 'Education is the freedom of choice and the power to change the world.',
+      search_placeholder: 'Search...',
+      top_bells: 'Schedule',
+      a11y_btn: 'Accessibility',
+      a11y_title: 'High contrast and accessibility mode',
+      a11y_aria: 'Increase font size and contrast',
+      skip_to_content: 'Skip to content',
+      footer_motto: 'Lyceum No. 38 — together towards success!',
+      footer_addr: '74 Yuliana Matviychuka St., Poltava, Ukraine',
+      footer_copy: 'Lyceum No. 38 Poltava',
+
+      // Hero
+      hero_eyebrow: 'Welcome to',
+      hero_title_html: '<span class="hero__line">Poltava Ivan</span><span class="hero__line">Pavlovskyi</span><span class="hero__line">Lyceum 38</span>',
+      hero_vision_label: 'Our Vision',
+      hero_lead: 'A lyceum of successful and happy students, motivated qualified teachers, and parents open to fruitful cooperation.',
+      hero_btn_about: 'Public Information',
+      hero_btn_admit: 'Admissions 2027',
+      hero_mission_label: 'Lyceum Mission',
+      hero_mission_text: '«A successful child — a happy family.»',
+
+      // Features
+      feat_1_title: 'Quality Education',
+      feat_1_desc: 'Modern methodology and highly experienced teachers',
+      feat_2_title: 'Talent Growth',
+      feat_2_desc: 'Academic, creative and athletic opportunities',
+      feat_3_title: 'Friendly Community',
+      feat_3_desc: 'Mutual support, respect and team spirit',
+      feat_4_title: 'Patriotic Spirit',
+      feat_4_desc: 'Dedication to Ukraine and our home city',
+      feat_5_title: 'Modern Facilities',
+      feat_5_desc: 'Comfortable environment for effective learning',
+      feat_6_title: 'Personal Development',
+      feat_6_desc: 'Every single student matters and thrives',
+
+      // News & Facebook Section
+      news_title: 'Lyceum News',
+      news_subtitle: 'Official events, student accomplishments and daily life of our school family',
+      news_fb_link: 'Facebook Page',
+      fb_widget_title: 'Official Facebook Feed',
+      fb_widget_sub: 'Live updates from Poltava Lyceum No. 38',
+      fb_fallback_title: 'The lyceum on Facebook',
+      fb_fallback_desc: 'Photos, announcements and news from our lyceum community are posted in our Facebook group.',
+      fb_fallback_btn: 'Open on Facebook',
+      community_badge: 'Media Space',
+      community_title: 'Join Our Community',
+      community_desc: 'Stay tuned to school life, watch video reports and get instant announcements on our official channels.',
+      comm_fb_sub: 'Official Facebook page',
+      comm_yt_sub: 'Video archive & concerts',
+      comm_tg_sub: 'Lyceum Digital Center',
+      pinned_heading: 'Featured Events & Announcements',
+      pinned_tag1: 'Event',
+      pinned_date1: 'October 02, 2026',
+      pinned_title1: "Teacher's Day Celebration",
+      pinned_desc1: 'Festive concert, warm greetings from the student council and art exhibitions.',
+      pinned_tag2: 'Olympiads',
+      pinned_date2: 'September 28, 2026',
+      pinned_title2: 'Top Ranks in City Science Olympiads',
+      pinned_desc2: 'Lyceum students demonstrated top knowledge in mathematics and physics at city competitions.',
+
+      // Space Gallery Section
+      space_title: 'Lyceum Space',
+      space_more: 'Gallery',
+      space_card1: 'Modern Classrooms',
+      space_card2: 'New Equipment',
+      space_card3: 'Lounge Zones',
+      space_card4: 'Gymnasium',
+      admit_script: 'Where<br>dreams<br>are born',
+      admit_title: 'Admissions 2026',
+      admit_desc: 'Learn about admission conditions, required documents and key dates.',
+      admit_btn: 'Details',
+
+      // Bells Schedule Section
+      bells_title: 'Bell Schedule',
+      bells_tab1: 'Grade 1',
+      bells_tab2a: 'Grades 2–4 · Shift I',
+      bells_tab2b: 'Grades 2–4 · Shift II',
+      bells_tab3: 'Grades 5–11',
+      bells_ruler_hint: 'Hover along the timeline to inspect any moment of the day',
+      live_state_init: 'Bell Schedule',
+      live_sub_init: 'Lesson 1 at 08:00',
+
+      // Pages: About
+      page_title_about: 'About Us — Ivan Pavlovsky Lyceum No. 38 Poltava',
+      about_badge: 'School Profile',
+      about_title: 'About Lyceum No. 38',
+      about_desc: 'Municipal Institution "Poltava Lyceum No. 38 named after Ivan Pavlovsky of Poltava City Council" is a space for successful children, open educators, and happy families.',
+      about_stat1_num: '1990',
+      about_stat1_lbl: 'Year of Foundation',
+      about_stat2_num: '35+',
+      about_stat2_lbl: 'Years of Tradition',
+      about_stat3_num: '1711',
+      about_stat3_lbl: 'Enrolled Students',
+      about_stat4_num: '97',
+      about_stat4_lbl: 'Qualified Teachers',
+      about_phil_title: 'Our Philosophy',
+      about_vision_h3: 'Our Vision',
+      about_vision_p: 'A lyceum of successful, happy students, motivated, qualified educators, and parents open to productive partnership.',
+      about_mission_h3: 'Our Mission & Motto',
+      about_mission_p_html: '<strong>«A successful child — a happy family»</strong>. We foster an environment where every student feels supported, develops their unique talents, and believes in their potential.',
+      about_patron_title: 'Patron of the School — Ivan Frantsovych Pavlovsky',
+      about_patron_p1: 'Ivan Frantsovych Pavlovsky (1851–1922) was an eminent Ukrainian historian, archivist, researcher of Poltava regional heritage, educator and public figure.',
+      about_patron_p2: 'Naming the lyceum in his honor in 2021 represents the deep connection between Poltava academic traditions and modern innovative school education.',
+      about_admin_title: 'School Administration',
+      about_req_title: 'Legal Requisites & Contacts',
+      about_staff_title: 'Teaching Staff',
+      about_staff_count: '9 Methodological Departments',
+      about_staff_lead: 'Our lyceum employs 97 experienced teachers, including methodologist teachers, senior teachers, and honours of education. The educational process is coordinated by specialized departments:',
+      mo_photo_badge: 'Department Photo',
+      mo_view_stage: 'Interactive Showcase',
+      mo_view_grid: 'All 9 Departments',
+      mo_1_title: 'Dept. of Ukrainian Language & Literature',
+      mo_1_desc: 'Cultivating native language excellence, literary creativity, and preparing winners of national language competitions.',
+      mo_2_title: 'Dept. of Foreign Languages',
+      mo_2_desc: 'Building fluency in European languages, communicative confidence, and international educational partnerships.',
+      mo_3_title: 'Dept. of Mathematics',
+      mo_3_desc: 'Developing logical and analytical thinking, providing in-depth preparation for NMT exams, Olympiads, and JAS research.',
+      mo_4_title: 'Dept. of Computer Science',
+      mo_4_desc: 'Teaching modern programming, algorithms, cybersecurity, robotics, and digital skills in our DLC hub.',
+      mo_5_title: 'Dept. of Social Sciences & Humanities',
+      mo_5_desc: 'Exploring the history of Ukraine and Poltava region, fostering civic awareness, legal culture, and critical thinking.',
+      mo_6_title: 'Dept. of Natural Sciences',
+      mo_6_desc: 'Combining fundamental science with hands-on laboratory experiments in physics, chemistry, biology, geography, and ecology.',
+      mo_7_title: 'Dept. of Arts & World Literature',
+      mo_7_desc: 'Discovering masterpieces of world literature, fine arts, and music while nurturing creativity and aesthetic appreciation.',
+      mo_8_title: 'Dept. of Primary School & Aftercare',
+      mo_8_desc: 'Creating a warm, safe, and inspiring New Ukrainian School environment for our youngest students in Grades 1–4.',
+      mo_9_title: 'Dept. of Physical Education & Defense',
+      mo_9_desc: 'Strengthening physical health, team spirit, athletic excellence, first-aid skills, and defense readiness.',
+
+      // Pages: Education
+      page_title_education: 'Academics — Lyceum No. 38 Poltava',
+      edu_badge: 'Academic Organization',
+      edu_title: 'Academic Process',
+      edu_desc: 'Bell schedule, forms of education, assessment criteria, STEM education, state certification and exam preparation.',
+      edu_shifts_title: 'Working Hours & Bell Schedule',
+      edu_mode_tag: 'Blended Learning Mode',
+      edu_shift_schedule: 'Shift Schedule:',
+      edu_shift_1: 'Grades 1–2: 1st shift (morning)',
+      edu_shift_2: 'Grades 3–4: 2nd shift (afternoon)',
+      edu_gpd_title: 'Extended Day Group (Aftercare):',
+      edu_gpd_hours: 'Hours: 12:00 – 18:00',
+      edu_gpd_desc: 'Meals, outdoor walks, developmental activities',
+      edu_lib_title: 'Lyceum Library:',
+      edu_lib_hours: 'Working hours: 08:00 – 17:00',
+      edu_lib_desc: 'Reading hall and media library',
+      edu_lesson_schedule: 'Daily Lesson Schedule:',
+      edu_forms_h2: 'Available Forms of Education',
+      edu_form1_title: 'In-Person & Blended Learning',
+      edu_form1_desc: 'A combination of in-person classes in certified classrooms with safety shelters and synchronous online lessons.',
+      edu_form2_title: 'Distance Learning',
+      edu_form2_desc: 'Organization of the educational process powered by Google Workspace for Education for remote students.',
+      edu_form3_title: 'Homeschooling & External Studies',
+      edu_form3_desc: 'Personalized educational track with mandatory semester and annual assessments by lyceum teachers.',
+      edu_criteria_h2: 'Academic Achievement Assessment Criteria',
+      edu_criteria_desc: 'Student assessment is carried out on a 12-point scale according to the Ministry of Education orders. Review detailed subject criteria:',
+      edu_dlc_h2: 'Digital Learning Center (DLC) & STEM',
+      edu_dlc_tag: 'Innovation Space',
+      edu_dlc_p1: '<strong>DLC (Digital Learning Center)</strong> at Lyceum No. 38 is a modern high-tech hub for students equipped with computers, robotics kits, and interactive displays.',
+      edu_dlc_p2: 'Here students catch up on learning gaps, prepare projects, learn programming, and attend media literacy workshops.',
+      edu_dlc_btn: 'DLC Center Telegram Channel',
+      edu_atest_h2: 'Teacher Certification 2025–2026',
+      edu_atest_desc: 'Official schedules of certification commission meetings, lists of certified teachers, and professional development files:',
+      edu_atest_link: 'Certification and Training Materials 2025–2026',
+      edu_atest_sub: 'Open folder with protocols and orders (Google Drive)',
+
+      // Pages: Public Info
+      page_title_public: 'Public Information — Lyceum No. 38 Poltava',
+      pub_badge: 'Art. 30 Law of Ukraine On Education',
+      pub_title: 'Transparency & Public Accountability',
+      pub_desc: 'Complete collection of normative documents, financial statements, school charter, educational programs and public procurement justification registry.',
+      pub_drive_title: 'Official Documents & Reports (Google Drive)',
+      pub_doc1_title: 'Constituent Documents',
+      pub_doc1_meta: 'School charter, license, structure (Google Drive)',
+      pub_doc2_title: 'Budget & Finances',
+      pub_doc2_meta: 'Financial statements, revenue and fund usage',
+      pub_doc3_title: 'Annual Report & Monitoring',
+      pub_doc3_meta: 'Principal’s report, educational quality results',
+      pub_doc4_title: 'Educational Programs',
+      pub_doc4_meta: 'Curricula and specialized tracks',
+      pub_doc5_title: 'Textbook Provision',
+      pub_doc5_meta: 'List of electronic and print textbooks',
+      pub_doc6_title: 'Facilities & Equipment',
+      pub_doc6_meta: 'Overview of infrastructure and classrooms',
+      pub_prozorro_title: 'Public Procurement — Justification Registry',
+      pub_prozorro_law: 'Pursuant to Resolution No. 710 of the CMU',
+      pub_prozorro_desc: 'Technical and quality specifications, budget allocations, and expected values:',
+      pub_safe_title: 'Safe Educational Environment & Inclusion',
+      pub_safe_c1_title: 'Anti-Bullying Prevention',
+      pub_safe_c1_desc: 'Response procedure for bullying incidents, violence prevention and intervention action plan.',
+      pub_safe_c1_hotline: 'Hotline: 116 111 / 1545',
+      pub_safe_c2_title: 'Accessibility Conditions (Inclusion)',
+      pub_safe_c2_desc: 'Entrance equipped with a ramp, wide doorways ensure unobstructed movement for wheelchair users.',
+      pub_safe_c2_badge: 'Facility accessible for persons with reduced mobility',
+      pub_safe_c3_title: 'Language of Instruction',
+      pub_safe_c3_desc: 'According to Art. 7 of the Law of Ukraine On Education, the language of the educational process is the state Ukrainian language.',
+
+      // Pages: Admissions
+      page_title_admissions: 'Admissions & Parents — Lyceum No. 38 Poltava',
+      admissions_badge: 'Admissions Campaign',
+      admissions_title: 'Admissions & Information for Parents',
+      admissions_desc: 'Comprehensive information about admission to Grades 1 and 10, required documents, designated residential territory and school safety.',
+      admit_promo_tag: '2026 Admissions Campaign',
+      admit_promo_title: 'Where Dreams Are Born!',
+      admit_promo_desc: 'Poltava Lyceum No. 38 gladly opens its doors to future first-graders and high school students. We provide high-quality education, emotional well-being, and a secure modern environment.',
+      admit_promo_btn1: 'To 1st Grade',
+      admit_promo_btn10: 'To 10th Grade',
+      admit_g1_title: 'Admission to 1st Grade',
+      admit_g1_badge: 'Priority Enrollment Right',
+      admit_g1_docs_title: 'Required Documents Checklist:',
+      admit_g1_doc1: 'Application from one parent (or legal guardian);',
+      admit_g1_doc2: 'Copy of child’s birth certificate (original presented);',
+      admit_g1_doc3: 'Original medical certificate Form No. 086-1/o;',
+      admit_g1_doc4: 'Proof of child’s residence within the school catchment area (for priority right).',
+      admit_g1_prio_title: 'Who qualifies for priority enrollment:',
+      admit_g1_prio1: 'Children residing in the designated school catchment area;',
+      admit_g1_prio2: 'Siblings of students currently studying at the lyceum;',
+      admit_g1_prio3: 'Children of lyceum staff;',
+      admit_g1_prio4: 'Children with special educational needs living in the school neighborhood.',
+      admit_g10_title: 'Admissions to 10th Profile Grades',
+      admit_g10_desc: 'In high school, specialized profile education is organized across academic fields:',
+      admit_g10_math_title: 'Mathematics & IT Profile',
+      admit_g10_math_desc: 'Advanced study of algebra, geometry, computer science, and IT skills.',
+      admit_g10_phil_title: 'Philology & Languages Profile',
+      admit_g10_phil_desc: 'Ukrainian language & literature and intensive English study.',
+      admit_g10_sci_title: 'Natural Sciences Profile',
+      admit_g10_sci_desc: 'Biology, chemistry, and physics for future medics and scientists.',
+      admit_safe_title: 'Safety: Shelters & Power Supply',
+      admit_safe_tag: 'Priority #1',
+      admit_safe_c1_title: 'Certified Shelter',
+      admit_safe_c1_desc: 'The lyceum has a certified civil defense shelter with ventilation, two exits, restrooms, water reserves, and first-aid kits.',
+      admit_safe_c2_title: 'Backup Power',
+      admit_safe_c2_desc: 'Equipped with portable power stations and autonomous lighting for corridors, restrooms, and shelters.',
+
+      // Pages: Students
+      page_title_students: 'For Students — Lyceum No. 38 Poltava',
+      students_badge: 'School Life',
+      students_title: 'Student Life Space',
+      students_desc: 'Student government, modern Digital Learning Center (DLC), creative clubs, Olympiads and psychological counseling.',
+      students_search_ph: 'Search clubs, activities, advice...',
+      students_top_contact: 'Contact',
+      students_dlc_badge: 'Innovation Hub',
+      students_dlc_title: 'DLC — Digital Learning Center of Lyceum No. 38',
+      students_dlc_desc: 'A modern space for learning, creativity, non-formal education, and quality recreation. Equipped with laptops, interactive displays, and high-speed internet.',
+      students_dlc_c1_title: 'Digital Literacy',
+      students_dlc_c1_desc: 'Coding fundamentals, AI tools, cloud services, and media literacy.',
+      students_dlc_c2_title: 'Board Games Club',
+      students_dlc_c2_desc: 'Developing critical thinking, teamwork, and after-school tournaments.',
+      students_dlc_c3_title: 'Emotional Well-Being',
+      students_dlc_c3_desc: 'Art therapy sessions, stress resilience workshops, and mental health support.',
+      students_gov_title: 'Student Government',
+      students_gov_badge: 'Student Voice',
+      students_gov_desc: 'The Lyceum No. 38 Student Parliament represents student interests, co-organizing school events, charity fairs, cultural, and sports initiatives.',
+      students_gov_c1_title: 'Presidential Council',
+      students_gov_c1_desc: 'Liaison with school leadership and faculty council, advocating student rights.',
+      students_gov_c2_title: 'Volunteer Corps',
+      students_gov_c2_desc: 'Charity drives supporting Ukraine’s Armed Forces, military hospitals, and animal shelters.',
+      students_gov_c3_title: 'Lyceum Media Center',
+      students_gov_c3_desc: 'Coverage of school events in social media, photo reportages, and winner interviews.',
+      students_clubs_title: 'Creative Studios & Extracurriculars',
+      students_clubs_tag: 'Talent Development',
+      students_club1_title: 'Vocal Studio',
+      students_club1_desc: 'Performance in city and national song contests, developing vocal and stage skills.',
+      students_club2_title: 'Sports Sections',
+      students_club2_desc: 'Volleyball, basketball, table tennis, and chess in two school gymnasiums.',
+      students_club3_title: 'Fine Arts',
+      students_club3_desc: 'Painting, graphic arts, crafts, and festive exhibition decorations.',
+      students_club4_title: 'Robotics & STEM',
+      students_club4_desc: 'Building, circuits, algorithmic thinking, and robotics competitions at DLC.',
+      students_man_title: 'Olympiads & Junior Academy of Sciences (JAS)',
+      students_man_badge: 'Academic Excellence',
+      students_man_desc: 'Lyceum No. 38 consistently ranks high in national subject Olympiads and research defense competitions of JAS Ukraine.',
+      students_man_card_title: 'Current Year Olympiads & JAS Results',
+      students_man_card_desc: 'List of winners of city and regional stages of subject Olympiads and research contests.',
+      students_man_btn: 'View Protocols',
+      students_psy_title: 'Psychological Service & Safe Space',
+      students_psy_tag: 'Stop Bullying',
+      students_psy_c1_title: 'Bullying & Violence Prevention',
+      students_psy_c1_desc: 'If you witness or experience bullying, you are not alone! Report confidentially to a teacher, counselor, or principal.',
+      students_psy_c1_link: 'Bullying reporting & review procedure →',
+      students_psy_c2_title: 'Counselor & Social Worker Sessions',
+      students_psy_c2_desc: 'One-on-one sessions for school adjustment, stress management, career guidance, and peer relations.',
+      students_psy_c2_room: 'Psychologist’s office: 2nd floor (Mon-Fri 08:30 – 16:00)',
+
+      // Pages: Contacts
+      page_title_contacts: 'Contacts — Lyceum No. 38 Poltava',
+      contacts_title: 'Contact Information',
+      contacts_desc: 'Reach out to the administration, office reception and faculty of Ivan Pavlovsky Lyceum No. 38.',
+      contacts_search_ph: 'Search contacts, reception hours...',
+      contacts_c1_title: 'Lyceum Address',
+      contacts_c1_val: '36014, Ukraine, Poltava, 74 Yuliana Matviychuka St.',
+      contacts_c1_old: '(formerly Pushkina St.)',
+      contacts_c2_title: 'Phone Numbers',
+      contacts_c2_reception: 'Reception:',
+      contacts_c2_duty: 'Duty officer:',
+      contacts_c2_hours: 'Mon–Fri: 08:00 – 17:00',
+      contacts_c3_title: 'E-mail',
+      contacts_c3_desc: 'Official correspondence and citizen inquiries',
+      contacts_hours_title: 'Citizen Reception Hours',
+      contacts_h_dir_role: 'Lyceum Principal',
+      contacts_h_dir_name: 'Tetiana Yaroslavivna Verkalets',
+      contacts_h_dir_time: 'Monday: 14:00 – 17:00 | Thursday: 09:00 – 12:00',
+      contacts_h_dep_role: 'Vice Principals of Academic Affairs',
+      contacts_h_dep_name: 'Nataliia Starostenko & Vice Principals',
+      contacts_h_dep_time: 'Tuesday: 10:00 – 13:00 | Friday: 14:00 – 16:30',
+      contacts_h_sec_role: 'Chancellery & Certificate Issuance',
+      contacts_h_sec_name: 'School Secretary',
+      contacts_h_sec_time: 'Daily (Mon–Fri): 09:00 – 16:00 (lunch break 12:30 – 13:00)',
+      contacts_form_title: 'Feedback & Inquiries',
+      contacts_lbl_name: 'Full Name *',
+      contacts_lbl_phone: 'Phone Number *',
+      contacts_lbl_email: 'E-mail',
+      contacts_lbl_topic: 'Subject',
+      contacts_opt_1: 'Admissions to Grade 1 or 10',
+      contacts_opt_2: 'Requesting an enrollment certificate',
+      contacts_opt_3: 'Academic schedule & process',
+      contacts_opt_4: 'Partnership & donations',
+      contacts_opt_5: 'Other inquiry',
+      contacts_lbl_msg: 'Message *',
+      contacts_msg_ph: 'Write your message here...',
+      contacts_send_btn: 'Send Inquiry',
+      contacts_map_title: 'How to Reach Us',
+      contacts_map_tag: 'Public Transit Stops',
+      contacts_routes_title: 'Transit Routes',
+      contacts_routes_trolley: 'Trolleybuses: No. 1, 4, 12 (Stop "Yuliana Matviychuka St." or "Peremohy Park").',
+      contacts_routes_minibus: 'Minibuses: City routes connecting "Center — Sady-1, 2", "Pivdennyi Station — Almaznyi".',
+      contacts_entrance_tip: 'The main entrance features an accessible ramp and an attendant call button.'
+    }
+  };
+
+  const setLanguage = (lang) => {
+    if (!translations[lang]) lang = DEFAULT_LANG;
+    try {
+      localStorage.setItem(STORAGE_KEY, lang);
+    } catch (e) {}
+
+    document.documentElement.lang = lang;
+
+    // Update switcher active states
+    document.querySelectorAll('[data-lang-switch]').forEach(el => {
+      const isTarget = el.dataset.langSwitch === lang;
+      el.classList.toggle('is-active', isTarget);
+      el.classList.toggle('active', isTarget);
+      el.setAttribute('aria-pressed', isTarget ? 'true' : 'false');
+    });
+
+    // Translate page title
+    const pageTitleKey = document.documentElement.dataset.i18nTitleKey;
+    if (pageTitleKey && translations[lang][pageTitleKey]) {
+      document.title = translations[lang][pageTitleKey];
+    }
+
+    // Translate textContent
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.dataset.i18n;
+      if (translations[lang] && translations[lang][key] !== undefined) {
+        el.textContent = translations[lang][key];
+      }
+    });
+
+    // Translate innerHTML
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const key = el.dataset.i18nHtml;
+      if (translations[lang] && translations[lang][key] !== undefined) {
+        el.innerHTML = translations[lang][key];
+      }
+    });
+
+    // Translate placeholder
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.dataset.i18nPlaceholder;
+      if (translations[lang] && translations[lang][key] !== undefined) {
+        el.placeholder = translations[lang][key];
+      }
+    });
+
+    // Translate aria-label
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+      const key = el.dataset.i18nAria;
+      if (translations[lang] && translations[lang][key] !== undefined) {
+        el.setAttribute('aria-label', translations[lang][key]);
+      }
+    });
+
+    // Translate title
+    document.querySelectorAll('[data-i18n-title]').forEach(el => {
+      const key = el.dataset.i18nTitle;
+      if (translations[lang] && translations[lang][key] !== undefined) {
+        el.setAttribute('title', translations[lang][key]);
+      }
+    });
+
+    // Notify other components (like live bell schedule)
+    window.dispatchEvent(new CustomEvent('langchange', { detail: { lang } }));
+  };
+
+  // Determine starting language
+  let currentLang = DEFAULT_LANG;
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved && translations[saved]) {
+      currentLang = saved;
+    } else if (document.documentElement.lang && translations[document.documentElement.lang]) {
+      currentLang = document.documentElement.lang;
+    }
+  } catch (e) {}
+
+  window.i18n = {
+    setLanguage,
+    getLanguage: () => currentLang,
+    t: (key) => (translations[document.documentElement.lang] || translations[DEFAULT_LANG])[key] || key
+  };
+
+  const init = () => {
+    document.querySelectorAll('[data-lang-switch]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetLang = btn.dataset.langSwitch;
+        currentLang = targetLang;
+        setLanguage(targetLang);
+      });
+    });
+    setLanguage(currentLang);
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
