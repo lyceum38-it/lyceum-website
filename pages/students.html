@@ -49,14 +49,14 @@
 
     <!-- LEFT SIDEBAR -->
         <!-- ================= SIDEBAR ================= -->
-    <aside class="side" id="side" aria-label="Меню сайту">
+    <aside class="side" id="side" aria-label="Меню сайту" data-i18n-aria="stu_side_aria">
         <a href="../index.html" class="side__brand">
             <img src="../images/logo_school_38.svg" alt="Емблема Ліцею №38" width="76" height="76">
             <b data-i18n="brand_name">Ліцей №38</b>
             <span data-i18n="brand_sub">імені Івана Павловського</span>
             <small data-i18n="brand_city">м. Полтава</small>
         </a>
-        <nav class="side__nav" aria-label="Основна навігація">
+        <nav class="side__nav" aria-label="Основна навігація" data-i18n-aria="stu_nav_aria">
         <a href="../index.html"><i class="fi fi-rr-home" aria-hidden="true"></i><span data-i18n="nav_home">Головна</span></a>
         <a href="about.html"><i class="fi fi-rr-bank" aria-hidden="true"></i><span data-i18n="nav_about">Про ліцей</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
         <a href="education.html"><i class="fi fi-rr-book-open-cover" aria-hidden="true"></i><span data-i18n="nav_education">Освітній процес</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
@@ -82,12 +82,12 @@
     <main class="portal-main" id="main-content" tabindex="-1">
 
                 <header class="portal-topbar">
-            <button class="topbar-menu-toggle" id="menuToggle" aria-label="Відкрити меню" aria-expanded="false" aria-controls="side">
+            <button class="topbar-menu-toggle" id="menuToggle" aria-label="Відкрити меню" data-i18n-aria="stu_menu_aria" aria-expanded="false" aria-controls="side">
                 <i class="fi fi-rr-menu-burger" aria-hidden="true"></i>
             </button>
             <div class="topbar-search">
                 <i class="fi fi-rr-search" aria-hidden="true"></i>
-                <input type="search" placeholder="Пошук..." aria-label="Пошук по сайту" data-i18n-placeholder="search_placeholder">
+                <input type="search" placeholder="Пошук..." aria-label="Пошук по сайту" data-i18n-placeholder="search_placeholder" data-i18n-aria="stu_search_aria">
             </div>
             <div class="topbar-lang">
                 <a href="#" class="active" data-lang-switch="uk" title="Українська версія">UA</a>
@@ -98,13 +98,13 @@
         </header>
 
         <section class="portal-subpage-header">
-            <nav class="portal-breadcrumbs" aria-label="Навігаційний шлях">
-                <a href="../index.html">Головна</a>
+            <nav class="portal-breadcrumbs" aria-label="Навігаційний шлях" data-i18n-aria="stu_breadcrumbs_aria">
+                <a href="../index.html" data-i18n="nav_home">Головна</a>
                 <span aria-hidden="true">/</span>
-                <span aria-current="page">Учням</span>
+                <span aria-current="page" data-i18n="nav_students">Учням</span>
             </nav>
-            <h1 class="subpage-title">Учням</h1>
-            <p class="subpage-desc">
+            <h1 class="subpage-title" data-i18n="nav_students">Учням</h1>
+            <p class="subpage-desc" data-i18n="stu_desc">
                 Самоврядування, цифровий освітній центр DLC, творчі студії, виховна та проєктна діяльність, олімпіади й психологічна підтримка.
             </p>
         </section>
@@ -114,35 +114,35 @@
             <!-- DLC Banner & Info -->
             <section class="portal-section-card">
                 <div class="card-heading-group">
-                    <h2 class="card-main-title"><i class="fi fi-rr-laptop" aria-hidden="true"></i> DLC — Цифровий Освітній Центр Ліцею №38</h2>
+                    <h2 class="card-main-title"><i class="fi fi-rr-laptop" aria-hidden="true"></i> <span data-i18n="stu_dlc_title">DLC — Цифровий Освітній Центр Ліцею №38</span></h2>
                     <a href="https://t.me/dlc_poltava" target="_blank" rel="noopener" class="portal-action-pill">
                         <i class="fi fi-brands-telegram" aria-hidden="true"></i> Telegram DLC
                     </a>
                 </div>
-                <p class="sub-lead">
+                <p class="sub-lead" data-i18n="stu_dlc_desc">
                     Сучасний простір для навчання, творчості, неформальної освіти та відпочинку школярів. Центр оснащений лептопами, інтерактивними панелями та швидкісним інтернетом для проєктів, майстер-класів і тренінгів.
                 </p>
                 <div class="sub-grid-3">
                     <div class="sub-card">
                         <div class="sub-card__head">
                             <i class="fi fi-rr-code-simple sub-card__icon" aria-hidden="true"></i>
-                            <h3>Цифрова грамотність</h3>
+                            <h3 data-i18n="stu_dlc_c1_title">Цифрова грамотність</h3>
                         </div>
-                        <p>Основи програмування, робота з ШІ-інструментами, хмарними сервісами та медіаграмотність.</p>
+                        <p data-i18n="stu_dlc_c1_desc">Основи програмування, робота з ШІ-інструментами, хмарними сервісами та медіаграмотність.</p>
                     </div>
                     <div class="sub-card">
                         <div class="sub-card__head">
                             <i class="fi fi-rr-gamepad sub-card__icon" aria-hidden="true"></i>
-                            <h3>Клуби настільних ігор</h3>
+                            <h3 data-i18n="stu_dlc_c2_title">Клуби настільних ігор</h3>
                         </div>
-                        <p>Розвиток критичного мислення, командної взаємодії та інтелектуальні турніри після уроків.</p>
+                        <p data-i18n="stu_dlc_c2_desc">Розвиток критичного мислення, командної взаємодії та інтелектуальні турніри після уроків.</p>
                     </div>
                     <div class="sub-card">
                         <div class="sub-card__head">
                             <i class="fi fi-rr-comment-heart sub-card__icon" aria-hidden="true"></i>
-                            <h3>Психоемоційне розвантаження</h3>
+                            <h3 data-i18n="stu_dlc_c3_title">Психоемоційне розвантаження</h3>
                         </div>
-                        <p>Арт-терапевтичні заняття, тренінги зі стресостійкості та підтримка ментального здоров'я.</p>
+                        <p data-i18n="stu_dlc_c3_desc">Арт-терапевтичні заняття, тренінги зі стресостійкості та підтримка ментального здоров'я.</p>
                     </div>
                 </div>
             </section>
@@ -150,23 +150,23 @@
             <!-- Student Parliament / Self-Government -->
             <section class="portal-section-card">
                 <div class="card-heading-group">
-                    <h2 class="card-main-title"><i class="fi fi-rr-id-badge" aria-hidden="true"></i> Учнівське самоврядування</h2>
+                    <h2 class="card-main-title"><i class="fi fi-rr-id-badge" aria-hidden="true"></i> <span data-i18n="stu_gov_title">Учнівське самоврядування</span></h2>
                 </div>
-                <p class="sub-lead">
+                <p class="sub-lead" data-i18n="stu_gov_desc">
                     Учнівський парламент Ліцею №38 представляє інтереси учнівського колективу, бере участь у плануванні ліцейських подій, благодійних ярмарків, культурних та спортивних ініціатив.
                 </p>
                 <div class="sub-grid-3">
                     <div class="sub-card">
-                        <h3>Президентська рада</h3>
-                        <p>Координація взаємодії з дирекцією ліцею та педагогічною радою, відстоювання прав учнів.</p>
+                        <h3 data-i18n="stu_gov_c1_title">Президентська рада</h3>
+                        <p data-i18n="stu_gov_c1_desc">Координація взаємодії з дирекцією ліцею та педагогічною радою, відстоювання прав учнів.</p>
                     </div>
                     <div class="sub-card">
-                        <h3>Волонтерський корпус</h3>
-                        <p>Організація регулярних зборів на підтримку ЗСУ, допомога військовим шпиталям та притулкам.</p>
+                        <h3 data-i18n="stu_gov_c2_title">Волонтерський корпус</h3>
+                        <p data-i18n="stu_gov_c2_desc">Організація регулярних зборів на підтримку ЗСУ, допомога військовим шпиталям та притулкам.</p>
                     </div>
                     <div class="sub-card">
-                        <h3>Медіа-центр ліцею</h3>
-                        <p>Висвітлення подій шкільного життя в соцмережах, фоторепортажі та інтерв’ю з переможцями конкурсів.</p>
+                        <h3 data-i18n="stu_gov_c3_title">Медіа-центр ліцею</h3>
+                        <p data-i18n="stu_gov_c3_desc">Висвітлення подій шкільного життя в соцмережах, фоторепортажі та інтерв’ю з переможцями конкурсів.</p>
                     </div>
                 </div>
             </section>
@@ -174,25 +174,25 @@
             <!-- Educational Work & Project Activity -->
             <section class="portal-section-card" id="projects">
                 <div class="card-heading-group">
-                    <h2 class="card-main-title"><i class="fi fi-rr-apps" aria-hidden="true"></i> Виховна робота та учнівські проєкти</h2>
+                    <h2 class="card-main-title"><i class="fi fi-rr-apps" aria-hidden="true"></i> <span data-i18n="stu_proj_title">Виховна робота та учнівські проєкти</span></h2>
                     <a href="projects.html" class="portal-action-pill">
-                        <i class="fi fi-rr-bulb" aria-hidden="true"></i> Проєктна діяльність
+                        <i class="fi fi-rr-bulb" aria-hidden="true"></i> <span data-i18n="nav_projects">Проєктна діяльність</span>
                     </a>
                 </div>
                 <div class="sub-grid-2">
                     <div class="sub-card">
                         <div class="sub-card__head">
                             <i class="fi fi-rr-flag sub-card__icon" aria-hidden="true"></i>
-                            <h3>Виховна робота</h3>
+                            <h3 data-i18n="stu_proj_c1_title">Виховна робота</h3>
                         </div>
-                        <p>Національно-патріотичне виховання, тематичні тижні, благодійні акції, родинні свята та формування активної громадянської позиції учнів.</p>
+                        <p data-i18n="stu_proj_c1_desc">Національно-патріотичне виховання, тематичні тижні, благодійні акції, родинні свята та формування активної громадянської позиції учнів.</p>
                     </div>
                     <div class="sub-card">
                         <div class="sub-card__head">
                             <i class="fi fi-rr-bulb sub-card__icon" aria-hidden="true"></i>
-                            <h3>Профільні та дослідницькі проєкти</h3>
+                            <h3 data-i18n="stu_proj_c2_title">Профільні та дослідницькі проєкти</h3>
                         </div>
-                        <p>Учнівські наукові, екологічні, соціальні та STEM-проєкти, командні презентації й захисти робіт МАН детально представлені на сторінці <a href="projects.html" class="sub-card__link">Проєктна діяльність</a>.</p>
+                        <p data-i18n-html="stu_proj_c2_html">Учнівські наукові, екологічні, соціальні та STEM-проєкти, командні презентації й захисти робіт МАН детально представлені на сторінці <a href="projects.html" class="sub-card__link">Проєктна діяльність</a>.</p>
                     </div>
                 </div>
             </section>
@@ -200,39 +200,39 @@
             <!-- Creative Studios & Clubs -->
             <section class="portal-section-card">
                 <div class="card-heading-group">
-                    <h2 class="card-main-title"><i class="fi fi-rr-palette" aria-hidden="true"></i> Творчі студії та позакласна діяльність</h2>
+                    <h2 class="card-main-title"><i class="fi fi-rr-palette" aria-hidden="true"></i> <span data-i18n="stu_clubs_title">Творчі студії та позакласна діяльність</span></h2>
                 </div>
                 <div class="sub-grid-2">
                     <div class="sub-card sub-card--white">
                         <div class="sub-card__head">
                             <i class="fi fi-rr-music-alt sub-card__icon" aria-hidden="true"></i>
-                            <h3>Вокальна студія</h3>
+                            <h3 data-i18n="stu_club1_title">Вокальна студія</h3>
                         </div>
-                        <p>Участь у міських та всеукраїнських пісенних фестивалях, розвиток слуху та сценічної майстерності.</p>
+                        <p data-i18n="stu_club1_desc">Участь у міських та всеукраїнських пісенних фестивалях, розвиток слуху та сценічної майстерності.</p>
                     </div>
 
                     <div class="sub-card sub-card--white">
                         <div class="sub-card__head">
                             <i class="fi fi-rr-trophy sub-card__icon" aria-hidden="true"></i>
-                            <h3>Спортивні секції</h3>
+                            <h3 data-i18n="stu_club2_title">Спортивні секції</h3>
                         </div>
-                        <p>Волейбол, баскетбол, настільний теніс та шахи на базі фізкультурно-спортивної зали ліцею.</p>
+                        <p data-i18n="stu_club2_desc">Волейбол, баскетбол, настільний теніс та шахи на базі фізкультурно-спортивної зали ліцею.</p>
                     </div>
 
                     <div class="sub-card sub-card--white">
                         <div class="sub-card__head">
                             <i class="fi fi-rr-paint-brush sub-card__icon" aria-hidden="true"></i>
-                            <h3>Образотворче мистецтво</h3>
+                            <h3 data-i18n="stu_club3_title">Образотворче мистецтво</h3>
                         </div>
-                        <p>Живопис, графіка, декоративно-прикладне мистецтво та оформлення виставок до святкових дат.</p>
+                        <p data-i18n="stu_club3_desc">Живопис, графіка, декоративно-прикладне мистецтво та оформлення виставок до святкових дат.</p>
                     </div>
 
                     <div class="sub-card sub-card--white">
                         <div class="sub-card__head">
                             <i class="fi fi-rr-microchip sub-card__icon" aria-hidden="true"></i>
-                            <h3>Робототехніка та STEM</h3>
+                            <h3 data-i18n="stu_club4_title">Робототехніка та STEM</h3>
                         </div>
-                        <p>Конструювання, схемотехніка, алгоритміка та підготовка до змагань на базі DLC.</p>
+                        <p data-i18n="stu_club4_desc">Конструювання, схемотехніка, алгоритміка та підготовка до змагань на базі DLC.</p>
                     </div>
                 </div>
             </section>
@@ -240,25 +240,25 @@
             <!-- Olympiads & MAN -->
             <section class="portal-section-card">
                 <div class="card-heading-group">
-                    <h2 class="card-main-title"><i class="fi fi-rr-diploma" aria-hidden="true"></i> Олімпіади та Мала академія наук (МАН)</h2>
+                    <h2 class="card-main-title"><i class="fi fi-rr-diploma" aria-hidden="true"></i> <span data-i18n="stu_man_title">Олімпіади та Мала академія наук (МАН)</span></h2>
                 </div>
-                <p class="sub-lead">
+                <p class="sub-lead" data-i18n="stu_man_desc">
                     Ліцей №38 щороку посідає високі сходинки в рейтингу результативності участі у Всеукраїнських учнівських олімпіадах та конкурсі-захисті науково-дослідницьких робіт МАН України.
                 </p>
                 <div class="sub-banner-row">
                     <div>
-                        <h3 style="font-size: 0.96rem; font-weight: 700; margin: 0 0 4px; color: var(--text-navy);">Результати олімпіад та МАН за поточний рік</h3>
-                        <p style="font-size: 0.86rem; color: #475569; margin: 0;">Список переможців II (міського) та III (обласного) етапів олімпіад і конкурсів МАН.</p>
+                        <h3 style="font-size: 0.96rem; font-weight: 700; margin: 0 0 4px; color: var(--text-navy);" data-i18n="stu_man_card_title">Результати олімпіад та МАН за поточний рік</h3>
+                        <p style="font-size: 0.86rem; color: #475569; margin: 0;" data-i18n="stu_man_card_desc">Список переможців II (міського) та III (обласного) етапів олімпіад і конкурсів МАН.</p>
                     </div>
                     <div class="sub-banner-actions">
                         <a href="http://osvitapoltava.gov.ua/rezultaty-vseukrayinskyh-uchnivskyh-olimpiad/" target="_blank" rel="noopener noreferrer" class="portal-action-pill">
                             <i class="fi fi-rr-arrow-up-right-from-square" aria-hidden="true"></i> <span data-i18n="olympiads_results_btn">Результати</span>
                         </a>
                         <a href="https://www.poltavaman.com.ua/konkursy/olimpiads/zavdanya" target="_blank" rel="noopener noreferrer" class="portal-action-pill">
-                            <i class="fi fi-rr-folder-open" aria-hidden="true"></i> Протоколи
+                            <i class="fi fi-rr-folder-open" aria-hidden="true"></i> <span data-i18n="stu_man_protocols">Протоколи</span>
                         </a>
                         <a href="https://man.gov.ua/" target="_blank" rel="noopener" class="portal-action-pill">
-                            <i class="fi fi-rr-globe" aria-hidden="true"></i> МАН України
+                            <i class="fi fi-rr-globe" aria-hidden="true"></i> <span data-i18n="stu_man_site">МАН України</span>
                         </a>
                     </div>
                 </div>
@@ -267,24 +267,24 @@
             <!-- Psychological Support & Anti-bullying -->
             <section class="portal-section-card">
                 <div class="card-heading-group">
-                    <h2 class="card-main-title"><i class="fi fi-rr-shield-check" aria-hidden="true"></i> Психологічна служба та безпечне середовище</h2>
+                    <h2 class="card-main-title"><i class="fi fi-rr-shield-check" aria-hidden="true"></i> <span data-i18n="stu_psy_title">Психологічна служба та безпечне середовище</span></h2>
                 </div>
                 <div class="sub-grid-2">
                     <div class="sub-card">
                         <div class="sub-card__head">
                             <i class="fi fi-rr-exclamation sub-card__icon" aria-hidden="true"></i>
-                            <h3>Протидія булінгу та насиллю</h3>
+                            <h3 data-i18n="stu_psy_c1_title">Протидія булінгу та насиллю</h3>
                         </div>
-                        <p>
+                        <p data-i18n-html="stu_psy_c1_html">
                             Якщо ви стали свідком або жертвою цькування, повідомте класного керівника, шкільного психолога або дирекцію закладу конфіденційно. Відповідальна особа за запобігання та протидію булінгу — заступник директора з виховної роботи <strong>Корнієнко Жанна Анатоліївна</strong>.
                         </p>
-                        <span class="sub-card__meta">
+                        <span class="sub-card__meta" data-i18n="stu_psy_c1_hotlines">
                             Гарячі лінії: Поліція 102 · Урядова 15-47 · «Ла Страда» 116 111 / 116 123 (0 800 500 335) · БПД 0 800 213 103 · ПМЦСС 050 441 9919, 050 441 9912 · Служба у справах дітей (0532) 56-96-77 · Центр допомоги врятованим +38 (097) 944 96 01
                         </span>
-                        <a href="../docs/polozhennia-protydiia-nasylstvu-2025.pdf" target="_blank" rel="noopener" class="sub-card__link">
+                        <a href="../docs/polozhennia-protydiia-nasylstvu-2025.pdf" target="_blank" rel="noopener" class="sub-card__link" data-i18n="stu_psy_c1_doc1">
                             Положення про запобігання та протидію насильству в Ліцеї №38 (PDF)
                         </a>
-                        <a href="https://drive.google.com/drive/folders/15zcMAQHsyM_YH8w0mOoOamFZIlHfB2UL?usp=sharing" target="_blank" rel="noopener" class="sub-card__link">
+                        <a href="https://drive.google.com/drive/folders/15zcMAQHsyM_YH8w0mOoOamFZIlHfB2UL?usp=sharing" target="_blank" rel="noopener" class="sub-card__link" data-i18n="stu_psy_c1_doc2">
                             Зразки заяв про булінг та інформаційні буклети (Google Drive)
                         </a>
                     </div>
@@ -292,18 +292,18 @@
                     <div class="sub-card">
                         <div class="sub-card__head">
                             <i class="fi fi-rr-heart sub-card__icon" aria-hidden="true"></i>
-                            <h3>Консультації психолога та соцпедагога</h3>
+                            <h3 data-i18n="stu_psy_c2_title">Консультації психолога та соцпедагога</h3>
                         </div>
-                        <p>
+                        <p data-i18n-html="stu_psy_c2_html">
                             Індивідуальні бесіди щодо адаптації до школи, подолання тривожності, профорієнтації та взаєморозуміння з однолітками. Практичний психолог — <strong>Ілик Іванна Петрівна</strong>; соціальний педагог — <strong>Нестеренко Оксана Юріївна</strong>.
                         </p>
-                        <p style="margin-top: 8px;">
+                        <p style="margin-top: 8px;" data-i18n-html="stu_psy_c2_tech_html">
                             Техніки саморегуляції при стресі й тривозі: заземлення <strong>«5-4-3-2-1»</strong> (5 речей, які бачиш · 4 на дотик · 3 звуки · 2 запахи · 1 смак) та дихальна вправа <strong>«Обійми метелика»</strong>.
                         </p>
-                        <span class="sub-card__meta">
+                        <span class="sub-card__meta" data-i18n="stu_psy_c2_room">
                             Кабінет психолога: 2 поверх (щодня 08:30 – 16:00)
                         </span>
-                        <a href="https://www.youtube.com/watch?v=UJ0FvBHsDLg" target="_blank" rel="noopener" class="sub-card__link">
+                        <a href="https://www.youtube.com/watch?v=UJ0FvBHsDLg" target="_blank" rel="noopener" class="sub-card__link" data-i18n="stu_psy_c2_video">
                             Відеопрактика саморегуляції «Mindfulness. Обійми метелика» (YouTube)
                         </a>
                     </div>
@@ -312,29 +312,29 @@
                     <a href="https://drive.google.com/drive/folders/1pbI7yRy7rsIfRgPylNiUiCdBG6CIqtVZ?usp=sharing" target="_blank" rel="noopener" class="doc-download-card">
                         <div class="doc-icon-box"><i class="fi fi-rr-shield-keyhole" aria-hidden="true"></i></div>
                         <div>
-                            <div class="doc-info-title">Як захистити себе в мережі Інтернет</div>
-                            <div class="doc-info-meta">Папка матеріалів із кібербезпеки та протидії кібербулінгу (Google Drive)</div>
+                            <div class="doc-info-title" data-i18n="stu_psy_doc1_title">Як захистити себе в мережі Інтернет</div>
+                            <div class="doc-info-meta" data-i18n="stu_psy_doc1_meta">Папка матеріалів із кібербезпеки та протидії кібербулінгу (Google Drive)</div>
                         </div>
                     </a>
                     <a href="https://la-strada.org.ua/download/psyhosotsialna-pidtrymka-uchasnykiv-osvitnogo-protsesu" target="_blank" rel="noopener" class="doc-download-card">
                         <div class="doc-icon-box"><i class="fi fi-rr-book-alt" aria-hidden="true"></i></div>
                         <div>
-                            <div class="doc-info-title">Психосоціальна підтримка учасників освітнього процесу</div>
-                            <div class="doc-info-meta">Методичний посібник ГО «Ла Страда – Україна»</div>
+                            <div class="doc-info-title" data-i18n="stu_psy_doc2_title">Психосоціальна підтримка учасників освітнього процесу</div>
+                            <div class="doc-info-meta" data-i18n="stu_psy_doc2_meta">Методичний посібник ГО «Ла Страда – Україна»</div>
                         </div>
                     </a>
                     <a href="https://la-strada.org.ua/download/vyrishennya-konfliktiv-myrnym-shlyahom-bazovi-navychky-mediatsiyi-odnolitkiv" target="_blank" rel="noopener" class="doc-download-card">
                         <div class="doc-icon-box"><i class="fi fi-rr-users-alt" aria-hidden="true"></i></div>
                         <div>
-                            <div class="doc-info-title">Вирішення конфліктів мирним шляхом та медіація</div>
-                            <div class="doc-info-meta">Посібник із базових навичок медіації однолітків («Ла Страда – Україна»)</div>
+                            <div class="doc-info-title" data-i18n="stu_psy_doc3_title">Вирішення конфліктів мирним шляхом та медіація</div>
+                            <div class="doc-info-meta" data-i18n="stu_psy_doc3_meta">Посібник із базових навичок медіації однолітків («Ла Страда – Україна»)</div>
                         </div>
                     </a>
                     <a href="https://la-strada.org.ua/download/yak-dopomogty-sobi-spravytysya-z-naslidkamy-stresu" target="_blank" rel="noopener" class="doc-download-card">
                         <div class="doc-icon-box"><i class="fi fi-rr-comment-heart" aria-hidden="true"></i></div>
                         <div>
-                            <div class="doc-info-title">Як допомогти собі справитися з наслідками стресу</div>
-                            <div class="doc-info-meta">Практичний порадник із психологічної самодопомоги («Ла Страда – Україна»)</div>
+                            <div class="doc-info-title" data-i18n="stu_psy_doc4_title">Як допомогти собі справитися з наслідками стресу</div>
+                            <div class="doc-info-meta" data-i18n="stu_psy_doc4_meta">Практичний порадник із психологічної самодопомоги («Ла Страда – Україна»)</div>
                         </div>
                     </a>
                 </div>
@@ -343,7 +343,7 @@
         </div>
 
         <footer class="skyline-footer">
-            <div class="skyline-motto">Ліцей №38 — простір можливостей для кожного учня</div>
+            <div class="skyline-motto" data-i18n="stu_footer_motto">Ліцей №38 — простір можливостей для кожного учня</div>
             <img src="../images/poltava_skyline.svg" alt="" aria-hidden="true" class="skyline-svg">
         </footer>
 

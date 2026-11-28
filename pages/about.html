@@ -19,7 +19,7 @@
         .topbar-search input, .topbar-lang, .topbar-lang a, .mo-view-btn { clip-path: none !important; border-radius: 999px !important; }
         .portal-subpage-header { background: transparent; border: none; border-bottom: 1px solid var(--border-light); box-shadow: none; clip-path: none; border-radius: 0; padding: 8px 0 28px; margin: 0 24px 28px; }
         .portal-subpage-header .stats-badge-strip { margin-bottom: 0; }
-        .stat-badge { background: #ffffff; border: 1px solid var(--border-light); border-left: 3px solid var(--primary-blue); clip-path: none; border-radius: 10px; padding: 12px 18px; box-shadow: 0 4px 14px rgba(15, 30, 60, 0.03); }
+        .stat-badge { background: #ffffff; border: 1px solid var(--border-light); clip-path: none; border-radius: 10px; padding: 12px 18px; box-shadow: 0 4px 14px rgba(15, 30, 60, 0.03); }
         .stat-badge-num { font-variant-numeric: tabular-nums; }
         .stat-badge-lbl { color: #334155; }
         .portal-section-card { clip-path: none; border-radius: 14px; }
@@ -388,10 +388,8 @@
         .sym-detail {
             background: #ffffff;
             border: 1px solid var(--border-light);
-            border-left: 3px solid var(--sym-accent, #1b62b8);
             border-radius: 10px;
             padding: 14px 16px;
-            transition: border-left-color 0.25s ease;
         }
         .sym-detail__top {
             display: flex;
@@ -918,31 +916,31 @@
                 <div id="moArcPanel" role="tabpanel" aria-labelledby="moTabArc">
                     <div class="mo-arc-stage" id="moArcStage">
                         <div class="mo-arc-track" id="moArcTrack" role="region" aria-roledescription="carousel" aria-label="Методичні об'єднання ліцею">
-                            <button type="button" class="mo-arc-card is-center" data-index="0" data-i18n-key="mo_1" aria-label="МО української мови та літератури">
+                            <button type="button" class="mo-arc-card is-center" data-index="0" data-i18n-key="mo_1" aria-label="МО української мови та літератури" data-i18n-aria="mo_1_title">
                                 <img src="../images/departments/mo_ukr.jpg" alt="Колектив МО української мови та літератури">
                             </button>
-                            <button type="button" class="mo-arc-card" data-index="1" data-i18n-key="mo_2" aria-label="МО іноземних мов">
+                            <button type="button" class="mo-arc-card" data-index="1" data-i18n-key="mo_2" aria-label="МО іноземних мов" data-i18n-aria="mo_2_title">
                                 <img src="../images/departments/mo_foreign.jpg" alt="Колектив МО іноземних мов" loading="lazy">
                             </button>
-                            <button type="button" class="mo-arc-card" data-index="2" data-i18n-key="mo_3" aria-label="МО математики">
+                            <button type="button" class="mo-arc-card" data-index="2" data-i18n-key="mo_3" aria-label="МО математики" data-i18n-aria="mo_3_title">
                                 <img src="../images/departments/mo_math.jpg" alt="Колектив МО математики" loading="lazy">
                             </button>
-                            <button type="button" class="mo-arc-card" data-index="3" data-i18n-key="mo_4" aria-label="МО інформатики">
+                            <button type="button" class="mo-arc-card" data-index="3" data-i18n-key="mo_4" aria-label="МО інформатики" data-i18n-aria="mo_4_title">
                                 <img src="../images/departments/mo_it.jpg" alt="Колектив МО інформатики" loading="lazy">
                             </button>
-                            <button type="button" class="mo-arc-card" data-index="4" data-i18n-key="mo_5" aria-label="МО суспільно-гуманітарних наук">
+                            <button type="button" class="mo-arc-card" data-index="4" data-i18n-key="mo_5" aria-label="МО суспільно-гуманітарних наук" data-i18n-aria="mo_5_title">
                                 <img src="../images/departments/mo_humanities.jpg" alt="Колектив МО суспільно-гуманітарних наук" loading="lazy">
                             </button>
-                            <button type="button" class="mo-arc-card" data-index="5" data-i18n-key="mo_6" aria-label="МО природничих дисциплін">
+                            <button type="button" class="mo-arc-card" data-index="5" data-i18n-key="mo_6" aria-label="МО природничих дисциплін" data-i18n-aria="mo_6_title">
                                 <img src="../images/departments/mo_science.jpg" alt="Колектив МО природничих дисциплін" loading="lazy">
                             </button>
-                            <button type="button" class="mo-arc-card" data-index="6" data-i18n-key="mo_7" aria-label="МО мистецтва та зарубіжної літератури">
+                            <button type="button" class="mo-arc-card" data-index="6" data-i18n-key="mo_7" aria-label="МО мистецтва та зарубіжної літератури" data-i18n-aria="mo_7_title">
                                 <img src="../images/departments/mo_arts.jpg" alt="Колектив МО мистецтва та зарубіжної літератури" loading="lazy">
                             </button>
-                            <button type="button" class="mo-arc-card" data-index="7" data-i18n-key="mo_8" aria-label="МО початкових класів та ГПД">
+                            <button type="button" class="mo-arc-card" data-index="7" data-i18n-key="mo_8" aria-label="МО початкових класів та ГПД" data-i18n-aria="mo_8_title">
                                 <img src="../images/departments/mo_primary.jpg" alt="Колектив МО початкових класів та ГПД" loading="lazy">
                             </button>
-                            <button type="button" class="mo-arc-card" data-index="8" data-i18n-key="mo_9" aria-label="МО фізичної культури та захисту">
+                            <button type="button" class="mo-arc-card" data-index="8" data-i18n-key="mo_9" aria-label="МО фізичної культури та захисту" data-i18n-aria="mo_9_title">
                                 <img src="../images/departments/mo_sport.jpg" alt="Колектив МО фізичної культури та захисту" loading="lazy">
                             </button>
                         </div>
@@ -951,11 +949,11 @@
                             <h3 class="mo-arc-title" id="moArcTitle">МО української мови та літератури</h3>
                             <p class="mo-arc-desc" id="moArcDesc">Плекаємо культуру рідного слова, літературну творчість і готуємо переможців мовних конкурсів імені П. Яцика та Т. Шевченка.</p>
                             <div class="mo-arc-controls">
-                                <button type="button" class="mo-arc-btn" id="moArcPrev" aria-label="Попередня кафедра">
+                                <button type="button" class="mo-arc-btn" id="moArcPrev" aria-label="Попередня кафедра" data-i18n-aria="mo_prev_aria">
                                     <i class="fi fi-rr-arrow-small-left" aria-hidden="true"></i>
                                 </button>
                                 <span class="mo-arc-counter" id="moArcCounter">01 / 09</span>
-                                <button type="button" class="mo-arc-btn" id="moArcNext" aria-label="Наступна кафедра">
+                                <button type="button" class="mo-arc-btn" id="moArcNext" aria-label="Наступна кафедра" data-i18n-aria="mo_next_aria">
                                     <i class="fi fi-rr-arrow-small-right" aria-hidden="true"></i>
                                 </button>
                             </div>
@@ -968,15 +966,15 @@
             <div class="mo-lightbox" id="moLightbox" role="dialog" aria-modal="true" aria-labelledby="moLightboxTitle" hidden>
                 <div class="mo-lightbox__backdrop" id="moLightboxBackdrop"></div>
                 <div class="mo-lightbox__dialog">
-                    <button type="button" class="mo-lightbox__close" id="moLightboxClose" aria-label="Закрити фото">
+                    <button type="button" class="mo-lightbox__close" id="moLightboxClose" aria-label="Закрити фото" data-i18n-aria="mo_lb_close_aria">
                         <i class="fi fi-rr-cross-small" aria-hidden="true"></i>
                     </button>
                     <div class="mo-lightbox__img-wrap">
-                        <button type="button" class="mo-lightbox__nav mo-lightbox__nav--prev" id="moLightboxPrev" aria-label="Попереднє фото">
+                        <button type="button" class="mo-lightbox__nav mo-lightbox__nav--prev" id="moLightboxPrev" aria-label="Попереднє фото" data-i18n-aria="mo_lb_prev_aria">
                             <i class="fi fi-rr-angle-left" aria-hidden="true"></i>
                         </button>
                         <img id="moLightboxImg" src="../images/departments/mo_ukr.jpg" alt="">
-                        <button type="button" class="mo-lightbox__nav mo-lightbox__nav--next" id="moLightboxNext" aria-label="Наступне фото">
+                        <button type="button" class="mo-lightbox__nav mo-lightbox__nav--next" id="moLightboxNext" aria-label="Наступне фото" data-i18n-aria="mo_lb_next_aria">
                             <i class="fi fi-rr-angle-right" aria-hidden="true"></i>
                         </button>
                     </div>
@@ -1014,17 +1012,17 @@
             <!-- History & Symbols (Interactive Timeline + SVG Emblem Inspector) -->
             <section class="portal-section-card" id="history">
                 <div class="card-heading-group">
-                    <h2 class="card-main-title"><i class="fi fi-rr-time-past" aria-hidden="true"></i> Історія та символіка закладу</h2>
+                    <h2 class="card-main-title"><i class="fi fi-rr-time-past" aria-hidden="true"></i> <span data-i18n="about_hs_title">Історія та символіка закладу</span></h2>
                 </div>
                 <div class="hs-grid">
                     <!-- Left: Interactive History Timeline -->
                     <div class="hs-panel" id="historyTimeline">
                         <div class="hs-panel__head">
-                            <h3 class="hs-panel__title"><i class="fi fi-rr-calendar-clock" aria-hidden="true"></i> Віхи історії ліцею</h3>
-                            <span class="hs-panel__hint">Оберіть етап</span>
+                            <h3 class="hs-panel__title"><i class="fi fi-rr-calendar-clock" aria-hidden="true"></i> <span data-i18n="about_ht_title">Віхи історії ліцею</span></h3>
+                            <span class="hs-panel__hint" data-i18n="about_ht_hint">Оберіть етап</span>
                         </div>
 
-                        <div class="ht-rail" role="tablist" aria-label="Хронологія Ліцею №38">
+                        <div class="ht-rail" role="tablist" aria-label="Хронологія Ліцею №38" data-i18n-aria="about_ht_rail_aria">
                             <span class="ht-rail__fill" id="htFill" aria-hidden="true"></span>
                             <button type="button" class="ht-node" role="tab" aria-selected="true" data-ht="0">
                                 <span class="ht-node__dot">01</span>
@@ -1032,7 +1030,7 @@
                             </button>
                             <button type="button" class="ht-node" role="tab" aria-selected="false" tabindex="-1" data-ht="1">
                                 <span class="ht-node__dot">02</span>
-                                <span class="ht-node__year">Традиції</span>
+                                <span class="ht-node__year" data-i18n="about_ht_node_traditions">Традиції</span>
                             </button>
                             <button type="button" class="ht-node" role="tab" aria-selected="false" tabindex="-1" data-ht="2">
                                 <span class="ht-node__dot">03</span>
@@ -1047,14 +1045,14 @@
                         <div class="ht-stage" aria-live="polite">
                             <span class="ht-watermark" id="htWatermark" aria-hidden="true">1990</span>
                             <div class="ht-body" id="htBody">
-                                <h4 class="ht-title" id="htTitle">Відкриття Полтавської школи №38</h4>
-                                <p class="ht-text" id="htText">Заклад заснований у 1990 році як Полтавська загальноосвітня школа I–III ступенів №38. Із перших років тут сформувався згуртований педагогічний колектив і закладено традиції високої академічної культури.</p>
+                                <h4 class="ht-title" id="htTitle" data-i18n="about_ht_1_title">Відкриття Полтавської школи №38</h4>
+                                <p class="ht-text" id="htText" data-i18n="about_ht_1_text">Заклад заснований у 1990 році як Полтавська загальноосвітня школа I–III ступенів №38. Із перших років тут сформувався згуртований педагогічний колектив і закладено традиції високої академічної культури.</p>
                             </div>
                             <div class="ht-foot">
                                 <span class="ht-step-label" id="htStep">Етап 1 із 4</span>
                                 <div class="ht-nav">
-                                    <button type="button" class="ht-nav-btn" id="htPrev" aria-label="Попередній етап"><i class="fi fi-rr-arrow-small-left" aria-hidden="true"></i></button>
-                                    <button type="button" class="ht-nav-btn" id="htNext" aria-label="Наступний етап"><i class="fi fi-rr-arrow-small-right" aria-hidden="true"></i></button>
+                                    <button type="button" class="ht-nav-btn" id="htPrev" aria-label="Попередній етап" data-i18n-aria="about_ht_prev_aria"><i class="fi fi-rr-arrow-small-left" aria-hidden="true"></i></button>
+                                    <button type="button" class="ht-nav-btn" id="htNext" aria-label="Наступний етап" data-i18n-aria="about_ht_next_aria"><i class="fi fi-rr-arrow-small-right" aria-hidden="true"></i></button>
                                 </div>
                             </div>
                         </div>
@@ -1063,8 +1061,8 @@
                     <!-- Right: Interactive Emblem Inspector -->
                     <div class="hs-panel" id="symbolInspector">
                         <div class="hs-panel__head">
-                            <h3 class="hs-panel__title"><i class="fi fi-rr-badge" aria-hidden="true"></i> Інтерактивна символіка</h3>
-                            <span class="hs-panel__hint">Натисніть на елемент емблеми</span>
+                            <h3 class="hs-panel__title"><i class="fi fi-rr-badge" aria-hidden="true"></i> <span data-i18n="about_sym_title">Інтерактивна символіка</span></h3>
+                            <span class="hs-panel__hint" data-i18n="about_sym_hint">Натисніть на елемент емблеми</span>
                         </div>
 
                         <div class="sym-body">
@@ -1074,23 +1072,23 @@
                             </div>
 
                             <div class="sym-controls">
-                                <div class="sym-menu" id="symMenu" role="group" aria-label="Елементи та кольори емблеми">
+                                <div class="sym-menu" id="symMenu" role="group" aria-label="Елементи та кольори емблеми" data-i18n-aria="about_sym_menu_aria">
                                     <span class="sym-menu__indicator" id="symIndicator" aria-hidden="true"></span>
-                                    <button type="button" class="sym-chip" data-sym="all" aria-pressed="true"><span class="sym-chip__left"><span class="sym-chip__dot" style="background:#265cb3;"></span>Уся емблема</span><i class="fi fi-rr-angle-small-right sym-chip__arr" aria-hidden="true"></i></button>
-                                    <button type="button" class="sym-chip" data-sym="globe" aria-pressed="false"><span class="sym-chip__left"><span class="sym-chip__dot" style="background:#265cb3;"></span>Глобус і кільце</span><i class="fi fi-rr-angle-small-right sym-chip__arr" aria-hidden="true"></i></button>
-                                    <button type="button" class="sym-chip" data-sym="child" aria-pressed="false"><span class="sym-chip__left"><span class="sym-chip__dot" style="background:#208a37;"></span>Постать дитини</span><i class="fi fi-rr-angle-small-right sym-chip__arr" aria-hidden="true"></i></button>
-                                    <button type="button" class="sym-chip" data-sym="book" aria-pressed="false"><span class="sym-chip__left"><span class="sym-chip__dot" style="background:#ec008c;"></span>Розгорнута книга</span><i class="fi fi-rr-angle-small-right sym-chip__arr" aria-hidden="true"></i></button>
-                                    <button type="button" class="sym-chip" data-sym="motto" aria-pressed="false"><span class="sym-chip__left"><span class="sym-chip__dot" style="background:#ec008c;"></span>Гасло по колу</span><i class="fi fi-rr-angle-small-right sym-chip__arr" aria-hidden="true"></i></button>
-                                    <button type="button" class="sym-chip" data-sym="num38" aria-pressed="false"><span class="sym-chip__left"><span class="sym-chip__dot" style="background:#208a37;"></span>Знак #38</span><i class="fi fi-rr-angle-small-right sym-chip__arr" aria-hidden="true"></i></button>
+                                    <button type="button" class="sym-chip" data-sym="all" aria-pressed="true"><span class="sym-chip__left"><span class="sym-chip__dot" style="background:#265cb3;"></span><span data-i18n="about_sym_chip_all">Уся емблема</span></span><i class="fi fi-rr-angle-small-right sym-chip__arr" aria-hidden="true"></i></button>
+                                    <button type="button" class="sym-chip" data-sym="globe" aria-pressed="false"><span class="sym-chip__left"><span class="sym-chip__dot" style="background:#265cb3;"></span><span data-i18n="about_sym_chip_globe">Глобус і кільце</span></span><i class="fi fi-rr-angle-small-right sym-chip__arr" aria-hidden="true"></i></button>
+                                    <button type="button" class="sym-chip" data-sym="child" aria-pressed="false"><span class="sym-chip__left"><span class="sym-chip__dot" style="background:#208a37;"></span><span data-i18n="about_sym_chip_child">Постать дитини</span></span><i class="fi fi-rr-angle-small-right sym-chip__arr" aria-hidden="true"></i></button>
+                                    <button type="button" class="sym-chip" data-sym="book" aria-pressed="false"><span class="sym-chip__left"><span class="sym-chip__dot" style="background:#ec008c;"></span><span data-i18n="about_sym_chip_book">Розгорнута книга</span></span><i class="fi fi-rr-angle-small-right sym-chip__arr" aria-hidden="true"></i></button>
+                                    <button type="button" class="sym-chip" data-sym="motto" aria-pressed="false"><span class="sym-chip__left"><span class="sym-chip__dot" style="background:#ec008c;"></span><span data-i18n="about_sym_chip_motto">Гасло по колу</span></span><i class="fi fi-rr-angle-small-right sym-chip__arr" aria-hidden="true"></i></button>
+                                    <button type="button" class="sym-chip" data-sym="num38" aria-pressed="false"><span class="sym-chip__left"><span class="sym-chip__dot" style="background:#208a37;"></span><span data-i18n="about_sym_chip_num38">Знак #38</span></span><i class="fi fi-rr-angle-small-right sym-chip__arr" aria-hidden="true"></i></button>
                                 </div>
                             </div>
                             </div>
 
                             <div class="sym-detail" id="symDetail" aria-live="polite" style="--sym-accent:#265cb3;">
                                 <div class="sym-detail__top">
-                                    <h4 class="sym-detail__title" id="symTitle">Офіційна емблема Ліцею №38</h4>
+                                    <h4 class="sym-detail__title" id="symTitle" data-i18n="about_sym_all_title">Офіційна емблема Ліцею №38</h4>
                                 </div>
-                                <p class="sym-detail__text" id="symText">Емблема поєднує образ учня, розгорнуту книгу знань, земну півкулю та девіз «Успішна дитина — щаслива родина!». Оберіть будь-який елемент на емблемі або кнопку вище, щоб підсвітити його значення.</p>
+                                <p class="sym-detail__text" id="symText" data-i18n="about_sym_all_text">Емблема поєднує образ учня, розгорнуту книгу знань, земну півкулю та девіз «Успішна дитина — щаслива родина!». Оберіть будь-який елемент на емблемі або кнопку вище, щоб підсвітити його значення.</p>
                             </div>
                         </div>
                     </div>
@@ -1105,19 +1103,19 @@
                 <div class="sub-split-patron">
                     <div style="text-align: center;">
                         <img src="../images/pavlovsky_portrait.jpg" alt="Іван Францович Павловський" style="width: 210px; height: 210px; max-width: 100%; object-fit: cover; object-position: center 15%; border-radius: 50%; border: 2px solid var(--border-light); box-shadow: 0 8px 20px rgba(15, 30, 60, 0.08);">
-                        <p style="font-size: 0.86rem; font-weight: 700; color: var(--text-navy); margin: 12px 0 2px;">Іван Павловський</p>
+                        <p style="font-size: 0.86rem; font-weight: 700; color: var(--text-navy); margin: 12px 0 2px;" data-i18n="about_patron_name">Іван Павловський</p>
                         <span style="font-size: 0.78rem; color: var(--text-muted);">1851 — 1922</span>
                     </div>
                     <div>
-                        <p style="color: #334155; line-height: 1.65; margin: 0 0 14px; font-size: 0.94rem;">
+                        <p style="color: #334155; line-height: 1.65; margin: 0 0 14px; font-size: 0.94rem;" data-i18n-html="about_patron_bio1_html">
                             <strong>Іван Францович Павловський</strong> — видатний український історик Полтавщини, архівіст, педагог, викладач Петровського Полтавського кадетського корпусу (1874–1913), ініціатор створення та перший завідувач музею Полтавської битви (1909–1918).
                         </p>
-                        <p style="color: #334155; line-height: 1.65; margin: 0; font-size: 0.94rem;">
+                        <p style="color: #334155; line-height: 1.65; margin: 0; font-size: 0.94rem;" data-i18n="about_patron_bio2">
                             Виступав організатором народних читань та недільних шкіл на Полтавщині, є автором понад 150 наукових праць з історії краю XVIII–XIX століть. Будинок історика розташовувався неподалік теперішньої території ліцею. На фасаді нашого закладу відкрито меморіальну дошку в пам'ять про вченого.
                         </p>
                         <div class="sub-note">
                             <i class="fi fi-rr-check-circle" aria-hidden="true"></i>
-                            <span>За підсумками громадського обговорення заклад офіційно отримав почесне ім'я Івана Павловського.</span>
+                            <span data-i18n="about_patron_note">За підсумками громадського обговорення заклад офіційно отримав почесне ім'я Івана Павловського.</span>
                         </div>
                     </div>
                 </div>
@@ -1126,21 +1124,21 @@
             <!-- Media About Us -->
             <section class="portal-section-card" id="media">
                 <div class="card-heading-group">
-                    <h2 class="card-main-title"><i class="fi fi-rr-signal-alt-2" aria-hidden="true"></i> ЗМІ про нас та офіційні канали</h2>
+                    <h2 class="card-main-title"><i class="fi fi-rr-signal-alt-2" aria-hidden="true"></i> <span data-i18n="about_media_title">ЗМІ про нас та офіційні канали</span></h2>
                 </div>
                 <div class="docs-grid">
                     <a href="https://www.youtube.com/@poltavaschool38" target="_blank" rel="noopener" class="doc-download-card">
                         <div class="doc-icon-box"><i class="fi fi-brands-youtube" aria-hidden="true"></i></div>
                         <div>
-                            <div class="doc-info-title">YouTube-канал Ліцею №38</div>
-                            <div class="doc-info-meta">Відеорепортажі, події та проєкти ліцеїстів</div>
+                            <div class="doc-info-title" data-i18n="about_media_yt_title">YouTube-канал Ліцею №38</div>
+                            <div class="doc-info-meta" data-i18n="about_media_yt_meta">Відеорепортажі, події та проєкти ліцеїстів</div>
                         </div>
                     </a>
                     <a href="https://www.facebook.com/profile.php?id=61566362163102" target="_blank" rel="noopener" class="doc-download-card">
                         <div class="doc-icon-box"><i class="fi fi-brands-facebook" aria-hidden="true"></i></div>
                         <div>
-                            <div class="doc-info-title">Офіційна сторінка у Facebook</div>
-                            <div class="doc-info-meta">Актуальні новини, фотозвіти та публікації</div>
+                            <div class="doc-info-title" data-i18n="about_media_fb_title">Офіційна сторінка у Facebook</div>
+                            <div class="doc-info-meta" data-i18n="about_media_fb_meta">Актуальні новини, фотозвіти та публікації</div>
                         </div>
                     </a>
                 </div>
@@ -1153,18 +1151,18 @@
                 </div>
                 <div class="sub-grid-2">
                     <div class="sub-card sub-card--rect">
-                        <h4>Юридичні реквізити</h4>
-                        <p class="sub-kv"><strong>ЄДРПОУ:</strong> 22539573</p>
-                        <p class="sub-kv"><strong>Адреса:</strong> 36014, м. Полтава, вул. Юліана Матвійчука, 74</p>
-                        <p class="sub-kv"><strong>Телефон:</strong> (0532) 56-22-71</p>
+                        <h4 data-i18n="about_req_legal_h4">Юридичні реквізити</h4>
+                        <p class="sub-kv" data-i18n-html="about_req_edrpou_html"><strong>ЄДРПОУ:</strong> 22539573</p>
+                        <p class="sub-kv" data-i18n-html="about_req_addr_html"><strong>Адреса:</strong> 36014, м. Полтава, вул. Юліана Матвійчука, 74</p>
+                        <p class="sub-kv" data-i18n-html="about_req_phone_html"><strong>Телефон:</strong> (0532) 56-22-71</p>
                         <p class="sub-kv"><strong>E-mail:</strong> poltava.school38@gmail.com</p>
                     </div>
                     <div class="sub-card sub-card--rect">
-                        <h4>Благодійний розрахунковий рахунок</h4>
+                        <h4 data-i18n="about_req_bank_h4">Благодійний розрахунковий рахунок</h4>
                         <p class="sub-kv"><strong>IBAN:</strong> UA508201720314271013301184984</p>
-                        <p class="sub-kv"><strong>Банк:</strong> ДКСУ м. Київ</p>
-                        <p class="sub-kv"><strong>МФО:</strong> 820172</p>
-                        <p class="sub-kv"><strong>Призначення:</strong> Благодійний внесок на розвиток закладу</p>
+                        <p class="sub-kv" data-i18n-html="about_req_bank_html"><strong>Банк:</strong> ДКСУ м. Київ</p>
+                        <p class="sub-kv" data-i18n-html="about_req_mfo_html"><strong>МФО:</strong> 820172</p>
+                        <p class="sub-kv" data-i18n-html="about_req_purpose_html"><strong>Призначення:</strong> Благодійний внесок на розвиток закладу</p>
                     </div>
                 </div>
             </section>
@@ -1442,29 +1440,41 @@
 
     /* Interactive History Timeline & SVG Emblem Inspector */
     (() => {
+        const tr = (key, fallback) => {
+            if (window.i18n && typeof window.i18n.t === 'function') {
+                const v = window.i18n.t(key);
+                if (v && v !== key) return v;
+            }
+            return fallback;
+        };
+
         /* 1. History Timeline */
         const htData = [
             {
                 mark: '1990',
-                tag: 'Заснування закладу',
+                titleKey: 'about_ht_1_title',
+                textKey: 'about_ht_1_text',
                 title: 'Відкриття Полтавської школи №38',
                 text: 'Заклад заснований у 1990 році як Полтавська загальноосвітня школа I–III ступенів №38. Із перших років тут сформувався згуртований педагогічний колектив і закладено традиції високої академічної культури.'
             },
             {
                 mark: '35+',
-                tag: 'Становлення профілів',
+                titleKey: 'about_ht_2_title',
+                textKey: 'about_ht_2_text',
                 title: 'Багатопрофільний академічний ліцей',
                 text: 'За понад 35 років роботи заклад виріс у потужний багатопрофільний ліцей із 9 фаховими методичними об’єднаннями, поглибленою математичною, філологічною та природничою підготовкою і високими результатами в олімпіадах та МАН.'
             },
             {
                 mark: 'DLC',
-                tag: 'Цифрова трансформація',
+                titleKey: 'about_ht_3_title',
+                textKey: 'about_ht_3_text',
                 title: 'Цифровий освітній центр і STEM',
                 text: 'У ліцеї впроваджено хмарне середовище Google Workspace for Education, відкрито сучасний Цифровий освітній центр (DLC) для проєктного навчання, програмування, робототехніки й розвитку творчих ініціатив учнів.'
             },
             {
                 mark: '2024',
-                tag: 'Історична спадщина',
+                titleKey: 'about_ht_4_title',
+                textKey: 'about_ht_4_text',
                 title: 'Присвоєння імені Івана Павловського',
                 text: 'У 2024 році за підсумками громадського обговорення ліцею офіційно присвоєно почесне ім’я видатного полтавського історика й педагога Івана Францовича Павловського, а на фасаді відкрито меморіальну дошку вченому.'
             }
@@ -1480,29 +1490,34 @@
         const htPrev = document.getElementById('htPrev');
         const htNext = document.getElementById('htNext');
 
-        if (htNodes.length) {
-            let curHt = 0;
-            const renderHt = (idx, animate = true) => {
-                curHt = ((idx % htData.length) + htData.length) % htData.length;
-                const d = htData[curHt];
-                htNodes.forEach((btn, i) => {
-                    const sel = i === curHt;
-                    btn.setAttribute('aria-selected', sel ? 'true' : 'false');
-                    btn.setAttribute('tabindex', sel ? '0' : '-1');
-                    btn.classList.toggle('is-passed', i < curHt);
-                });
-                if (htFill) htFill.style.setProperty('--ht-prog', `${(curHt / (htData.length - 1)) * 76}%`);
-                if (htMark) htMark.textContent = d.mark;
-                if (htTitle) htTitle.textContent = d.title;
-                if (htText) htText.textContent = d.text;
-                if (htStep) htStep.textContent = `Етап ${curHt + 1} із ${htData.length}`;
-                if (animate && htBody) {
-                    htBody.classList.remove('is-swap');
-                    void htBody.offsetWidth;
-                    htBody.classList.add('is-swap');
-                }
-            };
+        let curHt = 0;
+        const renderHt = (idx, animate = true) => {
+            if (!htNodes.length) return;
+            curHt = ((idx % htData.length) + htData.length) % htData.length;
+            const d = htData[curHt];
+            htNodes.forEach((btn, i) => {
+                const sel = i === curHt;
+                btn.setAttribute('aria-selected', sel ? 'true' : 'false');
+                btn.setAttribute('tabindex', sel ? '0' : '-1');
+                btn.classList.toggle('is-passed', i < curHt);
+            });
+            if (htFill) htFill.style.setProperty('--ht-prog', `${(curHt / (htData.length - 1)) * 76}%`);
+            if (htMark) htMark.textContent = d.mark;
+            if (htTitle) htTitle.textContent = tr(d.titleKey, d.title);
+            if (htText) htText.textContent = tr(d.textKey, d.text);
+            if (htStep) {
+                htStep.textContent = tr('about_ht_step_tpl', 'Етап {n} із {total}')
+                    .replace('{n}', curHt + 1)
+                    .replace('{total}', htData.length);
+            }
+            if (animate && htBody) {
+                htBody.classList.remove('is-swap');
+                void htBody.offsetWidth;
+                htBody.classList.add('is-swap');
+            }
+        };
 
+        if (htNodes.length) {
             htNodes.forEach((btn, i) => {
                 btn.addEventListener('click', () => renderHt(i));
                 btn.addEventListener('keydown', (e) => {
@@ -1521,36 +1536,48 @@
         /* 2. Interactive Emblem Inspector */
         const symData = {
             all: {
+                titleKey: 'about_sym_all_title',
+                textKey: 'about_sym_all_text',
                 title: 'Офіційна емблема Ліцею №38',
                 hex: '3 кольори',
                 accent: '#265cb3',
                 text: 'Емблема поєднує образ учня, розгорнуту книгу знань, земну півкулю та девіз «Успішна дитина — щаслива родина!». Оберіть будь-який елемент на емблемі або кнопку вище, щоб підсвітити його значення.'
             },
             globe: {
+                titleKey: 'about_sym_globe_title',
+                textKey: 'about_sym_globe_text',
                 title: 'Глобус, обкладинка та синє кільце',
                 hex: '#265CB3',
                 accent: '#265cb3',
                 text: 'Синій колір символізує глибину освіти, надійність і мирне небо. Півкуля глобуса з паралелями та меридіанами уособлює відкритість ліцеїстів до світу, міжнародних горизонтів і наукового пізнання.'
             },
             child: {
+                titleKey: 'about_sym_child_title',
+                textKey: 'about_sym_child_text',
                 title: 'Зелена постать дитини з піднятими руками',
                 hex: '#208A37',
                 accent: '#208a37',
                 text: 'Центральна фігура емблеми підкреслює дитиноцентризм ліцею. Зелений колір — символ життя, розвитку, гармонії та впевненого зростання талантів кожного учня.'
             },
             book: {
+                titleKey: 'about_sym_book_title',
+                textKey: 'about_sym_book_text',
                 title: 'Розгорнута книга знань',
                 hex: '#EC008C',
                 accent: '#ec008c',
                 text: 'Яскраві малинові сторінки книги в основі композиції символізують джерело мудрості, творчу енергію, натхнення до навчання та науково-дослідницьких відкриттів.'
             },
             motto: {
+                titleKey: 'about_sym_motto_title',
+                textKey: 'about_sym_motto_text',
                 title: 'Гасло по колу емблеми',
                 hex: '#EC008C',
                 accent: '#ec008c',
                 text: '«Успішна дитина — щаслива родина!» — головна місія закладу, яка об’єднує учнів, батьків і педагогічний колектив у спільній підтримці та партнерстві.'
             },
             num38: {
+                titleKey: 'about_sym_num38_title',
+                textKey: 'about_sym_num38_text',
                 title: 'Знак #38 у нижній частині',
                 hex: '#208A37',
                 accent: '#208a37',
@@ -1566,42 +1593,43 @@
         const symTitle = document.getElementById('symTitle');
         const symText = document.getElementById('symText');
 
-        if (svg && chips.length) {
-            let activeSym = 'all';
-            const moveIndicator = (btn, accent) => {
-                if (!symIndicator || !btn) return;
-                symIndicator.style.transform = `translateY(${btn.offsetTop}px)`;
-                symIndicator.style.height = `${btn.offsetHeight}px`;
-                symIndicator.style.background = accent;
-                if (symMenu) symMenu.style.setProperty('--sym-accent', accent);
-            };
-            const selectSym = (key, animate = true) => {
-                if (!symData[key]) key = 'all';
-                activeSym = key;
-                if (key === 'all') svg.removeAttribute('data-focus');
-                else svg.setAttribute('data-focus', key);
+        let activeSym = 'all';
+        const moveIndicator = (btn, accent) => {
+            if (!symIndicator || !btn) return;
+            symIndicator.style.transform = `translateY(${btn.offsetTop}px)`;
+            symIndicator.style.height = `${btn.offsetHeight}px`;
+            symIndicator.style.background = accent;
+            if (symMenu) symMenu.style.setProperty('--sym-accent', accent);
+        };
+        const selectSym = (key, animate = true) => {
+            if (!svg || !chips.length) return;
+            if (!symData[key]) key = 'all';
+            activeSym = key;
+            if (key === 'all') svg.removeAttribute('data-focus');
+            else svg.setAttribute('data-focus', key);
 
-                let activeBtn = chips[0];
-                chips.forEach((c) => {
-                    const isSel = c.dataset.sym === key;
-                    c.setAttribute('aria-pressed', isSel ? 'true' : 'false');
-                    if (isSel) activeBtn = c;
-                });
+            let activeBtn = chips[0];
+            chips.forEach((c) => {
+                const isSel = c.dataset.sym === key;
+                c.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+                if (isSel) activeBtn = c;
+            });
 
-                const info = symData[key];
-                moveIndicator(activeBtn, info.accent);
-                if (detail) {
-                    detail.style.setProperty('--sym-accent', info.accent);
-                    if (animate) {
-                        detail.classList.remove('is-swap');
-                        void detail.offsetWidth;
-                        detail.classList.add('is-swap');
-                    }
+            const info = symData[key];
+            moveIndicator(activeBtn, info.accent);
+            if (detail) {
+                detail.style.setProperty('--sym-accent', info.accent);
+                if (animate) {
+                    detail.classList.remove('is-swap');
+                    void detail.offsetWidth;
+                    detail.classList.add('is-swap');
                 }
-                if (symTitle) symTitle.textContent = info.title;
-                if (symText) symText.textContent = info.text;
-            };
+            }
+            if (symTitle) symTitle.textContent = tr(info.titleKey, info.title);
+            if (symText) symText.textContent = tr(info.textKey, info.text);
+        };
 
+        if (svg && chips.length) {
             chips.forEach((chip) => {
                 chip.addEventListener('click', () => selectSym(chip.dataset.sym));
             });
@@ -1615,6 +1643,11 @@
 
             requestAnimationFrame(() => selectSym('all', false));
         }
+
+        window.addEventListener('langchange', () => {
+            if (htNodes.length) renderHt(curHt, false);
+            if (svg && chips.length) selectSym(activeSym, false);
+        });
     })();
 </script>
 <script src="../js/i18n.js" defer></script>

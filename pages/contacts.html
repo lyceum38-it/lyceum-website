@@ -414,11 +414,11 @@
 
             <section class="portal-subpage-header">
                 <nav class="portal-breadcrumbs" aria-label="Навігаційний шлях">
-                    <a href="../index.html">Головна</a>
+                    <a href="../index.html" data-i18n="nav_home">Головна</a>
                     <span aria-hidden="true">/</span>
-                    <span aria-current="page">Контакти</span>
+                    <span aria-current="page" data-i18n="nav_contacts">Контакти</span>
                 </nav>
-                <h1 class="subpage-title">Контактна інформація</h1>
+                <h1 class="subpage-title" data-i18n="cnt_title">Контактна інформація</h1>
             </section>
 
             <div class="portal-content-wrap">
@@ -428,8 +428,8 @@
                     <div class="cnt-card">
                         <div class="cnt-card__icon"><i class="fi fi-rr-marker" aria-hidden="true"></i></div>
                         <div>
-                            <h3>Адреса ліцею</h3>
-                            <p>
+                            <h3 data-i18n="cnt_c1_title">Адреса ліцею</h3>
+                            <p data-i18n-html="cnt_c1_addr_html">
                                 36014, Україна, м. Полтава,<br>
                                 <strong>вул. Юліана Матвійчука, 74</strong><br>
                                 <span style="font-size: 0.82rem; color: #475569;">(колишня вул. Пушкіна)</span>
@@ -440,13 +440,13 @@
                     <div class="cnt-card">
                         <div class="cnt-card__icon"><i class="fi fi-rr-phone-call" aria-hidden="true"></i></div>
                         <div>
-                            <h3>Телефони</h3>
+                            <h3 data-i18n="cnt_c2_title">Телефони</h3>
                             <p>
-                                Приймальня: <strong style="font-variant-numeric: tabular-nums;">(0532)
+                                <span data-i18n="cnt_c2_reception">Приймальня:</span> <strong style="font-variant-numeric: tabular-nums;">(0532)
                                     56-22-71</strong><br>
-                                Черговий: <strong style="font-variant-numeric: tabular-nums;">(0532)
+                                <span data-i18n="cnt_c2_duty">Черговий:</span> <strong style="font-variant-numeric: tabular-nums;">(0532)
                                     56-22-71</strong><br>
-                                <span style="font-size: 0.82rem; color: #475569;">Пн–Пт: 08:00 – 17:00</span>
+                                <span style="font-size: 0.82rem; color: #475569;" data-i18n="cnt_c2_hours">Пн–Пт: 08:00 – 17:00</span>
                             </p>
                         </div>
                     </div>
@@ -454,7 +454,7 @@
                     <div class="cnt-card">
                         <div class="cnt-card__icon"><i class="fi fi-rr-envelope" aria-hidden="true"></i></div>
                         <div>
-                            <h3>Електронна пошта та соцмережі</h3>
+                            <h3 data-i18n="cnt_c3_title">Електронна пошта та соцмережі</h3>
                             <p>
                                 <a href="mailto:poltava.school38@gmail.com">poltava.school38@gmail.com</a>
                             </p>
@@ -507,20 +507,20 @@
                     <section class="cnt-panel-form">
                         <div class="card-heading-group">
                             <h2 class="card-main-title"><i class="fi fi-rr-comment-alt" aria-hidden="true"></i>
-                                Зворотний зв’язок</h2>
+                                <span data-i18n="cnt_form_title">Зворотний зв’язок</span></h2>
                         </div>
                         <p class="cnt-req-note" data-i18n="contacts_required_note">* — обов'язкові поля</p>
                         <form
                             onsubmit="event.preventDefault(); const st = document.getElementById('cntFormStatus'); if (st) st.hidden = false; this.reset();"
                             class="cnt-form">
                             <div>
-                                <label class="cnt-label" for="cntName">Ім'я та прізвище *</label>
+                                <label class="cnt-label" for="cntName" data-i18n="cnt_lbl_name">Ім'я та прізвище *</label>
                                 <input id="cntName" type="text" required aria-required="true" autocomplete="name"
-                                    placeholder="Олександр Шевченко" class="cnt-input">
+                                    placeholder="Олександр Шевченко" data-i18n-placeholder="cnt_name_ph" class="cnt-input">
                             </div>
                             <div class="cnt-form-row">
                                 <div>
-                                    <label class="cnt-label" for="cntPhone">Телефон *</label>
+                                    <label class="cnt-label" for="cntPhone" data-i18n="cnt_lbl_phone">Телефон *</label>
                                     <input id="cntPhone" type="tel" required aria-required="true" autocomplete="tel"
                                         placeholder="+38 (0__) ___-__-__" class="cnt-input">
                                 </div>
@@ -531,23 +531,23 @@
                                 </div>
                             </div>
                             <div>
-                                <label class="cnt-label" for="cntTopic">Тема звернення</label>
+                                <label class="cnt-label" for="cntTopic" data-i18n="cnt_lbl_topic">Тема звернення</label>
                                 <select id="cntTopic" class="cnt-input">
-                                    <option>Вступ до 10-х профільних класів або переведення</option>
-                                    <option>Отримання довідки з місця навчання</option>
-                                    <option>Організація освітнього процесу та розклад</option>
-                                    <option>Проєктна діяльність, МАН та співпраця</option>
-                                    <option>Інше питання</option>
+                                    <option data-i18n="cnt_opt_1">Вступ до 10-х профільних класів або переведення</option>
+                                    <option data-i18n="cnt_opt_2">Отримання довідки з місця навчання</option>
+                                    <option data-i18n="cnt_opt_3">Організація освітнього процесу та розклад</option>
+                                    <option data-i18n="cnt_opt_4">Проєктна діяльність, МАН та співпраця</option>
+                                    <option data-i18n="cnt_opt_5">Інше питання</option>
                                 </select>
                             </div>
                             <div>
-                                <label class="cnt-label" for="cntMsg">Повідомлення *</label>
+                                <label class="cnt-label" for="cntMsg" data-i18n="cnt_lbl_msg">Повідомлення *</label>
                                 <textarea id="cntMsg" rows="3" required aria-required="true"
-                                    placeholder="Текст звернення" class="cnt-input"
+                                    placeholder="Текст звернення" data-i18n-placeholder="cnt_msg_ph" class="cnt-input"
                                     style="resize: vertical;"></textarea>
                             </div>
                             <button type="submit" class="cnt-submit">
-                                <i class="fi fi-rr-paper-plane" aria-hidden="true"></i> Надіслати звернення
+                                <i class="fi fi-rr-paper-plane" aria-hidden="true"></i> <span data-i18n="cnt_send_btn">Надіслати звернення</span>
                             </button>
                         </form>
                         <div id="cntFormStatus" class="cnt-form-status" role="status" aria-live="polite" hidden><span
@@ -559,7 +559,7 @@
                 <!-- Interactive Map & Route Guidance -->
                 <section class="cnt-map-section">
                     <div class="card-heading-group">
-                        <h2 class="card-main-title"><i class="fi fi-rr-map" aria-hidden="true"></i> Як до нас дістатися
+                        <h2 class="card-main-title"><i class="fi fi-rr-map" aria-hidden="true"></i> <span data-i18n="cnt_map_title">Як до нас дістатися</span>
                         </h2>
                     </div>
                     <div class="cnt-map-grid">
@@ -568,17 +568,17 @@
                                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2586.3477811909874!2d34.542240976868695!3d49.59114704889725!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40d825f77893a79d%3A0x7bebe29352e82f7c!2z0LLRg9C70LjRhtGPINCu0LvRltCw0L3QsCDQnNCw0YLQstGW0LnRh9GD0LrQsCwgNzQsINCf0L7Qu9GC0LDQstCwLCDQn9C-0LvRgtCw0LLRgdGM0LrQsCDQvtCx0LvQsNGB0YLRjCwgMzYwMDA!5e0!3m2!1suk!2sua!4v1711560000000!5m2!1suk!2sua"
                                 width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
                                 referrerpolicy="no-referrer-when-downgrade"
-                                title="Розташування Ліцею №38 на карті Полтави">
+                                title="Розташування Ліцею №38 на карті Полтави" data-i18n-title="cnt_map_iframe_title">
                             </iframe>
                         </div>
                         <div class="cnt-route-box">
                             <div>
-                                <h3>Маршрути транспорту</h3>
-                                <p>
+                                <h3 data-i18n="cnt_routes_title">Маршрути транспорту</h3>
+                                <p data-i18n-html="cnt_routes_trolley_html">
                                     <strong>Тролейбуси:</strong> №1, №4, №12 (зупинка «вул. Юліана Матвійчука» або «Парк
                                     Перемоги»).
                                 </p>
-                                <p style="margin-bottom: 0;">
+                                <p style="margin-bottom: 0;" data-i18n-html="cnt_routes_minibus_html">
                                     <strong>Маршрутні таксі:</strong> міські маршрути сполучення «Центр — Сади-1, 2»,
                                     «Південний вокзал — Алмазний».
                                 </p>
@@ -594,7 +594,7 @@
             </div>
 
             <footer class="skyline-footer">
-                <div class="skyline-motto">Ліцей №38 — відкриті до діалогу</div>
+                <div class="skyline-motto" data-i18n="cnt_footer_motto">Ліцей №38 — відкриті до діалогу</div>
                 <img src="../images/poltava_skyline.svg" alt="" aria-hidden="true" class="skyline-svg">
             </footer>
 

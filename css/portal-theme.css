@@ -1138,7 +1138,8 @@ html.a11y .top__a11y-btn {
 .portal-section-card {
     background: #ffffff;
     border: 1px solid var(--border-light);
-    border-radius: 0; clip-path: var(--clip-md);
+    border-radius: 10px;
+    clip-path: none;
     padding: 32px 36px;
     box-shadow: var(--card-shadow);
 }
@@ -1178,7 +1179,8 @@ html.a11y .top__a11y-btn {
     align-items: flex-start;
     gap: 14px;
     padding: 16px 18px;
-    border-radius: 0; clip-path: var(--clip-sm);
+    border-radius: 8px;
+    clip-path: none;
     background: #f8fafc;
     border: 1px solid #e2e8f0;
     text-decoration: none;
@@ -1196,7 +1198,8 @@ html.a11y .top__a11y-btn {
 .doc-icon-box {
     width: 40px;
     height: 40px;
-    border-radius: 0; clip-path: var(--clip-sm);
+    border-radius: 6px;
+    clip-path: none;
     background: #eef4fc;
     color: var(--primary-blue);
     display: flex;
@@ -1217,6 +1220,28 @@ html.a11y .top__a11y-btn {
     color: var(--text-navy);
     margin: 0 0 4px;
     line-height: 1.3;
+}
+
+/* Flat editorial columns inside white sections (no card-in-card) */
+.portal-section-card .edu-levels,
+.portal-section-card .adm-profiles,
+.portal-section-card .prj-dirs {
+    gap: 28px;
+}
+
+.portal-section-card .edu-level,
+.portal-section-card .adm-profile-card,
+.portal-section-card .prj-dir {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 4px 0;
+}
+
+.portal-section-card table,
+.pub-table {
+    border-radius: 8px;
 }
 
 .doc-info-meta {
@@ -2729,6 +2754,45 @@ html.a11y .nav-link-custom {
     .mo-interactive[data-mode="grid"] .mo-card:last-child {
         grid-column: span 12;
     }
+}
+
+/* ---------- Scroll to top button ---------- */
+.scroll-top-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 850;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--primary-blue, #155ec0);
+    color: #ffffff;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(15, 30, 60, 0.22);
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.2s ease;
+}
+.scroll-top-btn.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+.scroll-top-btn:hover { background: #0f4a9c; }
+.scroll-top-btn:focus-visible { outline: 3px solid var(--text-navy, #0f1e3c); outline-offset: 3px; }
+html.a11y .scroll-top-btn {
+    background: #030b18;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+@media (prefers-reduced-motion: reduce) {
+    .scroll-top-btn { transition: none; }
 }
 
 
