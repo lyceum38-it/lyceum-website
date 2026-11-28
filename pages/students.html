@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Учням — Ліцей №38 імені Івана Павловського м. Полтава</title>
 
+    <link rel="icon" href="../images/logo_school_38.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -16,7 +17,7 @@
     <style>
         /* Deliberate shape hierarchy + Montserrat & high-contrast polish */
         .topbar-search input, .topbar-lang, .topbar-lang a, .portal-action-pill { clip-path: none !important; border-radius: 999px !important; }
-        .portal-subpage-header { background: transparent; border: none; border-bottom: 1px solid var(--border-light); box-shadow: none; clip-path: none; border-radius: 0; padding-bottom: 24px; }
+        .portal-subpage-header { background: transparent; border: none; border-bottom: 1px solid var(--border-light); box-shadow: none; clip-path: none; border-radius: 0; padding: 8px 0 22px; }
         .portal-section-card { clip-path: none; border-radius: 12px; }
         .portal-action-pill:focus-visible, .sub-card__link:focus-visible { outline: 2px solid var(--primary-blue); outline-offset: 2px; }
         .sub-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
@@ -56,6 +57,7 @@
         <a href="../index.html"><i class="fi fi-rr-home"></i><span data-i18n="nav_home">Головна</span></a>
         <a href="about.html"><i class="fi fi-rr-bank"></i><span data-i18n="nav_about">Про ліцей</span><i class="fi fi-rr-angle-small-right chev"></i></a>
         <a href="education.html"><i class="fi fi-rr-book-open-cover"></i><span data-i18n="nav_education">Освітній процес</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+        <a href="projects.html"><i class="fi fi-rr-bulb"></i><span data-i18n="nav_projects">Проєктна діяльність</span><i class="fi fi-rr-angle-small-right chev"></i></a>
         <a href="students.html" class="is-active" aria-current="page"><i class="fi fi-rr-graduation-cap"></i><span data-i18n="nav_students">Учням</span><i class="fi fi-rr-angle-small-right chev"></i></a>
         <a href="admissions.html"><i class="fi fi-rr-users-alt"></i><span data-i18n="nav_admissions">Батькам</span><i class="fi fi-rr-angle-small-right chev"></i></a>
         <a href="../index.html#news"><i class="fi fi-rr-newspaper"></i><span data-i18n="nav_news">Новини</span><i class="fi fi-rr-angle-small-right chev"></i></a>
@@ -169,7 +171,10 @@
             <!-- Educational Work & Project Activity -->
             <section class="portal-section-card" id="projects">
                 <div class="card-heading-group">
-                    <h2 class="card-main-title"><i class="fi fi-rr-apps"></i> Виховна робота та проєктна діяльність</h2>
+                    <h2 class="card-main-title"><i class="fi fi-rr-apps"></i> Виховна робота та учнівські проєкти</h2>
+                    <a href="projects.html" class="portal-action-pill">
+                        <i class="fi fi-rr-bulb"></i> Проєктна діяльність
+                    </a>
                 </div>
                 <div class="sub-grid-2">
                     <div class="sub-card">
@@ -182,9 +187,9 @@
                     <div class="sub-card">
                         <div class="sub-card__head">
                             <i class="fi fi-rr-bulb sub-card__icon"></i>
-                            <h4>Проєктна діяльність</h4>
+                            <h4>Профільні та дослідницькі проєкти</h4>
                         </div>
-                        <p>Учнівські дослідницькі, екологічні, соціальні та STEM-проєкти, командні презентації й участь у міських та всеукраїнських освітніх конкурсах.</p>
+                        <p>Учнівські наукові, екологічні, соціальні та STEM-проєкти, командні презентації й захисти робіт МАН детально представлені на сторінці <a href="projects.html" class="sub-card__link">Проєктна діяльність</a>.</p>
                     </div>
                 </div>
             </section>
@@ -243,7 +248,10 @@
                         <p style="font-size: 0.86rem; color: #475569; margin: 0;">Список переможців II (міського) та III (обласного) етапів олімпіад і конкурсів МАН.</p>
                     </div>
                     <div class="sub-banner-actions">
-                        <a href="https://drive.google.com/drive/u/0/folders/1WfgUZC6vkn6HveMW-GVl1hb94lsqXYQ8" target="_blank" rel="noopener" class="portal-action-pill">
+                        <a href="http://osvitapoltava.gov.ua/rezultaty-vseukrayinskyh-uchnivskyh-olimpiad/" target="_blank" rel="noopener noreferrer" class="portal-action-pill">
+                            <i class="fi fi-rr-arrow-up-right-from-square"></i> <span data-i18n="olympiads_results_btn">Результати</span>
+                        </a>
+                        <a href="https://www.poltavaman.com.ua/konkursy/olimpiads/zavdanya" target="_blank" rel="noopener noreferrer" class="portal-action-pill">
                             <i class="fi fi-rr-folder-open"></i> Протоколи
                         </a>
                         <a href="https://man.gov.ua/" target="_blank" rel="noopener" class="portal-action-pill">

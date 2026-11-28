@@ -52,6 +52,9 @@
     line-height: 1;
 }
 
+html, body {
+    overflow-x: clip;
+}
 body {
     font-family: var(--font-body);
     color: var(--text-navy);
@@ -1097,7 +1100,7 @@ html.a11y .top__a11y-btn {
 
 /* Content Container */
 .portal-content-wrap {
-    padding: 0 24px 48px;
+    padding: 0 24px 24px;
     display: flex;
     flex-direction: column;
     gap: 28px;
@@ -1138,7 +1141,7 @@ html.a11y .top__a11y-btn {
 /* Document Grid */
 .docs-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 16px;
 }
 
@@ -1777,27 +1780,6 @@ body.home .hero-emblem img {
     height: 100% !important;
 }
 
-/* 5. Add the Ukrainian Flag */
-body.home .hero-flag {
-    position: absolute;
-    top: 30px;
-    right: 25%;
-    width: 180px;
-    z-index: 9;
-    opacity: 0.65;
-    mix-blend-mode: multiply;
-    transform: rotate(-3deg) skewY(-5deg);
-    border-radius: 0; clip-path: var(--clip-sm);
-    box-shadow: 0 5px 25px rgba(0,0,0,0.1);
-    pointer-events: none;
-}
-body.home .hero-flag img {
-    width: 100%;
-    height: auto;
-    border-radius: 0; clip-path: var(--clip-sm);
-    display: block;
-}
-
 /* 6. Fix the Top-Right Quote */
 body.home .hero-floating-quote {
     position: absolute !important;
@@ -1837,14 +1819,6 @@ body.home .hero-emblem {
     right: 320px !important;
     width: 130px !important;
     height: 130px !important;
-}
-
-/* Position the flag near the logo */
-body.home .hero-flag {
-    top: 50px !important;
-    right: 480px !important;
-    width: 140px !important;
-    opacity: 0.8 !important;
 }
 
 /* Align and style the quote correctly */
@@ -1949,10 +1923,17 @@ html.a11y .nav-link-custom {
     }
     .topbar-menu-toggle { order: 1; }
     .topbar-lang { order: 2; margin-left: auto; }
-    .topbar-right { order: 3; }
+    .top__a11y-btn, .topbar-right { order: 3; }
     .topbar-search {
         order: 4;
         flex: 1 1 100%;
+    }
+    .portal-content-wrap {
+        padding: 0 16px 36px;
+        gap: 20px;
+    }
+    .portal-section-card {
+        padding: 20px 18px;
     }
 }
 
@@ -2251,9 +2232,9 @@ html.a11y .nav-link-custom {
 }
 
 .mo-ctrl-btn--play.is-playing {
-    background: #152438;
-    border-color: #152438;
-    color: #f4b428;
+    background: var(--primary-blue);
+    border-color: var(--primary-blue);
+    color: #ffffff;
 }
 
 /* Right Selector Deck in Stage Mode */
@@ -2312,8 +2293,8 @@ html.a11y .nav-link-custom {
     inset: auto auto 2px 2px;
     padding: 1px 5px;
     border-radius: 5px;
-    background: rgba(21, 36, 56, 0.9);
-    color: #f4b428;
+    background: var(--primary-blue);
+    color: #ffffff;
     font-size: 0.64rem;
     font-weight: 800;
 }
@@ -2443,8 +2424,8 @@ html.a11y .nav-link-custom {
     left: 12px;
     padding: 4px 10px;
     border-radius: 0; clip-path: var(--clip-sm);
-    background: #152438;
-    color: #f4b428;
+    background: var(--primary-blue);
+    color: #ffffff;
     font-family: var(--font-heading);
     font-size: 0.75rem;
     font-weight: 800;
@@ -2647,8 +2628,8 @@ html.a11y .nav-link-custom {
 .mo-lightbox__num {
     padding: 5px 12px;
     border-radius: 0; clip-path: var(--clip-sm);
-    background: #152438;
-    color: #f4b428;
+    background: var(--primary-blue-light);
+    color: var(--primary-blue-dark);
     font-family: var(--font-heading);
     font-size: 0.78rem;
     font-weight: 800;

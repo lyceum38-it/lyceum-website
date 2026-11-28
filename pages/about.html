@@ -4,6 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Про ліцей — Ліцей №38 імені Івана Павловського м. Полтава</title>
+    <meta name="description" content="Про Ліцей №38 імені Івана Павловського Полтавської міської ради: педагогічний колектив і 9 методичних об'єднань, історія, символіка, почесне ім'я Івана Павловського та реквізити.">
+    <link rel="icon" href="../images/logo_school_38.svg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,35 +16,472 @@
     <link href="../css/fonts.css" rel="stylesheet">
     <link href="../css/portal-theme.css" rel="stylesheet">
     <style>
-        /* Deliberate shape hierarchy + Montserrat & high-contrast polish */
-        .topbar-search input, .topbar-lang, .topbar-lang a, .mo-view-btn, .mo-stage__tag { clip-path: none !important; border-radius: 999px !important; }
-        .portal-subpage-header { background: transparent; border: none; border-bottom: 1px solid var(--border-light); box-shadow: none; clip-path: none; border-radius: 0; padding-bottom: 28px; }
-        .stat-badge { background: transparent; border: none; border-left: 2px solid var(--primary-blue); clip-path: none; border-radius: 0; padding: 4px 0 4px 14px; box-shadow: none; }
+        .topbar-search input, .topbar-lang, .topbar-lang a, .mo-view-btn { clip-path: none !important; border-radius: 999px !important; }
+        .portal-subpage-header { background: transparent; border: none; border-bottom: 1px solid var(--border-light); box-shadow: none; clip-path: none; border-radius: 0; padding: 8px 0 28px; margin: 0 24px 28px; }
+        .portal-subpage-header .stats-badge-strip { margin-bottom: 0; }
+        .stat-badge { background: #ffffff; border: 1px solid var(--border-light); border-left: 3px solid var(--primary-blue); clip-path: none; border-radius: 10px; padding: 12px 18px; box-shadow: 0 4px 14px rgba(15, 30, 60, 0.03); }
         .stat-badge-num { font-variant-numeric: tabular-nums; }
         .stat-badge-lbl { color: #334155; }
-        .portal-section-card { clip-path: none; border-radius: 12px; }
-        .doc-download-card { clip-path: none; border-radius: 4px; }
-        .doc-download-card:focus-visible, .mo-view-btn:focus-visible, .mo-ctrl-btn:focus-visible { outline: 2px solid var(--primary-blue); outline-offset: 2px; }
+        .portal-section-card { clip-path: none; border-radius: 14px; }
+        .doc-download-card { clip-path: none; border-radius: 10px; }
+        .doc-icon-box { clip-path: none; border-radius: 8px; }
+        .doc-download-card:focus-visible, .mo-view-btn:focus-visible, .mo-arc-btn:focus-visible { outline: 2px solid var(--primary-blue); outline-offset: 2px; }
         .sub-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
         .sub-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
         .sub-split-patron { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; align-items: start; }
+
+        /* Interactive History & Symbols Showcase */
+        .hs-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+            gap: 24px;
+            align-items: start;
+        }
+        .hs-panel {
+            background: #f8fafc;
+            border: 1px solid var(--border-light);
+            border-radius: 14px;
+            padding: 22px 24px;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+        .hs-panel__head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .hs-panel__title {
+            margin: 0;
+            font-size: 1.04rem;
+            font-weight: 800;
+            color: var(--text-navy);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .hs-panel__title i { color: var(--primary-blue); }
+        .hs-panel__hint {
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        /* Left: Interactive History Timeline */
+        .ht-rail {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+        .ht-rail::before {
+            content: "";
+            position: absolute;
+            left: 12%;
+            right: 12%;
+            top: 15px;
+            height: 2px;
+            background: #dce5f0;
+            z-index: 0;
+        }
+        .ht-rail__fill {
+            position: absolute;
+            left: 12%;
+            top: 15px;
+            height: 2px;
+            width: var(--ht-prog, 0%);
+            max-width: 76%;
+            background: var(--primary-blue);
+            z-index: 1;
+            transition: width 0.35s var(--ease);
+        }
+        .ht-node {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 7px;
+            padding: 0 2px;
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+            font-family: inherit;
+            color: #475569;
+            transition: color 0.2s;
+        }
+        .ht-node__dot {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            display: grid;
+            place-items: center;
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #64748b;
+            font-variant-numeric: tabular-nums;
+            transition: background-color 0.25s, border-color 0.25s, color 0.25s, transform 0.25s var(--ease), box-shadow 0.25s;
+        }
+        .ht-node__year {
+            font-size: 0.78rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+        .ht-node:hover .ht-node__dot {
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+        .ht-node.is-passed .ht-node__dot {
+            border-color: var(--primary-blue);
+            background: #eaf2fb;
+            color: var(--primary-blue-dark);
+        }
+        .ht-node[aria-selected="true"] {
+            color: var(--primary-blue-dark);
+        }
+        .ht-node[aria-selected="true"] .ht-node__dot {
+            background: var(--primary-blue);
+            border-color: var(--primary-blue);
+            color: #ffffff;
+            transform: scale(1.1);
+            box-shadow: 0 0 0 4px rgba(27, 98, 184, 0.16);
+        }
+        .ht-node:focus-visible,
+        .ht-nav-btn:focus-visible,
+        .sym-chip:focus-visible {
+            outline: 2px solid var(--primary-blue);
+            outline-offset: 2px;
+        }
+
+        .ht-stage {
+            position: relative;
+            flex: 1;
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 20px 22px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .ht-watermark {
+            position: absolute;
+            right: 14px;
+            top: 4px;
+            font-size: 3.4rem;
+            font-weight: 800;
+            line-height: 1;
+            color: var(--primary-blue);
+            opacity: 0.07;
+            pointer-events: none;
+            user-select: none;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -0.04em;
+        }
+        .ht-title {
+            margin: 0 0 8px;
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--text-navy);
+            line-height: 1.3;
+        }
+        .ht-text {
+            margin: 0;
+            font-size: 0.95rem;
+            color: #334155;
+            line-height: 1.7;
+        }
+        .ht-body.is-swap {
+            animation: hsFadeIn 0.28s var(--ease);
+        }
+        @keyframes hsFadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .ht-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #f1f5f9;
+        }
+        .ht-step-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #64748b;
+            font-variant-numeric: tabular-nums;
+        }
+        .ht-nav {
+            display: inline-flex;
+            gap: 8px;
+        }
+        .ht-nav-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 999px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: var(--text-navy);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+        }
+        .ht-nav-btn:hover {
+            background: var(--primary-blue);
+            border-color: var(--primary-blue);
+            color: #ffffff;
+        }
+
+        /* Right: Interactive SVG Emblem Inspector */
+        .sym-body {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            flex: 1;
+            justify-content: space-between;
+        }
+        .sym-top-row {
+            display: grid;
+            grid-template-columns: 168px minmax(0, 1fr);
+            gap: 20px;
+            align-items: center;
+        }
+        @media (max-width: 768px) {
+            .sym-top-row {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+        }
+        .sym-medallion {
+            position: relative;
+            width: 168px;
+            height: 168px;
+            margin: 0 auto;
+            padding: 9px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 12px 28px -10px rgba(15, 30, 60, 0.14);
+            display: grid;
+            place-items: center;
+            transition: box-shadow 0.3s var(--ease), border-color 0.3s;
+        }
+        .sym-medallion:hover {
+            border-color: rgba(27, 98, 184, 0.32);
+            box-shadow: 0 16px 34px -12px rgba(27, 98, 184, 0.22);
+        }
+        .sym-svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            overflow: visible;
+        }
+        .sym-svg .emblem-part {
+            cursor: pointer;
+            transition: opacity 0.28s ease, filter 0.28s ease;
+        }
+        .sym-svg[data-focus] .emblem-part {
+            opacity: 0.15;
+            filter: saturate(0.15);
+        }
+        .sym-svg[data-focus="globe"] .emblem-part[data-part="globe"],
+        .sym-svg[data-focus="child"] .emblem-part[data-part="child"],
+        .sym-svg[data-focus="book"] .emblem-part[data-part="book"],
+        .sym-svg[data-focus="motto"] .emblem-part[data-part="motto"],
+        .sym-svg[data-focus="num38"] .emblem-part[data-part="num38"] {
+            opacity: 1;
+            filter: drop-shadow(0 0 28px rgba(27, 98, 184, 0.32));
+        }
+
+        .sym-controls {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+        .sym-menu {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            padding-left: 12px;
+            border-left: 2px solid #e2e8f0;
+        }
+        .sym-menu__indicator {
+            position: absolute;
+            left: -2px;
+            top: 0;
+            width: 3px;
+            height: 30px;
+            border-radius: 999px;
+            background: var(--sym-accent, #265cb3);
+            transition: transform 0.32s cubic-bezier(.22, 1, .36, 1), height 0.25s ease, background-color 0.25s ease;
+            pointer-events: none;
+        }
+        .sym-chip {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            width: 100%;
+            padding: 5px 10px;
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
+            color: #475569;
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+            transition: color 0.2s, background-color 0.2s, transform 0.2s var(--ease);
+        }
+        .sym-chip__left {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            min-width: 0;
+        }
+        .sym-chip__arr {
+            font-size: 0.78rem;
+            opacity: 0;
+            transform: translateX(-4px);
+            transition: opacity 0.2s, transform 0.2s var(--ease);
+            color: var(--sym-accent, #265cb3);
+        }
+        .sym-chip:hover {
+            color: var(--text-navy);
+            background: rgba(255, 255, 255, 0.75);
+            transform: translateX(3px);
+        }
+        .sym-chip:hover .sym-chip__arr {
+            opacity: 0.65;
+            transform: translateX(0);
+        }
+        .sym-chip[aria-pressed="true"] {
+            background: #ffffff;
+            color: var(--text-navy);
+            font-weight: 700;
+            box-shadow: 0 2px 8px rgba(15, 30, 60, 0.05);
+        }
+        .sym-chip[aria-pressed="true"] .sym-chip__arr {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .sym-chip__dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .sym-detail {
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            border-left: 3px solid var(--sym-accent, #1b62b8);
+            border-radius: 10px;
+            padding: 14px 16px;
+            transition: border-left-color 0.25s ease;
+        }
+        .sym-detail__top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+        .sym-detail__title {
+            margin: 0;
+            font-size: 0.94rem;
+            font-weight: 800;
+            color: var(--text-navy);
+        }
+        .sym-detail__text {
+            margin: 0;
+            font-size: 0.86rem;
+            color: #334155;
+            line-height: 1.6;
+        }
+        .sym-detail.is-swap {
+            animation: hsFadeIn 0.24s var(--ease);
+        }
         .sub-card { background: transparent; padding: 16px 0 0; border: none; border-top: 2px solid var(--border-light); clip-path: none; border-radius: 0; display: flex; flex-direction: column; height: 100%; min-width: 0; overflow-wrap: anywhere; }
-        .sub-card--rect { background: #f8fafc; padding: 20px 24px; border: 1px solid var(--border-light); border-radius: 4px; clip-path: none; min-width: 0; overflow-wrap: anywhere; }
+        .sub-card--rect { background: #f8fafc; padding: 20px 24px; border: 1px solid var(--border-light); border-radius: 10px; clip-path: none; min-width: 0; overflow-wrap: anywhere; }
         .sub-card h3, .sub-card h4 { font-size: 1rem; margin: 0 0 8px; color: var(--primary-blue-dark); font-weight: 700; }
         .sub-card p { margin: 0; color: #334155; font-size: 0.9rem; line-height: 1.65; }
         .sub-card p + p { margin-top: 8px; }
-        .sub-note { background: var(--primary-blue-light); padding: 14px 18px; border-radius: 4px; clip-path: none; font-size: 0.88rem; color: var(--primary-blue-dark); margin-top: 14px; font-weight: 500; }
-        .sub-kv { font-size: 0.88rem; color: #334155; margin: 4px 0; line-height: 1.55; font-variant-numeric: tabular-nums; }
+        .sub-note { background: var(--primary-blue-light); padding: 14px 18px; border-radius: 10px; clip-path: none; font-size: 0.88rem; color: var(--primary-blue-dark); margin-top: 14px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+        .sub-kv { font-size: 0.88rem; color: #334155; margin: 5px 0; line-height: 1.55; font-variant-numeric: tabular-nums; }
         .sub-kv strong { color: var(--text-navy); }
 
-        /* Circular Arc Wheel Gallery (inspired by CodePen MYebgqj, landscape 16:10) */
+        /* Dual-View Methodological Departments Gallery (Arc Slider + All-9 Grid) */
         .mo-wheel-section { overflow: hidden; }
-        .mo-wheel-lead { color: #334155; font-size: 0.92rem; line-height: 1.65; margin: 0 0 8px; max-width: 720px; }
+        .mo-heading-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 18px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .mo-view-switch {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 999px !important;
+            clip-path: none !important;
+        }
+        .mo-view-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 16px;
+            border: 0;
+            background: transparent;
+            color: #475569;
+            font-family: var(--font-heading);
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+            white-space: nowrap;
+        }
+        .mo-view-btn:hover { color: var(--text-navy); }
+        .mo-view-btn[aria-selected="true"] {
+            background: #ffffff;
+            color: var(--primary-blue);
+            box-shadow: 0 2px 8px rgba(15, 30, 60, 0.08);
+        }
+        .mo-view-btn[aria-selected="true"]::after {
+            content: "";
+            position: absolute;
+            inset: auto 16px 3px;
+            border-block-end: 2px solid var(--primary-blue);
+        }
+        .mo-wheel-lead { color: #334155; font-size: 0.92rem; line-height: 1.65; margin: 0 0 12px; max-width: 740px; }
+
+        /* View 1: Arc Stage */
         .mo-arc-stage {
             position: relative;
             width: 100%;
             overflow: hidden;
-            padding: 28px 0 18px;
+            padding: 26px 0 16px;
             user-select: none;
             touch-action: pan-y;
         }
@@ -77,17 +516,12 @@
         .mo-arc-card.is-center {
             box-shadow: 0 18px 38px -12px rgba(15, 30, 60, 0.22);
             border-color: rgba(27, 98, 184, 0.28);
-            cursor: default;
+            cursor: zoom-in;
         }
-        .mo-arc-card:not(.is-center) {
-            cursor: pointer;
-        }
-        .mo-arc-card:focus-visible {
-            outline: 2px solid var(--primary-blue);
-            outline-offset: 3px;
-        }
+        .mo-arc-card:not(.is-center) { cursor: pointer; }
+        .mo-arc-card:focus-visible { outline: 2px solid var(--primary-blue); outline-offset: 3px; }
         .mo-arc-caption {
-            max-width: 580px;
+            max-width: 600px;
             margin: 12px auto 0;
             text-align: center;
             padding: 0 12px;
@@ -115,8 +549,8 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 40px;
-            height: 40px;
+            width: 42px;
+            height: 42px;
             border-radius: 999px;
             border: 1px solid #cbd5e1;
             background: #ffffff;
@@ -130,22 +564,136 @@
             border-color: var(--primary-blue);
             color: #ffffff;
         }
-        .mo-arc-btn:focus-visible {
-            outline: 2px solid var(--primary-blue);
-            outline-offset: 2px;
-        }
         .mo-arc-counter {
-            font-size: 0.86rem;
+            font-size: 0.88rem;
             font-weight: 700;
             color: #334155;
             font-variant-numeric: tabular-nums;
-            min-width: 56px;
+            min-width: 58px;
             text-align: center;
+        }
+
+        /* View 2: Full Grid of All 9 Departments Simultaneously */
+        .mo-all-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            padding-top: 12px;
+        }
+        .mo-grid-item {
+            display: flex;
+            flex-direction: column;
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            overflow: hidden;
+            text-align: left;
+            padding: 0;
+            cursor: zoom-in;
+            transition: transform 0.24s var(--ease), border-color 0.24s var(--ease), box-shadow 0.24s var(--ease);
+        }
+        .mo-grid-item:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary-blue);
+            box-shadow: 0 14px 28px -12px rgba(15, 30, 60, 0.14);
+        }
+        .mo-grid-item:focus-visible {
+            outline: 2px solid var(--primary-blue);
+            outline-offset: 2px;
+        }
+        .mo-grid-item__media {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+            background: #e2e8f0;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .mo-grid-item__media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 22%;
+            display: block;
+            transition: transform 0.45s var(--ease);
+        }
+        .mo-grid-item:hover .mo-grid-item__media img {
+            transform: scale(1.03);
+        }
+        .mo-grid-item__zoom {
+            position: absolute;
+            right: 10px;
+            bottom: 10px;
+            width: 32px;
+            height: 32px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--text-navy);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            box-shadow: 0 4px 10px rgba(15, 30, 60, 0.15);
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .mo-grid-item:hover .mo-grid-item__zoom {
+            background: var(--primary-blue);
+            color: #ffffff;
+        }
+        .mo-grid-item__body {
+            padding: 16px 18px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+        }
+        .mo-grid-item__title {
+            margin: 0;
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: var(--text-navy);
+            line-height: 1.3;
+        }
+        .mo-grid-item__desc {
+            margin: 0;
+            font-size: 0.84rem;
+            color: #475569;
+            line-height: 1.55;
+        }
+
+        /* Lightbox tweaks */
+        .mo-lightbox__dialog { border-radius: 14px; clip-path: none; }
+        .mo-lightbox__num { border-radius: 999px; clip-path: none; }
+
+        @media (max-width: 1024px) {
+            .mo-all-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 1024px) and (min-width: 641px) {
+            .mo-all-grid .mo-grid-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+        }
+        @media (max-width: 1120px) {
+            .hs-grid { grid-template-columns: 1fr; }
         }
         @media (max-width: 900px) {
             .sub-grid-2, .sub-grid-3, .sub-split-patron { grid-template-columns: 1fr; }
         }
         @media (max-width: 640px) {
+            .sym-top-row { grid-template-columns: 1fr; }
+            .sym-medallion { width: 156px; height: 156px; }
+            .hs-panel { padding: 18px 16px; }
+            .hs-panel__head { flex-wrap: wrap; gap: 6px; }
+        }
+        @media (max-width: 640px) {
+            .portal-subpage-header { margin: 0 16px 24px; }
+            .portal-content-wrap { padding: 0 16px 36px; }
+            .portal-section-card { padding: 20px 18px; }
+            .stats-badge-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+            .stat-badge { padding: 10px 12px; gap: 8px; }
+            .stat-badge-num { font-size: 1.15rem; }
+            .stat-badge-lbl { font-size: 0.72rem; line-height: 1.25; }
+            .mo-view-switch { width: 100%; justify-content: stretch; }
+            .mo-view-btn { flex: 1 1 0; justify-content: center; padding: 8px 10px; font-size: 0.78rem; }
+            .mo-all-grid { grid-template-columns: 1fr; }
             .mo-arc-stage { padding: 18px 0 10px; }
             .mo-arc-track { height: 205px; }
             .mo-arc-card { width: min(78vw, 290px); }
@@ -159,8 +707,7 @@
 
 <div class="portal-layout">
 
-    <!-- LEFT SIDEBAR -->
-        <!-- ================= SIDEBAR ================= -->
+    <!-- ================= SIDEBAR ================= -->
     <aside class="side" id="side" aria-label="Меню сайту">
         <a href="../index.html" class="side__brand">
             <img src="../images/logo_school_38.svg" alt="Емблема Ліцею №38" width="76" height="76">
@@ -169,14 +716,15 @@
             <small data-i18n="brand_city">м. Полтава</small>
         </a>
         <nav class="side__nav">
-        <a href="../index.html"><i class="fi fi-rr-home"></i><span data-i18n="nav_home">Головна</span></a>
-        <a href="about.html" class="is-active" aria-current="page"><i class="fi fi-rr-bank"></i><span data-i18n="nav_about">Про ліцей</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-        <a href="education.html"><i class="fi fi-rr-book-open-cover"></i><span data-i18n="nav_education">Освітній процес</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-        <a href="students.html"><i class="fi fi-rr-graduation-cap"></i><span data-i18n="nav_students">Учням</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-        <a href="admissions.html"><i class="fi fi-rr-users-alt"></i><span data-i18n="nav_admissions">Батькам</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-        <a href="../index.html#news"><i class="fi fi-rr-newspaper"></i><span data-i18n="nav_news">Новини</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-        <a href="public-info.html"><i class="fi fi-rr-document"></i><span data-i18n="nav_public_info">Публічна інформація</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-        <a href="contacts.html"><i class="fi fi-rr-comment-alt"></i><span data-i18n="nav_contacts">Контакти</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+            <a href="../index.html"><i class="fi fi-rr-home"></i><span data-i18n="nav_home">Головна</span></a>
+            <a href="about.html" class="is-active" aria-current="page"><i class="fi fi-rr-bank"></i><span data-i18n="nav_about">Про ліцей</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+            <a href="education.html"><i class="fi fi-rr-book-open-cover"></i><span data-i18n="nav_education">Освітній процес</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+            <a href="projects.html"><i class="fi fi-rr-bulb"></i><span data-i18n="nav_projects">Проєктна діяльність</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+            <a href="students.html"><i class="fi fi-rr-graduation-cap"></i><span data-i18n="nav_students">Учням</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+            <a href="admissions.html"><i class="fi fi-rr-users-alt"></i><span data-i18n="nav_admissions">Батькам</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+            <a href="../index.html#news"><i class="fi fi-rr-newspaper"></i><span data-i18n="nav_news">Новини</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+            <a href="public-info.html"><i class="fi fi-rr-document"></i><span data-i18n="nav_public_info">Публічна інформація</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+            <a href="contacts.html"><i class="fi fi-rr-comment-alt"></i><span data-i18n="nav_contacts">Контакти</span><i class="fi fi-rr-angle-small-right chev"></i></a>
         </nav>
         <div class="side__foot">
             <p class="side__quote" data-i18n="sidebar_quote">Освіта — це свобода вибору і можливість змінити світ.</p>
@@ -189,10 +737,10 @@
     </aside>
     <div class="scrim" id="scrim" hidden></div>
 
-<!-- MAIN CONTENT -->
+    <!-- MAIN CONTENT -->
     <main class="portal-main">
 
-                <header class="portal-topbar">
+        <header class="portal-topbar">
             <button class="topbar-menu-toggle" id="menuToggle" aria-label="Відкрити меню" aria-expanded="false" aria-controls="side">
                 <i class="fi fi-rr-menu-burger"></i>
             </button>
@@ -211,137 +759,338 @@
         <!-- Subpage Header -->
         <section class="portal-subpage-header">
             <nav class="portal-breadcrumbs">
-                <a href="../index.html">Головна</a>
+                <a href="../index.html" data-i18n="nav_home">Головна</a>
                 <span>/</span>
-                <span>Про ліцей</span>
+                <span data-i18n="nav_about">Про ліцей</span>
             </nav>
-            <h1 class="subpage-title">Про Ліцей №38</h1>
-            <p class="subpage-desc">
+            <h1 class="subpage-title" data-i18n="about_title">Про Ліцей №38</h1>
+            <p class="subpage-desc" data-i18n="about_desc">
                 Комунальний заклад «Полтавський ліцей №38 імені Івана Павловського Полтавської міської ради» — простір успішних дітей, відкритих педагогів та щасливих родин.
             </p>
 
             <div class="stats-badge-strip">
                 <div class="stat-badge">
-                    <span class="stat-badge-num">1990</span>
-                    <span class="stat-badge-lbl">Рік заснування</span>
+                    <span class="stat-badge-num" data-i18n="about_stat1_num">1990</span>
+                    <span class="stat-badge-lbl" data-i18n="about_stat1_lbl">Рік заснування</span>
                 </div>
                 <div class="stat-badge">
-                    <span class="stat-badge-num">35+</span>
-                    <span class="stat-badge-lbl">Років традицій</span>
+                    <span class="stat-badge-num" data-i18n="about_stat2_num">35+</span>
+                    <span class="stat-badge-lbl" data-i18n="about_stat2_lbl">Років традицій</span>
                 </div>
                 <div class="stat-badge">
-                    <span class="stat-badge-num">1711</span>
-                    <span class="stat-badge-lbl">Учнів ліцею</span>
+                    <span class="stat-badge-num" data-i18n="about_stat3_num">1711</span>
+                    <span class="stat-badge-lbl" data-i18n="about_stat3_lbl">Учнів ліцею</span>
                 </div>
                 <div class="stat-badge">
-                    <span class="stat-badge-num">97</span>
-                    <span class="stat-badge-lbl">Кваліфікованих вчителів</span>
+                    <span class="stat-badge-num" data-i18n="about_stat4_num">97</span>
+                    <span class="stat-badge-lbl" data-i18n="about_stat4_lbl">Кваліфікованих вчителів</span>
                 </div>
             </div>
         </section>
 
         <div class="portal-content-wrap">
 
-            <!-- Teachers & Collective (Circular Arc Wheel Gallery) -->
+            <!-- Teachers & Collective (2 View Modes: Interactive Slider + All 9 Grid) -->
             <section class="portal-section-card mo-wheel-section" id="moSection" tabindex="-1" aria-label="Педагогічний колектив">
-                <div class="card-heading-group">
+                <div class="mo-heading-row">
                     <h2 class="card-main-title"><i class="fi fi-rr-graduation-cap"></i> <span data-i18n="about_staff_title">Педагогічний колектив</span></h2>
+                    <div class="mo-view-switch" role="tablist" aria-label="Режим перегляду кафедр">
+                        <button type="button" role="tab" id="moTabArc" class="mo-view-btn" aria-selected="true" data-mo-view="arc">
+                            <i class="fi fi-rr-gallery"></i> <span data-i18n="mo_view_stage">Інтерактивна вітрина</span>
+                        </button>
+                        <button type="button" role="tab" id="moTabGrid" class="mo-view-btn" aria-selected="false" tabindex="-1" data-mo-view="grid">
+                            <i class="fi fi-rr-apps"></i> <span data-i18n="mo_view_grid">Усі 9 кафедр</span>
+                        </button>
+                    </div>
                 </div>
+
                 <p class="mo-wheel-lead" data-i18n="about_staff_lead">
                     У нашому ліцеї викладають 97 досвідчених учителів, серед яких учителі-методисти, старші вчителі та відмінники освіти. Навчальний процес координується фаховими кафедрами:
                 </p>
 
-                <div class="mo-arc-stage" id="moArcStage">
-                    <div class="mo-arc-track" id="moArcTrack" role="region" aria-roledescription="carousel" aria-label="Методичні об'єднання ліцею">
-                        <button type="button" class="mo-arc-card is-center" data-index="0" data-title="МО української мови та літератури" data-desc="Плекаємо культуру рідного слова, літературну творчість і готуємо переможців мовних конкурсів імені П. Яцика та Т. Шевченка." aria-label="МО української мови та літератури">
-                            <img src="../images/departments/mo_ukr.jpg" alt="Колектив МО української мови та літератури">
+                <!-- Panel 1: All 9 Departments Grid (Simultaneous View) -->
+                <div id="moGridPanel" role="tabpanel" aria-labelledby="moTabGrid" hidden>
+                    <div class="mo-all-grid" id="moAllGrid">
+                        <button type="button" class="mo-grid-item" data-index="0">
+                            <div class="mo-grid-item__media">
+                                <img src="../images/departments/mo_ukr.jpg" alt="Колектив МО української мови та літератури">
+                                <span class="mo-grid-item__zoom" aria-hidden="true"><i class="fi fi-rr-expand"></i></span>
+                            </div>
+                            <div class="mo-grid-item__body">
+                                <h3 class="mo-grid-item__title" data-i18n="mo_1_title">МО української мови та літератури</h3>
+                                <p class="mo-grid-item__desc" data-i18n="mo_1_desc">Плекаємо культуру рідного слова, літературну творчість і готуємо переможців мовних конкурсів імені П. Яцика та Т. Шевченка.</p>
+                            </div>
                         </button>
-                        <button type="button" class="mo-arc-card" data-index="1" data-title="МО іноземних мов" data-desc="Формуємо вільне володіння європейськими мовами, комунікативну впевненість та участь у міжнародних освітніх проєктах." aria-label="МО іноземних мов">
-                            <img src="../images/departments/mo_foreign.jpg" alt="Колектив МО іноземних мов" loading="lazy">
+
+                        <button type="button" class="mo-grid-item" data-index="1">
+                            <div class="mo-grid-item__media">
+                                <img src="../images/departments/mo_foreign.jpg" alt="Колектив МО іноземних мов" loading="lazy">
+                                <span class="mo-grid-item__zoom" aria-hidden="true"><i class="fi fi-rr-expand"></i></span>
+                            </div>
+                            <div class="mo-grid-item__body">
+                                <h3 class="mo-grid-item__title" data-i18n="mo_2_title">МО іноземних мов</h3>
+                                <p class="mo-grid-item__desc" data-i18n="mo_2_desc">Формуємо вільне володіння європейськими мовами, комунікативну впевненість та участь у міжнародних освітніх проєктах.</p>
+                            </div>
                         </button>
-                        <button type="button" class="mo-arc-card" data-index="2" data-title="МО математики" data-desc="Розвиваємо логічне й аналітичне мислення, забезпечуємо ґрунтовну профільну підготовку до НМТ, олімпіад та конкурсів МАН." aria-label="МО математики">
-                            <img src="../images/departments/mo_math.jpg" alt="Колектив МО математики" loading="lazy">
+
+                        <button type="button" class="mo-grid-item" data-index="2">
+                            <div class="mo-grid-item__media">
+                                <img src="../images/departments/mo_math.jpg" alt="Колектив МО математики" loading="lazy">
+                                <span class="mo-grid-item__zoom" aria-hidden="true"><i class="fi fi-rr-expand"></i></span>
+                            </div>
+                            <div class="mo-grid-item__body">
+                                <h3 class="mo-grid-item__title" data-i18n="mo_3_title">МО математики</h3>
+                                <p class="mo-grid-item__desc" data-i18n="mo_3_desc">Розвиваємо логічне й аналітичне мислення, забезпечуємо ґрунтовну профільну підготовку до НМТ, олімпіад та конкурсів МАН.</p>
+                            </div>
                         </button>
-                        <button type="button" class="mo-arc-card" data-index="3" data-title="МО інформатики" data-desc="Навчаємо сучасного програмування, алгоритміки, кібербезпеки, робототехніки та роботи з цифровими технологіями в DLC." aria-label="МО інформатики">
-                            <img src="../images/departments/mo_it.jpg" alt="Колектив МО інформатики" loading="lazy">
+
+                        <button type="button" class="mo-grid-item" data-index="3">
+                            <div class="mo-grid-item__media">
+                                <img src="../images/departments/mo_it.jpg" alt="Колектив МО інформатики" loading="lazy">
+                                <span class="mo-grid-item__zoom" aria-hidden="true"><i class="fi fi-rr-expand"></i></span>
+                            </div>
+                            <div class="mo-grid-item__body">
+                                <h3 class="mo-grid-item__title" data-i18n="mo_4_title">МО інформатики</h3>
+                                <p class="mo-grid-item__desc" data-i18n="mo_4_desc">Навчаємо сучасного програмування, алгоритміки, кібербезпеки, робототехніки та роботи з цифровими технологіями в DLC.</p>
+                            </div>
                         </button>
-                        <button type="button" class="mo-arc-card" data-index="4" data-title="МО суспільно-гуманітарних наук" data-desc="Досліджуємо історію України та рідної Полтавщини, виховуємо громадянську свідомість, правову культуру й критичне мислення." aria-label="МО суспільно-гуманітарних наук">
-                            <img src="../images/departments/mo_humanities.jpg" alt="Колектив МО суспільно-гуманітарних наук" loading="lazy">
+
+                        <button type="button" class="mo-grid-item" data-index="4">
+                            <div class="mo-grid-item__media">
+                                <img src="../images/departments/mo_humanities.jpg" alt="Колектив МО суспільно-гуманітарних наук" loading="lazy">
+                                <span class="mo-grid-item__zoom" aria-hidden="true"><i class="fi fi-rr-expand"></i></span>
+                            </div>
+                            <div class="mo-grid-item__body">
+                                <h3 class="mo-grid-item__title" data-i18n="mo_5_title">МО суспільно-гуманітарних наук</h3>
+                                <p class="mo-grid-item__desc" data-i18n="mo_5_desc">Досліджуємо історію України та рідної Полтавщини, виховуємо громадянську свідомість, правову культуру й критичне мислення.</p>
+                            </div>
                         </button>
-                        <button type="button" class="mo-arc-card" data-index="5" data-title="МО природничих дисциплін" data-desc="Поєднуємо фундаментальну науку з лабораторними експериментами з фізики, хімії, біології, географії та екології." aria-label="МО природничих дисциплін">
-                            <img src="../images/departments/mo_science.jpg" alt="Колектив МО природничих дисциплін" loading="lazy">
+
+                        <button type="button" class="mo-grid-item" data-index="5">
+                            <div class="mo-grid-item__media">
+                                <img src="../images/departments/mo_science.jpg" alt="Колектив МО природничих дисциплін" loading="lazy">
+                                <span class="mo-grid-item__zoom" aria-hidden="true"><i class="fi fi-rr-expand"></i></span>
+                            </div>
+                            <div class="mo-grid-item__body">
+                                <h3 class="mo-grid-item__title" data-i18n="mo_6_title">МО природничих дисциплін</h3>
+                                <p class="mo-grid-item__desc" data-i18n="mo_6_desc">Поєднуємо фундаментальну науку з лабораторними експериментами з фізики, хімії, біології, географії та екології.</p>
+                            </div>
                         </button>
-                        <button type="button" class="mo-arc-card" data-index="6" data-title="МО мистецтва та зарубіжної літератури" data-desc="Відкриваємо скарби світової літератури, образотворчого та музичного мистецтва, розвиваючи естетичний смак і креативність." aria-label="МО мистецтва та зарубіжної літератури">
-                            <img src="../images/departments/mo_arts.jpg" alt="Колектив МО мистецтва та зарубіжної літератури" loading="lazy">
+
+                        <button type="button" class="mo-grid-item" data-index="6">
+                            <div class="mo-grid-item__media">
+                                <img src="../images/departments/mo_arts.jpg" alt="Колектив МО мистецтва та зарубіжної літератури" loading="lazy">
+                                <span class="mo-grid-item__zoom" aria-hidden="true"><i class="fi fi-rr-expand"></i></span>
+                            </div>
+                            <div class="mo-grid-item__body">
+                                <h3 class="mo-grid-item__title" data-i18n="mo_7_title">МО мистецтва та зарубіжної літератури</h3>
+                                <p class="mo-grid-item__desc" data-i18n="mo_7_desc">Відкриваємо скарби світової літератури, образотворчого та музичного мистецтва, розвиваючи естетичний смак і креативність.</p>
+                            </div>
                         </button>
-                        <button type="button" class="mo-arc-card" data-index="7" data-title="МО початкових класів та ГПД" data-desc="Створюємо тепле, безпечне й натхненне середовище Нової української школи для наймолодших ліцеїстів 1–4 класів." aria-label="МО початкових класів та ГПД">
-                            <img src="../images/departments/mo_primary.jpg" alt="Колектив МО початкових класів та ГПД" loading="lazy">
+
+                        <button type="button" class="mo-grid-item" data-index="7">
+                            <div class="mo-grid-item__media">
+                                <img src="../images/departments/mo_primary.jpg" alt="Колектив МО початкових класів та ГПД" loading="lazy">
+                                <span class="mo-grid-item__zoom" aria-hidden="true"><i class="fi fi-rr-expand"></i></span>
+                            </div>
+                            <div class="mo-grid-item__body">
+                                <h3 class="mo-grid-item__title" data-i18n="mo_8_title">МО початкових класів та ГПД</h3>
+                                <p class="mo-grid-item__desc" data-i18n="mo_8_desc">Створюємо тепле, безпечне й натхненне середовище Нової української школи для молодших ліцеїстів початкової ланки.</p>
+                            </div>
                         </button>
-                        <button type="button" class="mo-arc-card" data-index="8" data-title="МО фізичної культури та захисту" data-desc="Гартуємо здоров’я, командний дух, спортивну майстерність, навички домедичної допомоги та оборонної підготовки." aria-label="МО фізичної культури та захисту">
-                            <img src="../images/departments/mo_sport.jpg" alt="Колектив МО фізичної культури та захисту" loading="lazy">
+
+                        <button type="button" class="mo-grid-item" data-index="8">
+                            <div class="mo-grid-item__media">
+                                <img src="../images/departments/mo_sport.jpg" alt="Колектив МО фізичної культури та захисту" loading="lazy">
+                                <span class="mo-grid-item__zoom" aria-hidden="true"><i class="fi fi-rr-expand"></i></span>
+                            </div>
+                            <div class="mo-grid-item__body">
+                                <h3 class="mo-grid-item__title" data-i18n="mo_9_title">МО фізичної культури та захисту</h3>
+                                <p class="mo-grid-item__desc" data-i18n="mo_9_desc">Гартуємо здоров’я, командний дух, спортивну майстерність, навички домедичної допомоги та оборонної підготовки.</p>
+                            </div>
                         </button>
                     </div>
+                </div>
 
-                    <div class="mo-arc-caption">
-                        <h3 class="mo-arc-title" id="moArcTitle">МО української мови та літератури</h3>
-                        <p class="mo-arc-desc" id="moArcDesc">Плекаємо культуру рідного слова, літературну творчість і готуємо переможців мовних конкурсів імені П. Яцика та Т. Шевченка.</p>
-                        <div class="mo-arc-controls">
-                            <button type="button" class="mo-arc-btn" id="moArcPrev" aria-label="Попередня кафедра">
-                                <i class="fi fi-rr-arrow-small-left"></i>
+                <!-- Panel 2: Interactive Arc Showcase -->
+                <div id="moArcPanel" role="tabpanel" aria-labelledby="moTabArc">
+                    <div class="mo-arc-stage" id="moArcStage">
+                        <div class="mo-arc-track" id="moArcTrack" role="region" aria-roledescription="carousel" aria-label="Методичні об'єднання ліцею">
+                            <button type="button" class="mo-arc-card is-center" data-index="0" data-i18n-key="mo_1" aria-label="МО української мови та літератури">
+                                <img src="../images/departments/mo_ukr.jpg" alt="Колектив МО української мови та літератури">
                             </button>
-                            <span class="mo-arc-counter" id="moArcCounter">01 / 09</span>
-                            <button type="button" class="mo-arc-btn" id="moArcNext" aria-label="Наступна кафедра">
-                                <i class="fi fi-rr-arrow-small-right"></i>
+                            <button type="button" class="mo-arc-card" data-index="1" data-i18n-key="mo_2" aria-label="МО іноземних мов">
+                                <img src="../images/departments/mo_foreign.jpg" alt="Колектив МО іноземних мов" loading="lazy">
                             </button>
+                            <button type="button" class="mo-arc-card" data-index="2" data-i18n-key="mo_3" aria-label="МО математики">
+                                <img src="../images/departments/mo_math.jpg" alt="Колектив МО математики" loading="lazy">
+                            </button>
+                            <button type="button" class="mo-arc-card" data-index="3" data-i18n-key="mo_4" aria-label="МО інформатики">
+                                <img src="../images/departments/mo_it.jpg" alt="Колектив МО інформатики" loading="lazy">
+                            </button>
+                            <button type="button" class="mo-arc-card" data-index="4" data-i18n-key="mo_5" aria-label="МО суспільно-гуманітарних наук">
+                                <img src="../images/departments/mo_humanities.jpg" alt="Колектив МО суспільно-гуманітарних наук" loading="lazy">
+                            </button>
+                            <button type="button" class="mo-arc-card" data-index="5" data-i18n-key="mo_6" aria-label="МО природничих дисциплін">
+                                <img src="../images/departments/mo_science.jpg" alt="Колектив МО природничих дисциплін" loading="lazy">
+                            </button>
+                            <button type="button" class="mo-arc-card" data-index="6" data-i18n-key="mo_7" aria-label="МО мистецтва та зарубіжної літератури">
+                                <img src="../images/departments/mo_arts.jpg" alt="Колектив МО мистецтва та зарубіжної літератури" loading="lazy">
+                            </button>
+                            <button type="button" class="mo-arc-card" data-index="7" data-i18n-key="mo_8" aria-label="МО початкових класів та ГПД">
+                                <img src="../images/departments/mo_primary.jpg" alt="Колектив МО початкових класів та ГПД" loading="lazy">
+                            </button>
+                            <button type="button" class="mo-arc-card" data-index="8" data-i18n-key="mo_9" aria-label="МО фізичної культури та захисту">
+                                <img src="../images/departments/mo_sport.jpg" alt="Колектив МО фізичної культури та захисту" loading="lazy">
+                            </button>
+                        </div>
+
+                        <div class="mo-arc-caption">
+                            <h3 class="mo-arc-title" id="moArcTitle">МО української мови та літератури</h3>
+                            <p class="mo-arc-desc" id="moArcDesc">Плекаємо культуру рідного слова, літературну творчість і готуємо переможців мовних конкурсів імені П. Яцика та Т. Шевченка.</p>
+                            <div class="mo-arc-controls">
+                                <button type="button" class="mo-arc-btn" id="moArcPrev" aria-label="Попередня кафедра">
+                                    <i class="fi fi-rr-arrow-small-left"></i>
+                                </button>
+                                <span class="mo-arc-counter" id="moArcCounter">01 / 09</span>
+                                <button type="button" class="mo-arc-btn" id="moArcNext" aria-label="Наступна кафедра">
+                                    <i class="fi fi-rr-arrow-small-right"></i>
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
             </section>
 
+            <!-- Lightbox for full photo preview -->
+            <div class="mo-lightbox" id="moLightbox" role="dialog" aria-modal="true" aria-labelledby="moLightboxTitle" hidden>
+                <div class="mo-lightbox__backdrop" id="moLightboxBackdrop"></div>
+                <div class="mo-lightbox__dialog">
+                    <button type="button" class="mo-lightbox__close" id="moLightboxClose" aria-label="Закрити фото">
+                        <i class="fi fi-rr-cross-small"></i>
+                    </button>
+                    <div class="mo-lightbox__img-wrap">
+                        <button type="button" class="mo-lightbox__nav mo-lightbox__nav--prev" id="moLightboxPrev" aria-label="Попереднє фото">
+                            <i class="fi fi-rr-angle-left"></i>
+                        </button>
+                        <img id="moLightboxImg" src="../images/departments/mo_ukr.jpg" alt="">
+                        <button type="button" class="mo-lightbox__nav mo-lightbox__nav--next" id="moLightboxNext" aria-label="Наступне фото">
+                            <i class="fi fi-rr-angle-right"></i>
+                        </button>
+                    </div>
+                    <div class="mo-lightbox__caption">
+                        <span class="mo-lightbox__num" id="moLightboxNum">01 / 09</span>
+                        <div>
+                            <h4 id="moLightboxTitle">МО української мови та літератури</h4>
+                            <p id="moLightboxDesc">Плекаємо культуру рідного слова, літературну творчість і готуємо переможців мовних конкурсів імені П. Яцика та Т. Шевченка.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- Mission & Vision -->
             <section class="portal-section-card">
                 <div class="card-heading-group">
-                    <h2 class="card-main-title"><i class="fi fi-rr-compass-alt"></i> Наша філософія</h2>
+                    <h2 class="card-main-title"><i class="fi fi-rr-compass-alt"></i> <span data-i18n="about_phil_title">Наша філософія</span></h2>
                 </div>
                 <div class="sub-grid-2">
                     <div class="sub-card">
-                        <h3>Наша візія</h3>
-                        <p>
+                        <h3 data-i18n="about_vision_h3">Наша візія</h3>
+                        <p data-i18n="about_vision_p">
                             Ліцей успішних щасливих учнів, умотивованих кваліфікованих педагогів та відкритих до плідної співпраці батьків.
                         </p>
                     </div>
                     <div class="sub-card">
-                        <h3>Наша місія та девіз</h3>
-                        <p>
+                        <h3 data-i18n="about_mission_h3">Наша місія та девіз</h3>
+                        <p data-i18n-html="about_mission_p_html">
                             <strong>«Успішна дитина — щаслива родина»</strong>. Ми створюємо умови, за яких кожен учень відчуває підтримку, розкриває свої таланти й вірить у власні сили.
                         </p>
                     </div>
                 </div>
             </section>
 
-            <!-- History & Symbols -->
+            <!-- History & Symbols (Interactive Timeline + SVG Emblem Inspector) -->
             <section class="portal-section-card" id="history">
                 <div class="card-heading-group">
                     <h2 class="card-main-title"><i class="fi fi-rr-time-past"></i> Історія та символіка закладу</h2>
                 </div>
-                <div class="sub-grid-2">
-                    <div class="sub-card">
-                        <h3>Історія ліцею</h3>
-                        <p>
-                            Заклад заснований у 1990 році як Полтавська загальноосвітня школа I–III ступенів №38. За понад 35 років роботи він виріс у сучасний багатопрофільний ліцей із потужною математичною, природничою та цифровою підготовкою.
-                        </p>
-                        <p>
-                            У 2024 році за підсумками громадського обговорення ліцею присвоєно ім'я видатного полтавського історика й педагога Івана Павловського.
-                        </p>
+                <div class="hs-grid">
+                    <!-- Left: Interactive History Timeline -->
+                    <div class="hs-panel" id="historyTimeline">
+                        <div class="hs-panel__head">
+                            <h3 class="hs-panel__title"><i class="fi fi-rr-calendar-clock"></i> Віхи історії ліцею</h3>
+                            <span class="hs-panel__hint">Оберіть етап</span>
+                        </div>
+
+                        <div class="ht-rail" role="tablist" aria-label="Хронологія Ліцею №38">
+                            <span class="ht-rail__fill" id="htFill" aria-hidden="true"></span>
+                            <button type="button" class="ht-node" role="tab" aria-selected="true" data-ht="0">
+                                <span class="ht-node__dot">01</span>
+                                <span class="ht-node__year">1990</span>
+                            </button>
+                            <button type="button" class="ht-node" role="tab" aria-selected="false" tabindex="-1" data-ht="1">
+                                <span class="ht-node__dot">02</span>
+                                <span class="ht-node__year">Традиції</span>
+                            </button>
+                            <button type="button" class="ht-node" role="tab" aria-selected="false" tabindex="-1" data-ht="2">
+                                <span class="ht-node__dot">03</span>
+                                <span class="ht-node__year">DLC</span>
+                            </button>
+                            <button type="button" class="ht-node" role="tab" aria-selected="false" tabindex="-1" data-ht="3">
+                                <span class="ht-node__dot">04</span>
+                                <span class="ht-node__year">2024</span>
+                            </button>
+                        </div>
+
+                        <div class="ht-stage" aria-live="polite">
+                            <span class="ht-watermark" id="htWatermark" aria-hidden="true">1990</span>
+                            <div class="ht-body" id="htBody">
+                                <h4 class="ht-title" id="htTitle">Відкриття Полтавської школи №38</h4>
+                                <p class="ht-text" id="htText">Заклад заснований у 1990 році як Полтавська загальноосвітня школа I–III ступенів №38. Із перших років тут сформувався згуртований педагогічний колектив і закладено традиції високої академічної культури.</p>
+                            </div>
+                            <div class="ht-foot">
+                                <span class="ht-step-label" id="htStep">Етап 1 із 4</span>
+                                <div class="ht-nav">
+                                    <button type="button" class="ht-nav-btn" id="htPrev" aria-label="Попередній етап"><i class="fi fi-rr-arrow-small-left"></i></button>
+                                    <button type="button" class="ht-nav-btn" id="htNext" aria-label="Наступний етап"><i class="fi fi-rr-arrow-small-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="sub-card">
-                        <h3>Символіка закладу</h3>
-                        <p>
-                            Офіційна емблема Ліцею №38 поєднує традиційні синьо-білі кольори освіти, книгу знань та образ Полтави як міста науки і культури.
-                        </p>
-                        <p>
-                            Гасло закладу — <strong>«Успішна дитина — щаслива родина»</strong> — об'єднує учнів, батьків і педагогічний колектив навколо спільних цінностей.
-                        </p>
+
+                    <!-- Right: Interactive Emblem Inspector -->
+                    <div class="hs-panel" id="symbolInspector">
+                        <div class="hs-panel__head">
+                            <h3 class="hs-panel__title"><i class="fi fi-rr-badge"></i> Інтерактивна символіка</h3>
+                            <span class="hs-panel__hint">Натисніть на елемент емблеми</span>
+                        </div>
+
+                        <div class="sym-body">
+                            <div class="sym-top-row">
+                            <div class="sym-medallion">
+                                <svg id="symEmblemSvg" class="sym-svg" viewBox="0 0 1889.3333 1889.3333" role="img" aria-label="Інтерактивна емблема Ліцею №38 імені Івана Павловського"><defs id="defs1"> <clipPath clipPathUnits="userSpaceOnUse" id="symClip3"> <path d="M 0,1417 H 1417 V 0 H 0 Z" transform="translate(-708.36282,-1337.1968)" id="symClipPath3" /> </clipPath> <clipPath clipPathUnits="userSpaceOnUse" id="symClip5"> <path d="M 0,1417 H 1417 V 0 H 0 Z" transform="translate(-708.36332,-763.79492)" id="symClipPath5" /> </clipPath> <clipPath clipPathUnits="userSpaceOnUse" id="symClip7"> <path d="M 0,1417 H 1417 V 0 H 0 Z" transform="translate(-1246.8165,-724.03662)" id="symClipPath7" /> </clipPath> <clipPath clipPathUnits="userSpaceOnUse" id="symClip9"> <path d="M 0,1417 H 1417 V 0 H 0 Z" transform="translate(-558.86041,-631.93549)" id="symClipPath9" /> </clipPath> <clipPath clipPathUnits="userSpaceOnUse" id="symClip11"> <path d="M 0,1417 H 1417 V 0 H 0 Z" transform="translate(-207.8428,-605.36329)" id="symClipPath11" /> </clipPath> <clipPath clipPathUnits="userSpaceOnUse" id="symClip13"> <path d="M 0,1417 H 1417 V 0 H 0 Z" transform="translate(-708.36282,-708.36282)" id="symClipPath13" /> </clipPath> <clipPath clipPathUnits="userSpaceOnUse" id="symClip15"> <path d="M 0,1417 H 1417 V 0 H 0 Z" transform="translate(-809.6914,-207.65621)" id="symClipPath15" /> </clipPath> </defs><g><path class="emblem-part" data-part="globe" d="m 0,0 c -347.295,0 -628.834,-281.539 -628.834,-628.834 0,-347.295 281.539,-628.834 628.834,-628.834 347.295,0 628.834,281.539 628.834,628.834 C 628.834,-281.539 347.295,0 0,0 m 0,8.961 c 352.245,0 637.795,-285.55 637.795,-637.795 0,-352.245 -285.55,-637.795 -637.795,-637.795 -352.245,0 -637.795,285.55 -637.795,637.795 0,352.245 285.55,637.795 637.795,637.795" style="fill:#265cb3;fill-opacity:1;fill-rule:evenodd;stroke:none" transform="matrix(1.3333333,0,0,-1.3333333,944.48373,106.40427)" clip-path="url(#symClip3)" ><title>Зовнішнє синє кільце</title></path><path class="emblem-part" data-part="child" d="m 0,0 c 41.889,0 76.054,34.165 76.054,76.054 0,41.889 -34.165,76.054 -76.054,76.054 -41.889,0 -76.055,-34.165 -76.055,-76.054 C -76.055,34.165 -41.889,0 0,0" style="fill:#208a37;fill-opacity:1;fill-rule:evenodd;stroke:none" transform="matrix(1.3333333,0,0,-1.3333333,944.4844,870.94013)" clip-path="url(#symClip5)" ><title>Зелена постать дитини</title></path><path class="emblem-part" data-part="motto" d="m 0,0 c -0.921,-0.022 -1.838,-0.213 -2.751,-0.572 -0.913,-0.358 -1.819,-0.967 -2.555,-1.739 -0.818,-0.775 -1.465,-1.712 -1.938,-2.897 -0.474,-1.186 -0.69,-2.616 -0.647,-4.291 0.043,-1.759 0.33,-3.176 0.779,-4.337 0.448,-1.163 1.059,-2.154 1.832,-2.888 0.772,-0.735 1.623,-1.216 2.636,-1.526 0.929,-0.312 2.022,-0.453 3.112,-0.425 1.088,0.027 2.173,0.221 3.253,0.584 0.994,0.444 1.903,0.969 2.638,1.742 0.735,0.772 1.295,1.792 1.685,2.975 0.388,1.267 0.603,2.697 0.563,4.288 C 8.565,-7.411 8.278,-5.994 7.83,-4.832 7.382,-3.67 6.773,-2.763 6,-2.028 5.228,-1.293 4.292,-0.73 3.279,-0.42 2.182,-0.113 1.089,0.028 0,0 m 11.699,-15.461 42.574,-3.46 -2.136,21.734 -38.743,-5.578 z m 1.593,56.454 21.822,-5.229 0.025,-0.335 -20.945,-6.297 z M 50.246,52.206 39.504,53.153 39.301,48.097 -9.145,63.147 -10.329,46.674 0.798,43.992 2.202,25.531 -8.802,22.174 -6.035,3.481 5.347,6.278 5.117,9.286 53.777,26.765 Z m -14.37,80.953 4.408,-19.101 -24.206,-4.641 3.693,-16 24.023,5.803 4.202,-18.203 -60.072,-11.285 -3.542,15.346 22.397,5.772 -3.448,14.938 -22.698,-4.466 -3.693,16 z m -21.093,63.721 -57.543,-21.785 5.146,-12.586 40.79,-9.448 -33.644,-11.394 4.541,-13.409 58.356,18.08 -5.106,15.077 -42.165,9.071 35.738,10.953 z m -29.223,35.328 c -4.954,-2.061 -10.009,-3.892 -15.135,-5.571 -5.202,-1.714 -10.577,-3.046 -16.242,-4.141 l 6.203,-14.297 29.911,13.555 z m -18.591,-39.145 2.219,-5.708 -22.461,-9.903 -7.431,13.556 11.246,5.832 -12.761,28.156 -11.817,-3.148 -6.551,13.035 25.122,8.901 2.178,-4.807 c 3.391,0.433 6.831,1.164 10.354,2.117 3.523,0.952 6.977,2.058 10.514,3.385 3.462,1.293 6.965,2.696 10.509,4.21 3.545,1.515 7.055,3.105 10.564,4.696 l 2.747,1.245 19.469,-42.959 z m -40.086,75.016 c -1.627,2.539 -1.622,5.327 0.013,8.365 1.52,3.063 4.595,6.028 9.18,8.965 2.046,1.31 4.041,2.39 6.102,3.212 1.944,0.847 3.883,1.393 5.63,1.617 1.747,0.223 3.417,0.1 4.826,-0.391 1.363,-0.42 2.484,-1.393 3.343,-2.733 1.807,-2.822 1.848,-5.681 0.168,-8.648 -1.797,-2.942 -4.847,-5.791 -9.221,-8.592 -5.15,-3.299 -9.295,-5.06 -12.531,-5.442 -3.238,-0.383 -5.747,0.895 -7.51,3.647 m 41.131,26.647 c -2.304,3.597 -5.088,6.39 -8.307,8.308 -3.289,1.873 -6.685,2.98 -10.374,3.303 -3.689,0.323 -7.46,-0.003 -11.267,-1.049 -3.878,-1.091 -7.58,-2.766 -11.177,-5.071 -3.809,-2.44 -6.975,-5.264 -9.496,-8.471 -2.523,-3.207 -4.35,-6.567 -5.368,-10.104 -1.062,-3.467 -1.36,-7.04 -0.937,-10.649 0.422,-3.61 1.684,-6.98 3.808,-10.295 2.169,-3.386 4.792,-6.083 7.826,-8.021 3.031,-1.937 6.356,-3.091 9.95,-3.574 3.593,-0.484 7.408,-0.228 11.402,0.837 3.993,1.066 8.022,2.852 12.185,5.518 3.95,2.53 7.186,5.399 9.708,8.606 2.451,3.163 4.208,6.477 5.27,9.943 0.948,3.492 1.22,6.95 0.727,10.514 -0.563,3.52 -1.871,6.959 -3.95,10.205 m -47.908,31.217 c 2.372,1.864 3.411,4.066 3.119,6.607 -0.359,2.489 -1.489,5.01 -3.507,7.579 l -14.195,-10.411 1.709,-2.173 c 1.865,-2.371 3.855,-3.683 5.958,-4.055 2.103,-0.371 4.414,0.486 6.916,2.453 m 7.745,24.309 c 6.316,-8.035 9.813,-15.196 10.44,-21.416 0.627,-6.22 -1.932,-11.641 -7.728,-16.197 -3.029,-2.381 -6.064,-3.807 -9.051,-4.345 -2.988,-0.537 -5.891,-0.368 -8.724,0.389 -2.832,0.757 -5.476,2.088 -7.882,3.927 -2.404,1.839 -4.597,3.951 -6.409,6.257 l -2.278,2.898 -14.98,-10.496 -9.059,11.525 39.408,32.15 -1.685,3.365 7.179,5.642 z m -81.607,33.377 19.716,10.716 0.242,-0.231 -11.35,-18.696 z m 19.959,33.06 -8.617,-6.483 3.233,-3.894 -46.073,-21.233 10.144,-13.033 10.063,5.452 13.397,-12.78 -5.931,-9.857 14.564,-12.041 6.585,9.695 -2.181,2.082 24.464,45.55 z m -52.986,14.992 c 0.145,-0.222 0.343,-0.377 0.541,-0.533 0.132,-0.103 0.263,-0.207 0.461,-0.361 2.173,-1.709 4.328,-2.764 6.333,-3.061 1.952,-0.362 3.75,0.569 5.406,2.676 1.398,1.779 1.869,3.327 1.45,4.827 -0.47,1.436 -1.396,2.697 -2.78,3.784 -0.593,0.466 -1.185,0.932 -1.896,1.383 -0.711,0.453 -1.487,0.957 -2.262,1.46 z m -15.084,-20.004 8.617,11.234 c 0.513,-0.297 1.144,-0.579 1.854,-1.031 0.709,-0.452 1.354,-0.852 1.815,-1.214 1.911,-1.501 3.129,-3.205 3.722,-5.162 0.591,-1.958 0.059,-3.99 -1.649,-6.164 -0.984,-1.251 -1.906,-2.018 -2.871,-2.432 -1.03,-0.362 -2.023,-0.541 -3.058,-0.366 -1.035,0.175 -2.033,0.532 -3.125,1.177 -1.09,0.644 -2.13,1.355 -3.184,2.183 -0.197,0.156 -0.593,0.467 -1.054,0.829 -0.527,0.414 -0.922,0.725 -1.067,0.946 m 13.453,51.548 c 2.394,-1.563 4.672,-3.14 6.883,-4.665 2.144,-1.473 4.224,-2.895 6.053,-4.227 1.832,-1.332 3.464,-2.508 4.964,-3.581 1.436,-1.022 2.62,-1.953 3.543,-2.678 6.06,-4.763 9.644,-9.285 10.82,-13.619 1.109,-4.282 0.162,-8.333 -2.788,-12.087 -1.244,-1.581 -2.528,-2.808 -3.92,-3.632 -1.446,-0.889 -2.932,-1.425 -4.396,-1.66 -1.581,-0.249 -3.073,-0.249 -4.593,-0.014 -1.585,0.288 -3.118,0.641 -4.63,1.296 l -0.207,-0.264 c 2.932,-3.05 4.634,-6.306 5.279,-9.689 0.577,-3.332 -0.506,-6.742 -3.198,-10.167 -1.657,-2.108 -3.604,-3.773 -5.792,-4.93 -2.255,-1.105 -4.749,-1.703 -7.497,-1.673 -2.799,-0.037 -5.801,0.617 -9.005,1.964 -3.322,1.332 -6.793,3.422 -10.482,6.321 -0.988,0.776 -2.174,1.708 -3.373,2.758 -1.317,1.035 -2.635,2.071 -3.966,3.223 -1.331,1.154 -2.663,2.307 -3.994,3.46 -1.331,1.153 -2.583,2.137 -3.65,3.082 l 30.182,38.398 -3.84,2.165 z m -54.363,34.935 -31.378,-52.927 11.874,-6.625 37.772,18.065 -19.184,-29.893 11.915,-7.647 34.324,50.538 -13.396,8.596 -38.611,-19.218 21.096,30.858 z m -85.457,-15.955 c 3.126,1.693 6.07,3.951 8.908,6.92 2.764,3.009 5.419,6.356 8.001,10.115 2.546,3.685 4.982,7.708 7.384,12.031 2.289,4.287 4.578,8.574 6.792,12.898 l 1.375,2.685 41.989,-20.745 -30.222,-53.513 -13.571,6.948 20.705,41.727 -10.705,5.011 c -1.602,-2.945 -3.163,-5.628 -4.686,-8.048 -1.559,-2.496 -3.196,-5.14 -5.095,-7.932 -1.293,-1.973 -2.774,-3.945 -4.328,-5.879 -1.667,-1.969 -3.409,-3.901 -5.375,-5.718 -1.965,-1.817 -4.042,-3.483 -6.268,-5.073 -2.3,-1.552 -4.709,-2.764 -7.304,-3.789 z m 0.307,37.514 12.639,7.85 c -0.684,1.645 -1.578,3.184 -2.766,4.645 -1.186,1.462 -2.427,2.765 -3.852,4.041 -1.427,1.277 -3.013,2.342 -4.625,3.328 -1.719,0.934 -3.411,1.681 -5.078,2.243 -4.684,1.58 -9.132,2.284 -13.371,2.035 -4.24,-0.25 -8.058,-1.35 -11.536,-3.271 -3.557,-1.895 -6.56,-4.507 -9.194,-7.862 -2.661,-3.434 -4.795,-7.4 -6.375,-12.084 -1.579,-4.683 -2.23,-8.973 -1.979,-12.947 0.223,-4.054 1.217,-7.661 2.902,-10.793 1.684,-3.132 3.953,-5.842 6.806,-8.131 2.853,-2.288 6.052,-4.074 9.783,-5.333 4.207,-1.419 8.152,-2.042 11.862,-1.79 3.683,0.172 7.155,0.769 10.47,1.685 l -1.168,14.097 c -2.839,-1.076 -5.517,-1.675 -7.928,-1.746 -2.437,-0.151 -4.636,0.148 -6.461,0.764 -1.667,0.562 -3.147,1.416 -4.468,2.48 -1.322,1.065 -2.376,2.393 -3.166,3.985 -0.788,1.592 -1.153,3.395 -1.198,5.62 -0.072,2.147 0.387,4.556 1.297,7.255 0.91,2.699 2.031,4.973 3.442,6.795 1.411,1.824 2.872,3.275 4.518,4.223 1.646,0.948 3.371,1.605 5.199,1.784 1.749,0.205 3.524,-0.04 5.349,-0.655 1.349,-0.456 2.566,-1.042 3.597,-1.656 1.004,-0.692 1.903,-1.437 2.616,-2.208 0.712,-0.771 1.265,-1.488 1.714,-2.258 0.368,-0.743 0.736,-1.485 0.971,-2.096 m -82.354,4.153 11.502,19.267 0.326,-0.075 -0.237,-21.87 z m 0.323,38.616 -4.109,-9.97 4.765,-1.703 -28.818,-41.75 15.37,-6.044 5.879,9.82 18.039,-4.168 -0.077,-11.503 18.666,-2.937 0.725,11.698 -2.938,0.679 -2.167,51.659 z m -111.331,14.227 -3.538,-60.894 66.131,-4.273 -0.934,-12.28 15.542,-0.005 2.685,24.244 -6.098,0.464 5.567,47.801 -18.493,0.987 -3.35,-47.382 -12.948,0.985 4.913,46.927 -18.711,1.423 -3.082,-47.151 -13.199,1.004 4.509,47.126 z m -57.687,-31.943 0.391,-15.074 28.432,2.329 -0.349,13.483 z m -59.145,-14.947 2.993,22.239 0.33,0.059 8.386,-20.2 z m -14.897,35.629 0.145,-10.783 5.052,0.31 -10.068,-49.721 16.508,0.49 1.542,11.341 18.224,3.267 4.454,-10.607 18.317,4.645 -3.936,11.04 -2.969,-0.532 -22.317,46.639 z m -76.786,-18.895 18.733,-58.08 15.797,4.479 -5.582,22.45 14.749,4.183 6.871,-22.085 15.153,4.297 -14.243,59.44 -17.973,-5.097 6.984,-23.707 -15.797,-4.479 -5.833,23.947 z m -62.076,-25.571 15.129,6.853 12.668,-35.167 7.021,42.555 14.811,5.829 20.883,-57.412 -13.175,-5.185 -13.007,33.053 -7.465,-41.199 -12.321,-5.749 z m -20.906,-26.678 13.935,8.032 -5.908,12.937 -43.839,-25.269 9.068,-13.048 13.796,9.113 23.009,-39.92 14.662,8.45 z m -88.397,-41.367 13.033,10.294 20.763,-31.083 -3.431,42.994 12.972,9.224 34.091,-50.697 -11.539,-8.204 -20.582,28.949 2.674,-41.784 -10.575,-8.547 z m -25.321,-38.07 8.673,7.516 21.507,-24.817 -11.94,-10.015 c -2.663,5.119 -5.469,9.893 -8.592,14.392 -3.068,4.436 -6.263,8.762 -9.648,12.924 m 42.817,-6.683 -30.332,36.791 -35.642,-30.889 1.974,-2.279 c 2.524,-2.912 5.048,-5.824 7.509,-8.791 2.46,-2.968 4.803,-5.926 7.027,-8.876 2.278,-3.014 4.321,-6.011 6.237,-9.116 1.916,-3.107 3.596,-6.196 4.976,-9.323 l -3.989,-3.457 15.683,-21.55 10.632,9.989 -6.381,10.434 23.36,20.245 8.791,-9.121 10.881,10.981 -15.885,18.714 z m -85.87,-74.708 7.79,8.991 -19.217,10.443 -0.22,-0.253 z m -33.977,18.355 15.583,20.416 46.669,-22.257 1.975,2.279 9.999,-6.114 -11.33,-15.123 -10.131,5.451 -12.123,-13.992 5.927,-9.791 -12.533,-10.755 -23.413,45.004 -3.734,-3.415 z m -46.798,-67.135 52.529,-31.064 8.857,13.826 -19.062,13.107 8.27,12.908 19.785,-11.978 8.496,13.262 -50.069,35.059 -10.078,-15.73 20.946,-13.12 -8.857,-13.826 -20.242,14.062 z m -42.535,-85.946 8.278,17.311 42.757,-20.323 5.449,12.062 -42.809,18.784 7.69,17.026 42.203,-20.533 5.344,11.834 -43.469,19.357 7.587,16.797 54.948,-27.116 -32.026,-69.277 z m 53.615,-34.278 -58.536,21.994 -4.606,-18.34 58.421,-17.622 z m -80.122,-59.984 11.814,51.352 58.872,-16.122 -3.531,-15.349 -45.148,10.386 -3.512,-15.266 45.274,-11.705 -3.682,-16.002 z m 14.269,-22.076 -10.189,10.841 c -1.478,-0.994 -2.811,-2.176 -4.01,-3.627 -1.198,-1.452 -2.23,-2.925 -3.2,-4.575 -0.971,-1.65 -1.702,-3.415 -2.35,-5.19 -0.576,-1.869 -0.976,-3.676 -1.198,-5.421 -0.624,-4.904 -0.437,-9.403 0.644,-13.51 1.081,-4.106 2.912,-7.634 5.482,-10.664 2.559,-3.113 5.712,-5.542 9.521,-7.462 3.892,-1.932 8.2,-3.241 13.104,-3.866 4.903,-0.624 9.237,-0.416 13.083,0.614 3.931,1.02 7.27,2.705 10.009,4.974 2.737,2.27 4.947,5.028 6.628,8.276 1.681,3.249 2.8,6.737 3.298,10.644 0.561,4.403 0.394,8.395 -0.584,11.982 -0.896,3.577 -2.166,6.863 -3.718,9.932 l -13.59,-3.927 c 1.615,-2.57 2.731,-5.078 3.276,-7.427 0.628,-2.36 0.769,-4.574 0.525,-6.485 -0.222,-1.745 -0.766,-3.365 -1.549,-4.87 -0.783,-1.505 -1.877,-2.801 -3.283,-3.889 -1.405,-1.087 -3.101,-1.8 -5.273,-2.284 -2.09,-0.493 -4.542,-0.519 -7.368,-0.159 -2.825,0.36 -5.276,1.01 -7.341,2.033 -2.066,1.023 -3.777,2.171 -5.032,3.598 -1.253,1.426 -2.237,2.986 -2.773,4.744 -0.547,1.674 -0.656,3.462 -0.413,5.373 0.18,1.412 0.516,2.721 0.913,3.853 0.481,1.121 1.034,2.149 1.649,2.999 0.615,0.851 1.209,1.535 1.875,2.126 0.656,0.508 1.311,1.015 1.864,1.367 m 22.182,-85.491 c -0.03,-1.173 -0.316,-2.506 -0.776,-4.087 -0.46,-1.58 -1.343,-3.317 -2.481,-5.215 l 13.58,-6.301 c 0.264,0.496 0.618,1.241 0.982,2.32 0.445,0.995 0.81,2.159 1.18,3.49 0.367,1.247 0.655,2.664 0.946,4.166 0.29,1.5 0.413,3.005 0.45,4.429 0.084,3.266 -0.261,6.125 -1.036,8.575 -0.691,2.448 -1.808,4.572 -3.27,6.369 -1.462,1.799 -3.266,3.353 -5.492,4.752 -2.145,1.312 -4.625,2.634 -7.444,3.796 l -42.272,18.024 -2.646,-18.033 28.19,-8.441 -29.271,-10.638 2.86,-19.013 13.06,2.762 -0.73,4.125 29.957,14.476 c 1.741,-0.716 2.894,-1.499 3.457,-2.436 0.561,-0.937 0.787,-1.947 0.756,-3.12" style="fill:#ec008c;fill-opacity:1;fill-rule:evenodd;stroke:none" transform="matrix(1.3333333,0,0,-1.3333333,1662.4219,923.9512)" clip-path="url(#symClip7)" ><title>Гасло: Успішна дитина — щаслива родина!</title></path><path class="emblem-part" data-part="book" d="m 0,0 c -109.505,86.898 -246.27,79.486 -356.198,30.909 91.524,-51.006 157.772,-190.395 198.226,-300.189 63.456,54.196 196.134,85.128 285.025,-22.64 l -1.752,8.284 C 104.561,-185.561 59.342,-82.132 0,0 M 299.005,0 C 408.51,86.898 545.275,79.486 655.204,30.909 563.679,-20.097 497.431,-159.486 456.977,-269.28 c -63.456,54.196 -196.134,85.128 -285.025,-22.64 l 1.752,8.284 C 194.444,-185.561 239.663,-82.132 299.005,0" style="fill:#ec008c;fill-opacity:1;fill-rule:evenodd;stroke:none" transform="matrix(1.3333333,0,0,-1.3333333,745.1472,1046.7527)" clip-path="url(#symClip9)" ><title>Розгорнута книга знань</title></path><path class="emblem-part" data-part="globe" d="m 0,0 c -36.66,-7.015 -52.176,-12.913 -92.305,-26.441 126.42,-51.144 195.94,-184.345 270.504,-364.285 64.004,56.186 176.018,190.603 315.257,88.929 -94.433,124.077 -210.358,66.237 -311.823,4.95 C 146.902,-201.545 85.33,-54.28 0,0 m 806.555,465.047 c -30.312,-9.283 -61.366,-16.819 -92.824,-22.786 20.17,-33.59 37.415,-70.841 51.945,-112.489 44.744,12.573 88.276,28.758 127.523,48.809 -24.904,32.234 -54.068,61.301 -86.644,86.466 m -184.26,88.993 c 59.709,-14.84 115.206,-40.291 163.991,-74.148 -26.406,-9.448 -53.624,-17.251 -81.306,-23.573 -23.698,36.744 -51.159,68.963 -82.685,97.721 m -427.81,-88.993 c -32.576,-25.165 -61.74,-54.232 -86.644,-86.466 39.247,-20.051 82.78,-36.236 127.523,-48.809 14.53,41.648 31.774,78.9 51.945,112.489 -31.458,5.967 -62.512,13.503 -92.824,22.786 m 184.261,88.993 c -59.71,-14.84 -115.207,-40.291 -163.992,-74.148 26.406,-9.448 53.624,-17.251 81.306,-23.573 23.698,36.744 51.159,68.963 82.686,97.721 M 493.941,423.811 c -60.67,-0.025 -122.518,4.33 -183.18,14.299 -21.799,-32.031 -42.484,-69.079 -61.13,-112.214 45.918,-12.062 92.757,-20.385 137.243,-25.238 -2.006,-3.439 -3.861,-6.975 -5.554,-10.602 -45.023,4.362 -91.624,11.57 -137.568,21.872 -4.717,-11.519 -9.295,-23.445 -13.709,-35.816 l -10.566,2.483 c 3.434,12.495 7.073,24.626 10.914,36.421 -44.584,10.616 -88.34,24.185 -129.207,40.94 -2.547,1.044 -5.076,2.097 -7.589,3.16 C 78.692,337.619 65.602,314.888 54.573,291.102 l -10.606,-0.848 c 73.741,179.6 250.377,306.078 456.553,306.078 206.176,0 382.812,-126.478 456.553,-306.078 l -10.606,0.848 c -11.029,23.786 -24.118,46.517 -39.022,68.014 -2.513,-1.063 -5.042,-2.116 -7.589,-3.16 -40.867,-16.755 -84.623,-30.324 -129.207,-40.94 3.841,-11.795 7.48,-23.926 10.914,-36.421 l -10.566,-2.483 c -4.414,12.371 -8.992,24.297 -13.709,35.816 -45.944,-10.302 -92.545,-17.51 -137.567,-21.872 -1.695,3.627 -3.549,7.163 -5.554,10.602 44.485,4.853 91.324,13.176 137.242,25.238 -18.645,43.135 -39.331,80.183 -61.13,112.214 -60.662,-9.969 -122.509,-14.324 -183.18,-14.299 -0.544,-20.891 -0.753,-40.21 -0.818,-58.263 h -5.761 -5.761 c -0.064,18.053 -0.273,37.372 -0.818,58.263 m -8.657,144.874 c 4.753,-51.348 7.16,-95.544 8.359,-134.407 -57.443,0.503 -116.334,5.702 -173.68,16.968 34.616,48.026 71.642,84.111 107.508,112.385 18.96,2.765 38.255,4.47 57.813,5.054 m 30.473,0 c -4.754,-51.348 -7.16,-95.544 -8.36,-134.407 57.443,0.503 116.334,5.702 173.68,16.968 -34.615,48.027 -71.642,84.11 -107.508,112.385 -18.959,2.765 -38.256,4.47 -57.812,5.054 M 1001.04,0 c 36.66,-7.015 52.177,-12.913 92.305,-26.441 -126.419,-51.144 -195.94,-184.345 -270.504,-364.285 -64.004,56.186 -176.019,190.603 -315.256,88.929 94.433,124.077 210.357,66.237 311.822,4.95 C 854.139,-201.545 915.71,-54.28 1001.04,0" style="fill:#265cb3;fill-opacity:1;fill-rule:evenodd;stroke:none" transform="matrix(1.3333333,0,0,-1.3333333,277.12373,1082.1823)" clip-path="url(#symClip11)" ><title>Глобус та синя обкладинка книги</title></path><path class="emblem-part" data-part="child" d="M 0,0 C -128.462,0 -175.396,179.307 -471.441,145.771 -181.087,122.531 -37.685,-176.739 0,-354.945 37.685,-176.739 181.086,122.531 471.442,145.771 175.397,179.307 128.462,0 0,0" style="fill:#208a37;fill-opacity:1;fill-rule:evenodd;stroke:none" transform="matrix(1.3333333,0,0,-1.3333333,944.48373,944.8496)" clip-path="url(#symClip13)" ><title>Зелена постать дитини</title></path><path class="emblem-part" data-part="num38" d="m 0,0 c -2.772,-0.854 -5.76,-2.134 -8.959,-4.054 -3.2,-1.92 -5.974,-4.479 -8.747,-7.679 -2.773,-3.201 -5.119,-6.827 -6.826,-11.306 -1.92,-4.481 -2.774,-9.814 -2.774,-16 0,-5.546 1.068,-10.879 3.414,-15.999 2.346,-5.333 5.76,-9.813 10.666,-13.866 4.907,-4.053 11.093,-7.466 18.773,-9.813 7.466,-2.56 16.639,-3.84 27.305,-3.84 10.027,0 18.559,1.28 25.599,3.84 7.039,2.56 13.013,5.973 17.492,10.239 4.481,4.053 7.894,8.747 10.027,14.08 2.134,5.12 3.2,10.239 3.2,15.573 0,5.333 -0.64,10.239 -1.92,14.506 -1.493,4.052 -3.2,7.679 -5.547,10.879 -2.347,2.987 -5.119,5.546 -8.105,7.466 -3.201,1.92 -6.401,3.627 -9.814,4.907 2.774,1.28 5.333,2.773 8.107,4.693 2.559,1.92 4.906,4.054 7.04,6.826 2.132,2.774 3.84,5.974 5.119,9.6 1.28,3.627 1.92,7.893 1.92,12.8 0,6.613 -1.493,12.373 -4.267,17.279 -2.772,4.906 -6.612,9.173 -11.519,12.586 -4.907,3.413 -10.453,5.973 -16.853,7.679 -6.612,1.708 -13.439,2.56 -20.692,2.56 -7.466,0 -14.506,-0.852 -21.119,-2.56 C 4.906,68.69 -0.64,66.13 -5.546,62.931 c -4.906,-3.414 -8.533,-7.467 -11.307,-12.373 -2.773,-4.908 -4.266,-10.454 -4.266,-16.64 0,-4.906 0.64,-8.96 1.707,-12.586 1.066,-3.627 2.559,-6.826 4.479,-9.387 1.92,-2.773 4.054,-4.906 6.614,-6.826 C -5.76,3.199 -2.986,1.492 0,0 m 12.587,-34.772 c 0,4.48 1.706,8.533 4.906,11.733 3.199,3.199 7.68,4.692 13.653,4.692 5.973,0 10.666,-1.493 13.866,-4.692 3.2,-3.2 4.693,-7.253 4.693,-11.733 0,-4.48 -1.493,-8.533 -4.693,-11.947 -3.2,-3.413 -7.68,-5.119 -13.866,-5.119 -6.187,0 -10.667,1.706 -13.867,5.119 -3.2,3.414 -4.692,7.467 -4.692,11.947 m 3.412,62.503 c 0,3.84 1.28,7.253 3.84,10.454 2.56,2.986 6.613,4.479 12.373,4.479 5.12,0 9.173,-1.493 11.946,-4.267 2.774,-2.986 4.267,-6.612 4.267,-10.666 0,-3.626 -1.28,-7.039 -4.053,-10.239 -2.773,-3.2 -6.827,-4.906 -12.16,-4.906 -5.333,0 -9.386,1.706 -12.159,4.906 -2.774,3.2 -4.054,6.613 -4.054,10.239 m -130.98,1.92 1.279,9.173 c 1.494,0.854 3.2,1.493 5.12,2.134 1.494,0.64 3.414,1.066 5.546,1.706 2.134,0.427 4.48,0.641 7.254,0.641 4.479,0 8.319,-1.068 11.946,-3.201 3.626,-2.133 5.333,-5.759 5.333,-10.666 0,-5.759 -2.347,-9.813 -7.04,-12.373 -4.906,-2.559 -11.52,-3.839 -20.052,-3.839 h -5.76 l 1.067,-29.653 h 8.533 c 8.106,0 14.079,-1.493 17.919,-4.692 3.84,-3.2 5.76,-7.253 5.76,-12.16 0,-4.907 -1.493,-8.96 -4.267,-12.159 -2.773,-3.201 -7.467,-4.694 -13.653,-4.694 -4.692,0 -8.746,0.854 -12.372,2.347 -3.627,1.493 -6.613,3.413 -8.96,5.333 -2.773,2.347 -5.333,4.906 -7.253,7.893 l -24.532,-24.533 c 3.626,-4.479 8.319,-8.319 13.865,-11.945 4.694,-2.987 10.667,-5.76 17.92,-8.107 7.253,-2.346 15.999,-3.627 26.239,-3.627 7.466,0 14.719,0.854 21.332,2.774 6.613,1.92 12.586,4.693 17.706,8.533 4.906,3.626 8.96,8.319 11.947,14.079 2.773,5.76 4.266,12.373 4.266,20.053 0,7.68 -1.493,13.866 -4.266,18.346 -2.774,4.479 -5.974,8.106 -9.387,10.666 -4.053,2.773 -8.532,4.906 -13.44,6.186 v 0.854 c 4.908,1.493 9.387,3.84 13.227,6.826 3.199,2.559 6.399,6.186 9.173,10.666 2.773,4.48 4.053,10.24 4.053,17.279 0,8.32 -1.919,14.933 -5.546,20.267 -3.84,5.119 -8.534,9.173 -14.08,12.159 -5.759,2.986 -11.946,5.119 -18.559,6.187 -6.613,1.066 -13.013,1.493 -18.773,1.493 -7.04,0 -13.652,-0.641 -19.412,-1.92 -5.973,-1.493 -11.093,-2.987 -15.146,-4.481 -4.907,-1.92 -9.387,-4.052 -13.226,-6.399 l 3.199,-31.146 z m -123.302,-44.371 6.186,22.613 h 18.346 l -5.332,-21.973 z m 12.586,-26.239 -8.746,-36.691 31.145,2.132 8.533,33.919 h 22.186 l 2.987,29.226 -17.706,-0.641 5.333,20.694 h 23.252 l 3.2,29.224 -19.199,-0.639 7.679,30.079 -32.425,0.639 -7.68,-31.785 -17.706,-0.427 8.533,31.573 -34.772,0.639 -7.466,-33.278 -23.679,-0.641 V 8.319 h 17.919 l -5.546,-24.105 -21.973,-0.641 v -23.892 l 16.427,-0.213 -8.32,-37.118 29.439,3.413 8.959,33.278 z" style="fill:#208a37;fill-opacity:1;fill-rule:evenodd;stroke:none" transform="matrix(1.3333333,0,0,-1.3333333,1079.5885,1612.4584)" clip-path="url(#symClip15)" ><title>Знак #38</title></path></g></svg>
+                            </div>
+
+                            <div class="sym-controls">
+                                <div class="sym-menu" id="symMenu" role="group" aria-label="Елементи та кольори емблеми">
+                                    <span class="sym-menu__indicator" id="symIndicator" aria-hidden="true"></span>
+                                    <button type="button" class="sym-chip" data-sym="all" aria-pressed="true"><span class="sym-chip__left"><span class="sym-chip__dot" style="background:#265cb3;"></span>Уся емблема</span><i class="fi fi-rr-angle-small-right sym-chip__arr" aria-hidden="true"></i></button>
+                                    <button type="button" class="sym-chip" data-sym="globe" aria-pressed="false"><span class="sym-chip__left"><span class="sym-chip__dot" style="background:#265cb3;"></span>Глобус і кільце</span><i class="fi fi-rr-angle-small-right sym-chip__arr" aria-hidden="true"></i></button>
+                                    <button type="button" class="sym-chip" data-sym="child" aria-pressed="false"><span class="sym-chip__left"><span class="sym-chip__dot" style="background:#208a37;"></span>Постать дитини</span><i class="fi fi-rr-angle-small-right sym-chip__arr" aria-hidden="true"></i></button>
+                                    <button type="button" class="sym-chip" data-sym="book" aria-pressed="false"><span class="sym-chip__left"><span class="sym-chip__dot" style="background:#ec008c;"></span>Розгорнута книга</span><i class="fi fi-rr-angle-small-right sym-chip__arr" aria-hidden="true"></i></button>
+                                    <button type="button" class="sym-chip" data-sym="motto" aria-pressed="false"><span class="sym-chip__left"><span class="sym-chip__dot" style="background:#ec008c;"></span>Гасло по колу</span><i class="fi fi-rr-angle-small-right sym-chip__arr" aria-hidden="true"></i></button>
+                                    <button type="button" class="sym-chip" data-sym="num38" aria-pressed="false"><span class="sym-chip__left"><span class="sym-chip__dot" style="background:#208a37;"></span>Знак #38</span><i class="fi fi-rr-angle-small-right sym-chip__arr" aria-hidden="true"></i></button>
+                                </div>
+                            </div>
+                            </div>
+
+                            <div class="sym-detail" id="symDetail" aria-live="polite" style="--sym-accent:#265cb3;">
+                                <div class="sym-detail__top">
+                                    <h4 class="sym-detail__title" id="symTitle">Офіційна емблема Ліцею №38</h4>
+                                </div>
+                                <p class="sym-detail__text" id="symText">Емблема поєднує образ учня, розгорнуту книгу знань, земну півкулю та девіз «Успішна дитина — щаслива родина!». Оберіть будь-який елемент на емблемі або кнопку вище, щоб підсвітити його значення.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -349,11 +1098,11 @@
             <!-- Ivan Pavlovsky Section -->
             <section class="portal-section-card">
                 <div class="card-heading-group">
-                    <h2 class="card-main-title"><i class="fi fi-rr-diploma"></i> Патрон закладу — Іван Францович Павловський</h2>
+                    <h2 class="card-main-title"><i class="fi fi-rr-diploma"></i> <span data-i18n="about_patron_title">Іван Францович Павловський — почесне ім'я ліцею</span></h2>
                 </div>
                 <div class="sub-split-patron">
                     <div style="text-align: center;">
-                        <img src="../images/pavlovsky_medallion.png" alt="Іван Павловський" style="width: 100%; max-width: 210px; border-radius: 50%; border: 1px solid var(--border-light);">
+                        <img src="../images/pavlovsky_portrait.jpg" alt="Іван Францович Павловський" style="width: 210px; height: 210px; max-width: 100%; object-fit: cover; object-position: center 15%; border-radius: 50%; border: 2px solid var(--border-light); box-shadow: 0 8px 20px rgba(15, 30, 60, 0.08);">
                         <p style="font-size: 0.86rem; font-weight: 700; color: var(--text-navy); margin: 12px 0 2px;">Іван Павловський</p>
                         <span style="font-size: 0.78rem; color: var(--text-muted);">1851 — 1922</span>
                     </div>
@@ -365,7 +1114,8 @@
                             Виступав організатором народних читань та недільних шкіл на Полтавщині, є автором понад 150 наукових праць з історії краю XVIII–XIX століть. Будинок історика розташовувався неподалік теперішньої території ліцею. На фасаді нашого закладу відкрито меморіальну дошку в пам'ять про вченого.
                         </p>
                         <div class="sub-note">
-                            <i class="fi fi-rr-check-circle me-2"></i> У 2024 році заклад пройшов процедуру громадського обговорення та офіційно отримав почесне ім'я Івана Павловського.
+                            <i class="fi fi-rr-check-circle"></i>
+                            <span>За підсумками громадського обговорення заклад офіційно отримав почесне ім'я Івана Павловського.</span>
                         </div>
                     </div>
                 </div>
@@ -397,7 +1147,7 @@
             <!-- Requisites & Charity Support -->
             <section class="portal-section-card">
                 <div class="card-heading-group">
-                    <h2 class="card-main-title"><i class="fi fi-rr-heart"></i> Офіційні реквізити та благодійність</h2>
+                    <h2 class="card-main-title"><i class="fi fi-rr-heart"></i> <span data-i18n="about_req_title">Офіційні реквізити та благодійність</span></h2>
                 </div>
                 <div class="sub-grid-2">
                     <div class="sub-card sub-card--rect">
@@ -420,7 +1170,7 @@
         </div>
 
         <footer class="skyline-footer">
-            <div class="skyline-motto">Ліцей №38 — разом до успіху</div>
+            <div class="skyline-motto" data-i18n="footer_motto">Ліцей №38 — разом до успіху!</div>
             <img src="../images/poltava_skyline.svg" alt="Панорама Полтави" class="skyline-svg">
         </footer>
 
@@ -456,29 +1206,60 @@
         });
     }
 
-    /* Circular Arc Wheel Gallery for Methodological Departments (МО) */
+    /* Dual-View Methodological Departments (Grid of 9 + Interactive Arc + Lightbox) */
     (() => {
         const section = document.getElementById('moSection');
-        const stage = document.getElementById('moArcStage');
-        const cards = [...document.querySelectorAll('#moArcTrack .mo-arc-card')];
+        const tabGrid = document.getElementById('moTabGrid');
+        const tabArc = document.getElementById('moTabArc');
+        const gridPanel = document.getElementById('moGridPanel');
+        const arcPanel = document.getElementById('moArcPanel');
+        const gridItems = [...document.querySelectorAll('#moAllGrid .mo-grid-item')];
+        const arcStage = document.getElementById('moArcStage');
+        const arcCards = [...document.querySelectorAll('#moArcTrack .mo-arc-card')];
         const titleEl = document.getElementById('moArcTitle');
         const descEl = document.getElementById('moArcDesc');
         const counterEl = document.getElementById('moArcCounter');
         const prevBtn = document.getElementById('moArcPrev');
         const nextBtn = document.getElementById('moArcNext');
-        if (!stage || !cards.length) return;
 
-        const N = cards.length;
+        const lb = document.getElementById('moLightbox');
+        const lbImg = document.getElementById('moLightboxImg');
+        const lbTitle = document.getElementById('moLightboxTitle');
+        const lbDesc = document.getElementById('moLightboxDesc');
+        const lbNum = document.getElementById('moLightboxNum');
+        const lbClose = document.getElementById('moLightboxClose');
+        const lbBackdrop = document.getElementById('moLightboxBackdrop');
+        const lbPrev = document.getElementById('moLightboxPrev');
+        const lbNext = document.getElementById('moLightboxNext');
+
+        if (!gridItems.length || !arcCards.length) return;
+        const N = gridItems.length;
         let active = 0;
+        let lastTrigger = null;
 
-        const layout = () => {
-            const w = stage.clientWidth || 900;
+        const pad = (n) => String(n).padStart(2, '0');
+        const getCardCopy = (idx) => {
+            const g = gridItems[idx];
+            const t = g.querySelector('.mo-grid-item__title');
+            const d = g.querySelector('.mo-grid-item__desc');
+            const img = g.querySelector('img');
+            return {
+                title: t ? t.textContent.trim() : '',
+                desc: d ? d.textContent.trim() : '',
+                src: img ? img.getAttribute('src') : '',
+                alt: img ? img.getAttribute('alt') : ''
+            };
+        };
+
+        const layoutArc = () => {
+            if (!arcStage || arcPanel.hidden) return;
+            const w = arcStage.clientWidth || 900;
             const isMobile = w < 600;
             const stepX = isMobile ? Math.round(w * 0.68) : Math.min(340, Math.round(w * 0.34));
             const arcY1 = isMobile ? 22 : 34;
             const arcY2 = isMobile ? 64 : 102;
 
-            cards.forEach((card, i) => {
+            arcCards.forEach((card, i) => {
                 let d = i - active;
                 if (d > N / 2) d -= N;
                 if (d < -N / 2) d += N;
@@ -516,48 +1297,303 @@
                 }
             });
 
-            const cur = cards[active];
-            if (titleEl) titleEl.textContent = cur.dataset.title || '';
-            if (descEl) descEl.textContent = cur.dataset.desc || '';
-            if (counterEl) {
-                const pad = (n) => String(n).padStart(2, '0');
-                counterEl.textContent = `${pad(active + 1)} / ${pad(N)}`;
-            }
+            const copy = getCardCopy(active);
+            if (titleEl) titleEl.textContent = copy.title;
+            if (descEl) descEl.textContent = copy.desc;
+            if (counterEl) counterEl.textContent = `${pad(active + 1)} / ${pad(N)}`;
+        };
+
+        const updateLightbox = () => {
+            if (!lb || lb.hidden) return;
+            const copy = getCardCopy(active);
+            lbImg.src = copy.src;
+            lbImg.alt = copy.alt;
+            lbTitle.textContent = copy.title;
+            lbDesc.textContent = copy.desc;
+            lbNum.textContent = `${pad(active + 1)} / ${pad(N)}`;
+        };
+
+        const openLightbox = (idx, triggerEl) => {
+            active = ((idx % N) + N) % N;
+            lastTrigger = triggerEl || document.activeElement;
+            lb.hidden = false;
+            document.body.style.overflow = 'hidden';
+            updateLightbox();
+            layoutArc();
+            lbClose.focus();
+        };
+
+        const closeLightbox = () => {
+            if (!lb || lb.hidden) return;
+            lb.hidden = true;
+            document.body.style.overflow = '';
+            if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
         };
 
         const goTo = (idx) => {
             active = ((idx % N) + N) % N;
-            layout();
+            layoutArc();
+            updateLightbox();
         };
 
-        cards.forEach((card, i) => {
+        const setView = (mode) => {
+            const isGrid = mode === 'grid';
+            tabGrid.setAttribute('aria-selected', isGrid ? 'true' : 'false');
+            tabGrid.setAttribute('tabindex', isGrid ? '0' : '-1');
+            tabArc.setAttribute('aria-selected', !isGrid ? 'true' : 'false');
+            tabArc.setAttribute('tabindex', !isGrid ? '0' : '-1');
+            gridPanel.hidden = !isGrid;
+            arcPanel.hidden = isGrid;
+            try { localStorage.setItem('l38-mo-view', mode); } catch (e) {}
+            if (!isGrid) requestAnimationFrame(layoutArc);
+        };
+
+        /* Default: Interactive Arc Showcase */
+        let initialMode = 'arc';
+        try {
+            const saved = localStorage.getItem('l38-mo-view');
+            if (saved === 'grid' || saved === 'arc') initialMode = saved;
+        } catch (e) {}
+        setView(initialMode);
+
+        [tabGrid, tabArc].forEach((tab) => {
+            tab.addEventListener('click', () => setView(tab.dataset.moView));
+            tab.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    const other = tab === tabGrid ? tabArc : tabGrid;
+                    other.focus();
+                    setView(other.dataset.moView);
+                }
+            });
+        });
+
+        gridItems.forEach((item, i) => {
+            item.addEventListener('click', () => openLightbox(i, item));
+        });
+
+        arcCards.forEach((card, i) => {
             card.addEventListener('click', () => {
-                if (i !== active) goTo(i);
+                if (i === active) openLightbox(i, card);
+                else goTo(i);
             });
         });
 
         if (prevBtn) prevBtn.addEventListener('click', () => goTo(active - 1));
         if (nextBtn) nextBtn.addEventListener('click', () => goTo(active + 1));
 
-        if (section) {
-            section.addEventListener('keydown', (e) => {
+        if (lbClose) lbClose.addEventListener('click', closeLightbox);
+        if (lbBackdrop) lbBackdrop.addEventListener('click', closeLightbox);
+        if (lbPrev) lbPrev.addEventListener('click', () => goTo(active - 1));
+        if (lbNext) lbNext.addEventListener('click', () => goTo(active + 1));
+
+        window.addEventListener('keydown', (e) => {
+            if (lb && !lb.hidden) {
+                if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
+                else if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(active - 1); }
+                else if (e.key === 'ArrowRight') { e.preventDefault(); goTo(active + 1); }
+                return;
+            }
+            if (!arcPanel.hidden && section && section.contains(document.activeElement) && document.activeElement !== tabGrid && document.activeElement !== tabArc) {
                 if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(active - 1); }
                 if (e.key === 'ArrowRight') { e.preventDefault(); goTo(active + 1); }
-            });
-        }
+            }
+        });
 
         let touchStartX = 0;
-        stage.addEventListener('touchstart', (e) => {
-            if (e.touches.length) touchStartX = e.touches[0].clientX;
-        }, { passive: true });
-        stage.addEventListener('touchend', (e) => {
-            if (!e.changedTouches.length) return;
-            const dx = e.changedTouches[0].clientX - touchStartX;
-            if (Math.abs(dx) > 40) goTo(dx < 0 ? active + 1 : active - 1);
-        }, { passive: true });
+        if (arcStage) {
+            arcStage.addEventListener('touchstart', (e) => {
+                if (e.touches.length) touchStartX = e.touches[0].clientX;
+            }, { passive: true });
+            arcStage.addEventListener('touchend', (e) => {
+                if (!e.changedTouches.length) return;
+                const dx = e.changedTouches[0].clientX - touchStartX;
+                if (Math.abs(dx) > 40) goTo(dx < 0 ? active + 1 : active - 1);
+            }, { passive: true });
+        }
 
-        window.addEventListener('resize', layout);
-        layout();
+        window.addEventListener('resize', layoutArc, { passive: true });
+        window.addEventListener('langchange', () => {
+            layoutArc();
+            updateLightbox();
+        });
+    })();
+
+    /* Interactive History Timeline & SVG Emblem Inspector */
+    (() => {
+        /* 1. History Timeline */
+        const htData = [
+            {
+                mark: '1990',
+                tag: 'Заснування закладу',
+                title: 'Відкриття Полтавської школи №38',
+                text: 'Заклад заснований у 1990 році як Полтавська загальноосвітня школа I–III ступенів №38. Із перших років тут сформувався згуртований педагогічний колектив і закладено традиції високої академічної культури.'
+            },
+            {
+                mark: '35+',
+                tag: 'Становлення профілів',
+                title: 'Багатопрофільний академічний ліцей',
+                text: 'За понад 35 років роботи заклад виріс у потужний багатопрофільний ліцей із 9 фаховими методичними об’єднаннями, поглибленою математичною, філологічною та природничою підготовкою і високими результатами в олімпіадах та МАН.'
+            },
+            {
+                mark: 'DLC',
+                tag: 'Цифрова трансформація',
+                title: 'Цифровий освітній центр і STEM',
+                text: 'У ліцеї впроваджено хмарне середовище Google Workspace for Education, відкрито сучасний Цифровий освітній центр (DLC) для проєктного навчання, програмування, робототехніки й розвитку творчих ініціатив учнів.'
+            },
+            {
+                mark: '2024',
+                tag: 'Історична спадщина',
+                title: 'Присвоєння імені Івана Павловського',
+                text: 'У 2024 році за підсумками громадського обговорення ліцею офіційно присвоєно почесне ім’я видатного полтавського історика й педагога Івана Францовича Павловського, а на фасаді відкрито меморіальну дошку вченому.'
+            }
+        ];
+
+        const htNodes = [...document.querySelectorAll('#historyTimeline .ht-node')];
+        const htFill = document.getElementById('htFill');
+        const htBody = document.getElementById('htBody');
+        const htMark = document.getElementById('htWatermark');
+        const htTitle = document.getElementById('htTitle');
+        const htText = document.getElementById('htText');
+        const htStep = document.getElementById('htStep');
+        const htPrev = document.getElementById('htPrev');
+        const htNext = document.getElementById('htNext');
+
+        if (htNodes.length) {
+            let curHt = 0;
+            const renderHt = (idx, animate = true) => {
+                curHt = ((idx % htData.length) + htData.length) % htData.length;
+                const d = htData[curHt];
+                htNodes.forEach((btn, i) => {
+                    const sel = i === curHt;
+                    btn.setAttribute('aria-selected', sel ? 'true' : 'false');
+                    btn.setAttribute('tabindex', sel ? '0' : '-1');
+                    btn.classList.toggle('is-passed', i < curHt);
+                });
+                if (htFill) htFill.style.setProperty('--ht-prog', `${(curHt / (htData.length - 1)) * 76}%`);
+                if (htMark) htMark.textContent = d.mark;
+                if (htTitle) htTitle.textContent = d.title;
+                if (htText) htText.textContent = d.text;
+                if (htStep) htStep.textContent = `Етап ${curHt + 1} із ${htData.length}`;
+                if (animate && htBody) {
+                    htBody.classList.remove('is-swap');
+                    void htBody.offsetWidth;
+                    htBody.classList.add('is-swap');
+                }
+            };
+
+            htNodes.forEach((btn, i) => {
+                btn.addEventListener('click', () => renderHt(i));
+                btn.addEventListener('keydown', (e) => {
+                    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+                    e.preventDefault();
+                    const next = (i + (e.key === 'ArrowRight' ? 1 : -1) + htNodes.length) % htNodes.length;
+                    htNodes[next].focus();
+                    renderHt(next);
+                });
+            });
+            if (htPrev) htPrev.addEventListener('click', () => renderHt(curHt - 1));
+            if (htNext) htNext.addEventListener('click', () => renderHt(curHt + 1));
+            renderHt(0, false);
+        }
+
+        /* 2. Interactive Emblem Inspector */
+        const symData = {
+            all: {
+                title: 'Офіційна емблема Ліцею №38',
+                hex: '3 кольори',
+                accent: '#265cb3',
+                text: 'Емблема поєднує образ учня, розгорнуту книгу знань, земну півкулю та девіз «Успішна дитина — щаслива родина!». Оберіть будь-який елемент на емблемі або кнопку вище, щоб підсвітити його значення.'
+            },
+            globe: {
+                title: 'Глобус, обкладинка та синє кільце',
+                hex: '#265CB3',
+                accent: '#265cb3',
+                text: 'Синій колір символізує глибину освіти, надійність і мирне небо. Півкуля глобуса з паралелями та меридіанами уособлює відкритість ліцеїстів до світу, міжнародних горизонтів і наукового пізнання.'
+            },
+            child: {
+                title: 'Зелена постать дитини з піднятими руками',
+                hex: '#208A37',
+                accent: '#208a37',
+                text: 'Центральна фігура емблеми підкреслює дитиноцентризм ліцею. Зелений колір — символ життя, розвитку, гармонії та впевненого зростання талантів кожного учня.'
+            },
+            book: {
+                title: 'Розгорнута книга знань',
+                hex: '#EC008C',
+                accent: '#ec008c',
+                text: 'Яскраві малинові сторінки книги в основі композиції символізують джерело мудрості, творчу енергію, натхнення до навчання та науково-дослідницьких відкриттів.'
+            },
+            motto: {
+                title: 'Гасло по колу емблеми',
+                hex: '#EC008C',
+                accent: '#ec008c',
+                text: '«Успішна дитина — щаслива родина!» — головна місія закладу, яка об’єднує учнів, батьків і педагогічний колектив у спільній підтримці та партнерстві.'
+            },
+            num38: {
+                title: 'Знак #38 у нижній частині',
+                hex: '#208A37',
+                accent: '#208a37',
+                text: 'Впізнаваний символ Полтавського ліцею №38 імені Івана Павловського, що поєднує понад 35-річну історію школи з сучасним поколінням ліцеїстів.'
+            }
+        };
+
+        const svg = document.getElementById('symEmblemSvg');
+        const symMenu = document.getElementById('symMenu');
+        const symIndicator = document.getElementById('symIndicator');
+        const chips = [...document.querySelectorAll('#symbolInspector .sym-chip')];
+        const detail = document.getElementById('symDetail');
+        const symTitle = document.getElementById('symTitle');
+        const symText = document.getElementById('symText');
+
+        if (svg && chips.length) {
+            let activeSym = 'all';
+            const moveIndicator = (btn, accent) => {
+                if (!symIndicator || !btn) return;
+                symIndicator.style.transform = `translateY(${btn.offsetTop}px)`;
+                symIndicator.style.height = `${btn.offsetHeight}px`;
+                symIndicator.style.background = accent;
+                if (symMenu) symMenu.style.setProperty('--sym-accent', accent);
+            };
+            const selectSym = (key, animate = true) => {
+                if (!symData[key]) key = 'all';
+                activeSym = key;
+                if (key === 'all') svg.removeAttribute('data-focus');
+                else svg.setAttribute('data-focus', key);
+
+                let activeBtn = chips[0];
+                chips.forEach((c) => {
+                    const isSel = c.dataset.sym === key;
+                    c.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+                    if (isSel) activeBtn = c;
+                });
+
+                const info = symData[key];
+                moveIndicator(activeBtn, info.accent);
+                if (detail) {
+                    detail.style.setProperty('--sym-accent', info.accent);
+                    if (animate) {
+                        detail.classList.remove('is-swap');
+                        void detail.offsetWidth;
+                        detail.classList.add('is-swap');
+                    }
+                }
+                if (symTitle) symTitle.textContent = info.title;
+                if (symText) symText.textContent = info.text;
+            };
+
+            chips.forEach((chip) => {
+                chip.addEventListener('click', () => selectSym(chip.dataset.sym));
+            });
+
+            svg.querySelectorAll('.emblem-part').forEach((partEl) => {
+                partEl.addEventListener('click', () => {
+                    const p = partEl.dataset.part;
+                    selectSym(activeSym === p ? 'all' : p);
+                });
+            });
+
+            requestAnimationFrame(() => selectSym('all', false));
+        }
     })();
 </script>
 <script src="../js/i18n.js" defer></script>

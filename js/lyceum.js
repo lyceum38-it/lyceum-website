@@ -30,29 +30,6 @@
     });
   }
 
-  /* Hero title gradient-clip intro wave (CodePen yLPVeWL style, zero deps) */
-  const runHeroClipIntro = () => {
-    const lines = $$('.hero__copy .hero__line');
-    if (!lines.length) return;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      lines.forEach(el => el.style.setProperty('--stop-active', '100%'));
-      return;
-    }
-    lines.forEach(el => {
-      el.style.setProperty('--stop-active', '0%');
-      el.style.setProperty('--stop-hover', '0%');
-    });
-    requestAnimationFrame(() => {
-      lines.forEach((el, i) => {
-        setTimeout(() => el.style.setProperty('--stop-active', '100%'), 80 + i * 100);
-        setTimeout(() => el.style.setProperty('--stop-hover', '100%'), 520 + i * 100);
-        setTimeout(() => el.style.removeProperty('--stop-hover'), 980 + (lines.length - 1 - i) * 100);
-      });
-    });
-  };
-  runHeroClipIntro();
-  window.addEventListener('langchange', runHeroClipIntro);
-
   /* Reveal on scroll */
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
@@ -241,14 +218,18 @@
           card.className = 'c-lesson';
           card.dataset.idx = i;
           const unit = isEn ? 'min' : 'хв';
+          const lbl = isEn
+            ? (l.n === '0' ? 'Zero lesson' : `Lesson ${l.n}`)
+            : (l.n === '0' ? 'Нульовий урок' : `${l.n}-й урок`);
           card.innerHTML = `
             <div class="c-lesson__top">
-              <span class="c-lesson__num">${l.n}</span>
+              <span class="c-lesson__title"><span class="c-lesson__num">${l.n}</span><span class="c-lesson__lbl">${lbl}</span></span>
               <span class="c-lesson__badge" data-default="${l.dur} ${unit}">${l.dur} ${unit}</span>
             </div>
             <div class="c-lesson__time">
               <span class="c-lesson__start">${l.S}</span>
-              <span class="c-lesson__end">– ${l.E}</span>
+              <span class="c-lesson__sep">—</span>
+              <span class="c-lesson__end">${l.E}</span>
             </div>
             <span class="c-lesson__bar"><i></i></span>
           `;
@@ -465,23 +446,32 @@
       });
     }
 
-    tabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        tabs.forEach(t => {
-          t.classList.remove('is-active');
-          t.setAttribute('aria-selected', 'false');
-        });
-        tab.classList.add('is-active');
-        tab.setAttribute('aria-selected', 'true');
-        tls.forEach(tl => tl.classList.remove('is-active'));
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t => {
+            t.classList.remove('is-active');
+            t.setAttribute('aria-selected', 'false');
+            t.setAttribute('tabindex', '-1');
+          });
+          tab.classList.add('is-active');
+          tab.setAttribute('aria-selected', 'true');
+          tab.setAttribute('tabindex', '0');
+          tls.forEach(tl => tl.classList.remove('is-active'));
 
-        activeTl = $('#' + tab.dataset.target) || tls[0];
-        activeTl.classList.add('is-active');
-        scrubMin = null;
-        buildChrono();
-        update();
+          activeTl = $('#' + tab.dataset.target) || tls[0];
+          activeTl.classList.add('is-active');
+          scrubMin = null;
+          buildChrono();
+          update();
+        });
+        tab.addEventListener('keydown', e => {
+          if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+          e.preventDefault();
+          const next = tabs[(idx + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+          next.focus();
+          next.click();
+        });
       });
-    });
 
     window.addEventListener('langchange', () => {
       buildChrono();

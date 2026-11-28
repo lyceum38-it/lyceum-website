@@ -87,48 +87,30 @@
     {
       id: 'bells',
       url: 'index.html#bells',
-      icon: 'bi-alarm',
+      icon: 'fi-rr-bell',
       quick: true,
       uk: {
-        title: 'Розклад дзвінків (усі класи)',
+        title: 'Розклад дзвінків (5–11 та 2–4 класи)',
         category: 'Розклад',
-        summary: 'Живий таймер уроків та перерв: 1-і класи, 2–4 класи (1 і 2 зміна) та 5–11 класи.',
+        summary: 'Живий таймер уроків та перерв: 5–11 класи (45 хв) та 2–4 класи (І і ІІ зміна).',
         keywords: 'розклад дзвінків уроки перерви час зміни годинник початкова старша школа'
       },
       en: {
-        title: 'Bell Schedule (All Grades)',
+        title: 'Bell Schedule (Grades 5–11 & 2–4)',
         category: 'Schedule',
-        summary: 'Live lesson and break timer for Grade 1, Grades 2–4 (1st & 2nd shifts), and Grades 5–11.',
+        summary: 'Live lesson and break timer for Grades 5–11 and Grades 2–4 (1st & 2nd shifts).',
         keywords: 'bell schedule timetable lessons breaks time shifts live clock'
-      }
-    },
-    {
-      id: 'bells-1',
-      url: 'index.html#bells',
-      icon: 'bi-clock',
-      tabTarget: 'tl-1',
-      uk: {
-        title: 'Розклад дзвінків — 1-і класи',
-        category: 'Розклад',
-        summary: 'Першокласники: уроки 1–5 по 35 хвилин (08:00–12:25), ранкова 1 зміна.',
-        keywords: 'розклад 1 клас перші класи дзвінки 08:00 12:25 35 хвилин 1 зміна'
-      },
-      en: {
-        title: 'Bell Schedule — Grade 1',
-        category: 'Schedule',
-        summary: 'First graders: lessons 1–5 (35 min each, 08:00–12:25), morning 1st shift.',
-        keywords: 'bell schedule grade 1 first grade 08:00 12:25 1st shift'
       }
     },
     {
       id: 'bells-2',
       url: 'index.html#bells',
-      icon: 'bi-clock',
-      tabTarget: 'tl-2',
+      icon: 'fi-rr-clock',
+      tabTarget: 'tl-2a',
       uk: {
-        title: 'Розклад дзвінків — 2–4 класи (1 і 2 зміна)',
+        title: 'Розклад дзвінків — 2–4 класи (І і ІІ зміна)',
         category: 'Розклад',
-        summary: '1 зміна: 08:00–12:30. 2 зміна: 0-й урок о 12:10, основні уроки 1–5 з 13:15 до 17:20.',
+        summary: 'І зміна: 08:00–12:30. ІІ зміна: 0-й урок о 12:10, основні уроки 1–5 з 13:15 до 17:20.',
         keywords: 'розклад 2-4 класи 2 3 4 клас 1 зміна 2 зміна нульовий урок 12:10 13:15 17:20'
       },
       en: {
@@ -141,7 +123,7 @@
     {
       id: 'bells-3',
       url: 'index.html#bells',
-      icon: 'bi-clock',
+      icon: 'fi-rr-clock',
       tabTarget: 'tl-3',
       uk: {
         title: 'Розклад дзвінків — 5–11 класи',
@@ -154,6 +136,143 @@
         category: 'Schedule',
         summary: 'Middle & high school: lessons 1–8 (45 min each) from 08:00 to 15:50.',
         keywords: 'bell schedule grades 5-11 middle high school 08:00 15:50'
+      }
+    },
+    {
+      id: 'projects-main',
+      url: 'pages/projects.html',
+      icon: 'fi-rr-bulb',
+      quick: true,
+      uk: {
+        title: 'Проєктна та дослідницька діяльність',
+        category: 'Проєктна діяльність',
+        summary: 'Профільні учнівські проєкти, наукові праці МАН, інженерні та STEM-розробки на базі DLC і соціальні ініціативи.',
+        keywords: 'проєктна діяльність проєкти дослідження ман stem робототехніка dlc профільна освіта ліцей'
+      },
+      en: {
+        title: 'Project & Research Activity',
+        category: 'Project Activity',
+        summary: 'Profile student projects, JAS research papers, STEM & robotics prototypes at DLC, and civic initiatives.',
+        keywords: 'project activity research jas stem robotics dlc profile education lyceum'
+      }
+    },
+    {
+      id: 'projects-directions',
+      url: 'pages/projects.html#directions',
+      icon: 'fi-rr-apps',
+      uk: {
+        title: 'Пріоритетні напрями проєктної діяльності',
+        category: 'Проєктна діяльність',
+        summary: 'STEM, ІТ та робототехніка, науково-дослідницькі проєкти МАН, мовно-комунікаційні та соціальні волонтерські ініціативи.',
+        keywords: 'напрями проєктів stem it робототехніка ман історичний філологічний математичний профіль волонтерство'
+      },
+      en: {
+        title: 'Priority Project Directions',
+        category: 'Project Activity',
+        summary: 'STEM, IT & robotics, JAS research projects, language & international initiatives, and social volunteer projects.',
+        keywords: 'project directions stem it robotics jas history philology math profile volunteering'
+      }
+    },
+    {
+      id: 'projects-stages',
+      url: 'pages/projects.html#stages',
+      icon: 'fi-rr-route',
+      uk: {
+        title: 'Етапи роботи над учнівським проєктом',
+        category: 'Проєктна діяльність',
+        summary: 'Вибір теми та ментора, дослідження і прототип у DLC, публічна презентація та участь у конкурсах МАН.',
+        keywords: 'етапи проєкту ментор прототип презентація захист конкурси ман дослідження'
+      },
+      en: {
+        title: 'Stages of Student Project Work',
+        category: 'Project Activity',
+        summary: 'Topic & mentor selection, research & prototype at DLC, public presentation, and JAS competitions.',
+        keywords: 'project stages mentor prototype presentation defense jas competitions research'
+      }
+    },
+    {
+      id: 'projects-dlc-hub',
+      url: 'pages/projects.html#dlc-hub',
+      icon: 'fi-rr-laptop',
+      uk: {
+        title: 'DLC — Цифровий освітній центр як простір проєктів',
+        category: 'Проєктна діяльність',
+        summary: 'Відкрита технологічна лабораторія та командний коворкінг: цифрові навички, ШІ, хакатони, воркшопи й освітні події.',
+        keywords: 'dlc цифровий освітній центр коворкінг ші програмування воркшопи хакатони лабораторія'
+      },
+      en: {
+        title: 'DLC — Digital Learning Center Project Hub',
+        category: 'Project Activity',
+        summary: 'Open tech lab and team coworking: digital skills, AI, hackathons, workshops and educational events.',
+        keywords: 'dlc digital learning center coworking ai programming workshops hackathons lab'
+      }
+    },
+    {
+      id: 'projects-man',
+      url: 'pages/projects.html#partners',
+      icon: 'fi-rr-diploma',
+      uk: {
+        title: 'Мала академія наук України (МАН)',
+        category: 'Проєктна діяльність',
+        summary: 'Вимоги до науково-дослідницьких робіт, секції та всеукраїнські конкурси МАН України.',
+        keywords: 'ман мала академія наук науково-дослідницькі роботи секції конкурси захист наукові праці'
+      },
+      en: {
+        title: 'Junior Academy of Sciences of Ukraine (JAS)',
+        category: 'Project Activity',
+        summary: 'Research paper requirements, academic sections, and national JAS competitions.',
+        keywords: 'jas junior academy of sciences research papers sections competitions man'
+      }
+    },
+    {
+      id: 'projects-steam',
+      url: 'pages/projects.html#partners',
+      icon: 'fi-rr-microchip',
+      uk: {
+        title: 'STEAM-центр',
+        category: 'Проєктна діяльність',
+        summary: 'Освітні ресурси, міжпредметні проєкти та інженерні ініціативи міського STEAM-центру.',
+        keywords: 'steam центр інженерні ініціативи міжпредметні проєкти stem робототехніка'
+      },
+      en: {
+        title: 'STEAM Center',
+        category: 'Project Activity',
+        summary: 'Educational resources, interdisciplinary projects, and engineering initiatives.',
+        keywords: 'steam center engineering initiatives interdisciplinary projects stem robotics'
+      }
+    },
+    {
+      id: 'projects-dlc-tg',
+      url: 'pages/projects.html#partners',
+      icon: 'fi-brands-telegram',
+      uk: {
+        title: 'Telegram-канал DLC Ліцею №38',
+        category: 'Проєктна діяльність',
+        summary: 'Анонси проєктних занять, клубів та подій цифрового освітнього центру DLC.',
+        keywords: 'dlc цифровий освітній центр telegram телеграм анонси клуби події канал'
+      },
+      en: {
+        title: 'Lyceum No. 38 DLC Telegram Channel',
+        category: 'Project Activity',
+        summary: 'Announcements of project sessions, clubs, and events at the Digital Learning Center.',
+        keywords: 'dlc digital learning center telegram announcements clubs events channel'
+      }
+    },
+    {
+      id: 'projects-olympiads-materials',
+      url: 'pages/projects.html#partners',
+      icon: 'fi-rr-folder-open',
+      uk: {
+        title: 'Матеріали конкурсів, олімпіад та академічної доброчесності',
+        category: 'Проєктна діяльність',
+        summary: 'Завдання та матеріали олімпіад (Полтавська МАН), підготовка до конкурсів та академічна доброчесність.',
+        keywords: 'олімпіади підготовка до олімпіад завдання полтавська ман конкурси академічна доброчесність матеріали'
+      },
+      en: {
+        title: 'Olympiad, Competition & Academic Integrity Materials',
+        category: 'Project Activity',
+        summary: 'Olympiad tasks and preparation materials (Poltava JAS), contests, and academic integrity.',
+        keywords: 'olympiads preparation tasks poltava jas competitions academic integrity materials'
       }
     },
     {
@@ -175,11 +294,11 @@
     },
     {
       id: 'about-history',
-      url: 'pages/about.html',
+      url: 'pages/about.html#history',
       icon: 'bi-compass',
-      sectionText: { uk: 'Патрон закладу', en: 'Patron of the School' },
+      sectionText: { uk: 'Почесне ім\'я ліцею', en: 'Honorary Name of the Lyceum' },
       uk: {
-        title: 'Історія, символіка та патрон Іван Павловський',
+        title: 'Історія, символіка та почесне ім\'я Івана Павловського',
         category: 'Про ліцей',
         summary: 'Історія найменування на честь історика Полтавщини І. Ф. Павловського (1851–1922), меморіальна дошка та символіка.',
         keywords: 'історія патрон іван павловський символіка емблема герб меморіальна дошка полтавщина 2021 2024'
@@ -229,23 +348,23 @@
     {
       id: 'edu-main',
       url: 'pages/education.html',
-      icon: 'bi-journal-bookmark',
+      icon: 'fi-rr-book-open-cover',
       uk: {
         title: 'Освітній процес і режим роботи (ГПД, бібліотека)',
         category: 'Освітній процес',
-        summary: 'Змінність навчання (1–2 класи 1 зміна, 3–4 класи 2 зміна), ГПД 12:00–18:00, бібліотека 08:00–17:00, графік уроків.',
+        summary: 'Рівні освіти (2–4, 5–9, 10–11 профільні класи), ГПД 12:00–18:00, бібліотека 08:00–17:00, графік уроків.',
         keywords: 'освітній процес режим роботи змішана форма гпд група продовженого дня бібліотека графік уроків зміна'
       },
       en: {
         title: 'Academic Process, Aftercare & Library Hours',
         category: 'Academics',
-        summary: 'Shift organization (Grades 1–2 morning, 3–4 afternoon), aftercare 12:00–18:00, library 08:00–17:00.',
+        summary: 'Education levels (Grades 2–4, 5–9, 10–11 profile classes), aftercare 12:00–18:00, library 08:00–17:00.',
         keywords: 'academic process education working hours shifts aftercare gpd library schedule'
       }
     },
     {
       id: 'edu-forms',
-      url: 'pages/education.html',
+      url: 'pages/education.html#forms',
       icon: 'bi-mortarboard',
       sectionText: { uk: 'Доступні форми навчання', en: 'Available Forms of Education' },
       uk: {
@@ -263,7 +382,7 @@
     },
     {
       id: 'edu-criteria',
-      url: 'pages/education.html',
+      url: 'pages/education.html#criteria',
       icon: 'bi-file-earmark-text',
       sectionText: { uk: 'Критерії оцінювання', en: 'Assessment Criteria' },
       uk: {
@@ -280,8 +399,25 @@
       }
     },
     {
+      id: 'edu-nmt-dpa',
+      url: 'pages/education.html#nmt-dpa',
+      icon: 'fi-rr-list-check',
+      uk: {
+        title: 'Підготовка до НМТ та ДПА',
+        category: 'Освітній процес',
+        summary: 'Системна підготовка учнів 10–11 класів до НМТ, супровід ДПА, офіційні ресурси УЦОЯО та МОН України.',
+        keywords: 'нмт дпа уцояо мон підготовка тестування іспити екзамени випускники'
+      },
+      en: {
+        title: 'NMT & DPA Exam Preparation',
+        category: 'Academics',
+        summary: 'Preparation for the National Multi-Subject Test (NMT), DPA guidance, and official UCEQA & MES resources.',
+        keywords: 'nmt dpa exams test preparation uceqa mes graduation'
+      }
+    },
+    {
       id: 'edu-cert',
-      url: 'pages/education.html',
+      url: 'pages/education.html#certification',
       icon: 'bi-award',
       sectionText: { uk: 'Атестація педагогів', en: 'Teacher Certification' },
       uk: {
@@ -374,16 +510,16 @@
       icon: 'bi-award',
       sectionText: { uk: 'Олімпіади та Мала академія наук', en: 'Olympiads & Junior Academy' },
       uk: {
-        title: 'Олімпіади та Мала академія наук (МАН)',
+        title: 'Результати олімпіад та Мала академія наук (МАН)',
         category: 'Учням',
-        summary: 'Результати й протоколи переможців II (міського) та III (обласного) етапів олімпіад і конкурсів МАН.',
-        keywords: 'олімпіади ман мала академія наук переможці протоколи наукові роботи конкурси'
+        summary: 'Результати Всеукраїнських учнівських олімпіад, протоколи переможців II (міського) та III (обласного) етапів і конкурсів МАН.',
+        keywords: 'результати олімпіади переможці всеукраїнські олімпіади протоколи ман мала академія наук наукові роботи конкурси'
       },
       en: {
-        title: 'Olympiads & Junior Academy of Sciences (JAS)',
+        title: 'Olympiad Results & Junior Academy of Sciences (JAS)',
         category: 'For Students',
-        summary: 'Results and protocols of city and regional subject Olympiad and JAS research winners.',
-        keywords: 'olympiads jas junior academy of sciences winners protocols research competitions'
+        summary: 'All-Ukrainian student Olympiad results, protocols of city and regional winners, and JAS research competitions.',
+        keywords: 'results olympiads winners all-ukrainian olympiads protocols jas junior academy of sciences research competitions'
       }
     },
     {
@@ -407,58 +543,58 @@
     {
       id: 'admissions-main',
       url: 'pages/admissions.html',
-      icon: 'bi-people',
+      icon: 'fi-rr-users-alt',
       quick: true,
       uk: {
-        title: 'Батькам / Вступ 2026 — Приймальна кампанія',
+        title: 'Батькам / Вступ 2027 — Профільна школа',
         category: 'Вступ та батькам',
-        summary: 'Умови прийому до 1-го та 10-го класів, інформація для батьківської спільноти та безпекові умови.',
-        keywords: 'вступ 2026 батькам батьківська спільнота приймальна кампанія набір мікрорайон'
+        summary: 'Набір до 10-х профільних класів, порядок переведення, документи та безпекові умови ліцею.',
+        keywords: 'вступ 2027 батькам батьківська спільнота приймальна кампанія набір 10 клас переведення'
       },
       en: {
-        title: 'Parents & Admissions 2026',
+        title: 'Parents & Profile Admissions 2027',
         category: 'Admissions',
-        summary: 'Enrollment details for Grades 1 and 10, information for parents and campus safety conditions.',
-        keywords: 'admissions 2026 parents community enrollment campaign catchment area'
-      }
-    },
-    {
-      id: 'admissions-g1',
-      url: 'pages/admissions.html#first-grade',
-      icon: 'bi-journal-bookmark',
-      uk: {
-        title: 'Вступ до 1 класу — необхідні документи та пріоритет',
-        category: 'Вступ та батькам',
-        summary: 'Заява, свідоцтво про народження, медична довідка № 086-1/о, підтвердження місця проживання, першочергове зарахування.',
-        keywords: 'вступ 1 клас першокласники документи заява свідоцтво медична довідка 086-1/о першочергове зарахування територія'
-      },
-      en: {
-        title: 'Admission to 1st Grade — Required Documents',
-        category: 'Admissions',
-        summary: 'Application, birth certificate, medical form No. 086-1/o, residence proof and priority enrollment rules.',
-        keywords: 'admission 1st grade first grade documents application birth certificate medical form priority enrollment'
+        summary: 'Enrollment details for 10th profile grades, transfer rules, documents and campus safety conditions.',
+        keywords: 'admissions 2027 parents community enrollment campaign 10th grade transfer'
       }
     },
     {
       id: 'admissions-g10',
       url: 'pages/admissions.html#tenth-grade',
-      icon: 'bi-mortarboard',
+      icon: 'fi-rr-diploma',
       uk: {
         title: 'Вступ до 10 класу — профільне навчання',
         category: 'Вступ та батькам',
-        summary: 'Математичний (IT), філологічний (українська та англійська) та природничий (біологія, хімія, фізика) профілі.',
-        keywords: 'вступ 10 клас профільні класи математичний філологічний природничий старша школа it'
+        summary: 'Математичний (IT), філологічний (українська та англійська) та історичний (історія України, всесвітня історія, правознавство) профілі.',
+        keywords: 'вступ 10 клас профільні класи математичний філологічний історичний історія старша школа it документи'
       },
       en: {
         title: 'Admission to 10th Profile Grades',
         category: 'Admissions',
-        summary: 'High school tracks: Mathematics & IT, Philology & Languages, and Natural Sciences.',
-        keywords: 'admission 10th grade profile high school mathematics philology natural sciences'
+        summary: 'High school tracks: Mathematics & IT, Philology & Languages, and History Profile.',
+        keywords: 'admission 10th grade profile high school mathematics philology history'
+      }
+    },
+    {
+      id: 'admissions-docs',
+      url: 'pages/admissions.html#documents',
+      icon: 'fi-rr-folder-open',
+      uk: {
+        title: 'Порядок зарахування та перелік документів',
+        category: 'Вступ та батькам',
+        summary: 'Документи для вступу до 10-го класу, умови переведення, територія обслуговування та правила доступу.',
+        keywords: 'документи зарахування заява 086/о свідоцтво переведення територія обслуговування правила доступу канцелярія'
+      },
+      en: {
+        title: 'Enrollment Procedure & Required Documents',
+        category: 'Admissions',
+        summary: 'Documents for 10th-grade admission, student transfers, service territory, and campus access rules.',
+        keywords: 'documents enrollment application medical certificate transfer service territory access rules'
       }
     },
     {
       id: 'admissions-safety',
-      url: 'pages/admissions.html',
+      url: 'pages/admissions.html#safety',
       icon: 'bi-shield-check',
       sectionText: { uk: 'Безпека: Укриття', en: 'Safety: Shelters' },
       uk: {
@@ -530,20 +666,20 @@
     },
     {
       id: 'pub-prozorro',
-      url: 'pages/public-info.html',
-      icon: 'bi-cart-check',
+      url: 'pages/public-info.html#prozorro',
+      icon: 'fi-rr-shopping-cart-check',
       sectionText: { uk: 'Державні закупівлі', en: 'Public Procurement' },
       uk: {
-        title: 'Публічні закупівлі Prozorro — Реєстр обґрунтувань',
+        title: 'Публічні закупівлі Prozorro 2026 — Реєстр обґрунтувань',
         category: 'Публічна інформація',
-        summary: 'Обґрунтування закупівель за постановою КМУ №710: ремонти, комп’ютери, меблі, зарядна станція.',
-        keywords: 'закупівлі державні публічні prozorro прозорро 710 постанова обґрунтування тендери ремонти меблі'
+        summary: 'Обґрунтування закупівель 2026 за постановою КМУ №710: ремонт вентиляції укриття, санвузлів, кабінетів 60–62, ноутбуки, меблі, зарядна станція.',
+        keywords: 'закупівлі державні публічні prozorro прозорро 710 постанова обґрунтування тендери ремонти меблі ua-2026'
       },
       en: {
-        title: 'Public Procurement (Prozorro) — Justification Registry',
+        title: 'Public Procurement (Prozorro 2026) — Justification Registry',
         category: 'Public Info',
-        summary: 'Procurement justifications pursuant to CMU Resolution No. 710: renovations, computers, furniture, power station.',
-        keywords: 'public procurement prozorro resolution 710 tenders repairs computers furniture'
+        summary: '2026 procurement justifications pursuant to CMU Resolution No. 710: shelter ventilation, classrooms 60–62, laptops, furniture, power station.',
+        keywords: 'public procurement prozorro resolution 710 tenders repairs computers furniture ua-2026'
       }
     },
     {
@@ -1209,8 +1345,9 @@
         link.setAttribute('aria-selected', 'false');
         link.setAttribute('tabindex', '-1');
 
+        const fiClass = item.icon && item.icon.startsWith('fi-') ? item.icon : 'fi-rr-search-alt';
         const iconSpan = document.createElement('span');
-        iconSpan.className = `l38-search-item__icon bi ${item.icon}`;
+        iconSpan.className = `l38-search-item__icon fi ${fiClass}`;
         iconSpan.setAttribute('aria-hidden', 'true');
 
         const body = document.createElement('div');
@@ -1227,7 +1364,7 @@
         body.append(titleEl, summaryEl);
 
         const enterIcon = document.createElement('span');
-        enterIcon.className = 'l38-search-item__enter bi bi-chevron-right';
+        enterIcon.className = 'l38-search-item__enter fi fi-rr-angle-small-right';
         enterIcon.setAttribute('aria-hidden', 'true');
 
         link.append(iconSpan, body, enterIcon);

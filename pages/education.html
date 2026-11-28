@@ -4,6 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Освітній процес — Ліцей №38 імені Івана Павловського м. Полтава</title>
+    <meta name="description" content="Організація освітнього процесу в Ліцеї №38 імені Івана Павловського: структура навчального року, режим роботи та дзвінки, форми навчання, критерії оцінювання за 12-бальною шкалою, підготовка до НМТ та атестація педагогів.">
+    <link rel="icon" href="../images/logo_school_38.svg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,31 +16,367 @@
     <link href="../css/fonts.css" rel="stylesheet">
     <link href="../css/portal-theme.css" rel="stylesheet">
     <style>
-        /* Deliberate shape hierarchy + Montserrat & high-contrast polish */
-        .topbar-search input, .topbar-lang, .topbar-lang a, .btn-hero-primary { clip-path: none !important; border-radius: 999px !important; }
-        .portal-subpage-header { background: transparent; border: none; border-bottom: 1px solid var(--border-light); box-shadow: none; clip-path: none; border-radius: 0; padding-bottom: 24px; }
-        .portal-section-card { clip-path: none; border-radius: 12px; }
-        .doc-download-card, .lesson-slot { clip-path: none; border-radius: 4px; }
-        .doc-download-card:focus-visible, .btn-hero-primary:focus-visible { outline: 2px solid var(--primary-blue); outline-offset: 2px; }
-        .lesson-number, .lesson-time { font-variant-numeric: tabular-nums; }
-        .sub-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-        .sub-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-        .sub-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: center; }
-        .sub-card { background: transparent; padding: 16px 0 0; border: none; border-top: 2px solid var(--border-light); clip-path: none; border-radius: 0; display: flex; flex-direction: column; height: 100%; }
-        .sub-card h4 { font-size: 0.96rem; margin: 0 0 8px; color: var(--primary-blue-dark); font-weight: 700; display: flex; align-items: center; gap: 8px; }
-        .sub-card p { margin: 0; font-size: 0.88rem; color: #334155; line-height: 1.6; }
-        .sub-card p + p { margin-top: 6px; }
-        .sub-section-sub { font-size: 1rem; margin: 24px 0 16px; color: var(--text-navy); font-weight: 700; }
-        .sub-media-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 4px; clip-path: none; border: 1px solid var(--border-light); display: block; }
-        .criteria-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-        @media (max-width: 960px) {
+        .topbar-search input, .topbar-lang, .topbar-lang a, .edu-jump, .edu-tab-btn, .portal-action-pill { clip-path: none !important; border-radius: 999px !important; }
+        .portal-subpage-header { background: transparent; border: none; border-bottom: 1px solid var(--border-light); box-shadow: none; clip-path: none; border-radius: 0; padding: 8px 0 24px; margin: 0 24px 28px; }
+        .portal-section-card { clip-path: none; border-radius: 14px; }
+        .doc-download-card { clip-path: none; border-radius: 10px; background: #ffffff; }
+        .doc-icon-box { clip-path: none; border-radius: 8px; }
+        .doc-download-card:focus-visible, .edu-jump:focus-visible, .edu-tab-btn:focus-visible, .portal-action-pill:focus-visible { outline: 2px solid var(--primary-blue); outline-offset: 2px; }
+
+        .edu-jumps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 18px;
+        }
+        .edu-jump {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 14px;
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            color: var(--text-navy);
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: border-color 0.2s, color 0.2s, background-color 0.2s, transform 0.2s;
+        }
+        .edu-jump i { color: var(--primary-blue); font-size: 0.9rem; }
+        .edu-jump:hover {
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+            background: #f8fbff;
+            transform: translateY(-1px);
+        }
+
+        /* Academic Architecture / Levels */
+        .edu-levels {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+        .edu-level {
+            background: #f8fafc;
+            border: 1px solid var(--border-light);
+            border-top: 3px solid var(--primary-blue);
+            border-radius: 12px;
+            padding: 20px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .edu-level__tag {
+            color: var(--primary-blue-dark);
+            font-size: 0.76rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.01em;
+        }
+        .edu-level h3 {
+            margin: 0;
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: var(--text-navy);
+        }
+        .edu-level p {
+            margin: 0;
+            font-size: 0.88rem;
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        /* Schedule & Shifts */
+        .edu-meta-strip {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+        .edu-meta-box {
+            background: #f8fafc;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 16px 18px;
+        }
+        .edu-meta-box h4 {
+            margin: 0 0 6px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text-navy);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .edu-meta-box h4 i { color: var(--primary-blue); }
+        .edu-meta-box p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: #334155;
+            line-height: 1.55;
+            font-variant-numeric: tabular-nums;
+        }
+        .edu-meta-box p + p { margin-top: 3px; }
+
+        .edu-tabs-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .edu-tabs-bar h3 {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--text-navy);
+        }
+        .edu-tablist {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 999px;
+            overflow-x: auto;
+            max-width: 100%;
+            scrollbar-width: none;
+        }
+        .edu-tablist::-webkit-scrollbar { display: none; }
+        .edu-tab-btn {
+            flex: none;
+            position: relative;
+            border: 0;
+            background: transparent;
+            padding: 7px 14px;
+            font-family: var(--font-heading);
+            font-size: 0.81rem;
+            font-weight: 700;
+            color: #475569;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+            white-space: nowrap;
+        }
+        .edu-tab-btn:hover { color: var(--text-navy); }
+        .edu-tab-btn[aria-selected="true"] {
+            background: #ffffff;
+            color: var(--primary-blue);
+            box-shadow: 0 2px 6px rgba(15, 30, 60, 0.08);
+        }
+        .edu-tab-btn[aria-selected="true"]::after {
+            content: "";
+            position: absolute;
+            inset: auto 14px 3px;
+            border-block-end: 2px solid var(--primary-blue);
+        }
+
+        .edu-slots {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+        }
+        #eduPanel2a .edu-slots {
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+        }
+        #eduPanel2b .edu-slots {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .edu-slot {
+            background: #f4f8fd;
+            border: 1px solid #dce8f6;
+            border-radius: 10px;
+            padding: 13px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .edu-slot__top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .edu-slot__num {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--primary-blue-dark);
+        }
+        .edu-slot__dur {
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: #64748b;
+        }
+        .edu-slot__time {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--text-navy);
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -0.02em;
+        }
+        .edu-slot__break {
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: #475569;
+            font-variant-numeric: tabular-nums;
+        }
+        .edu-live-note {
+            margin-top: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 12px 16px;
+            background: #f8fafc;
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            font-size: 0.86rem;
+            color: #334155;
+        }
+        .edu-live-note a {
+            color: var(--primary-blue);
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .edu-live-note a:hover { text-decoration: underline; }
+
+        /* Forms & NMT Cards */
+        .sub-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+        .sub-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+        .edu-card {
+            background: #f8fafc;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 20px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .edu-card h4 {
+            margin: 0;
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: var(--text-navy);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .edu-card h4 i { color: var(--primary-blue); font-size: 1.05rem; }
+        .edu-card p {
+            margin: 0;
+            font-size: 0.88rem;
+            color: #334155;
+            line-height: 1.62;
+        }
+
+        /* 12-point grading scale bar */
+        .edu-scale {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+        .edu-scale__item {
+            background: #f8fafc;
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .edu-scale__pts {
+            padding: 5px 10px;
+            border-radius: 8px;
+            background: var(--primary-blue-light);
+            color: var(--primary-blue-dark);
+            font-size: 0.88rem;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+        .edu-scale__lbl {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-navy);
+            line-height: 1.25;
+        }
+        .edu-scale__lbl span {
+            display: block;
+            font-size: 0.74rem;
+            font-weight: 500;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        .criteria-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        /* Cross-link banner to dedicated Project Activity page */
+        .edu-projects-callout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 300px;
+            gap: 28px;
+            align-items: center;
+            background: linear-gradient(135deg, #f2f7fe 0%, #ffffff 100%);
+            border: 1px solid #d5e4f7;
+        }
+        .edu-projects-callout__img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid var(--border-light);
+            display: block;
+        }
+        .portal-action-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--primary-blue);
+            color: #ffffff;
+            font-size: 0.86rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+        .portal-action-pill:hover {
+            background: var(--primary-blue-dark);
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 1099px) {
+            #eduPanel2a .edu-slots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+        @media (max-width: 1040px) {
+            .edu-slots,
+            #eduPanel2a .edu-slots,
+            #eduPanel2b .edu-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            #eduPanel2a .edu-slots .edu-slot:last-child:nth-child(odd) { grid-column: 1 / -1; }
+            .edu-scale { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .criteria-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .edu-projects-callout { grid-template-columns: 1fr; }
         }
         @media (max-width: 900px) {
-            .sub-grid-2, .sub-grid-3, .sub-split { grid-template-columns: 1fr; }
+            .edu-levels, .edu-meta-strip, .sub-grid-2, .sub-grid-3 { grid-template-columns: 1fr; }
         }
-        @media (max-width: 600px) {
+        @media (max-width: 640px) {
+            .portal-subpage-header { margin: 0 16px 24px; }
+            .edu-slots,
+            #eduPanel2a .edu-slots,
+            #eduPanel2b .edu-slots,
+            .edu-scale,
             .criteria-grid { grid-template-columns: 1fr; }
+            #eduPanel2a .edu-slots .edu-slot:last-child:nth-child(odd) { grid-column: auto; }
         }
     </style>
     <script>try{if(localStorage.getItem('l38-a11y')==='1')document.documentElement.classList.add('a11y');if(localStorage.getItem('l38-lang')==='en')document.documentElement.lang='en';}catch(e){}</script>
@@ -47,8 +385,7 @@
 
 <div class="portal-layout">
 
-    <!-- LEFT SIDEBAR -->
-        <!-- ================= SIDEBAR ================= -->
+    <!-- ================= SIDEBAR ================= -->
     <aside class="side" id="side" aria-label="Меню сайту">
         <a href="../index.html" class="side__brand">
             <img src="../images/logo_school_38.svg" alt="Емблема Ліцею №38" width="76" height="76">
@@ -57,14 +394,15 @@
             <small data-i18n="brand_city">м. Полтава</small>
         </a>
         <nav class="side__nav">
-        <a href="../index.html"><i class="fi fi-rr-home"></i><span data-i18n="nav_home">Головна</span></a>
-        <a href="about.html"><i class="fi fi-rr-bank"></i><span data-i18n="nav_about">Про ліцей</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-        <a href="education.html" class="is-active" aria-current="page"><i class="fi fi-rr-book-open-cover"></i><span data-i18n="nav_education">Освітній процес</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-        <a href="students.html"><i class="fi fi-rr-graduation-cap"></i><span data-i18n="nav_students">Учням</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-        <a href="admissions.html"><i class="fi fi-rr-users-alt"></i><span data-i18n="nav_admissions">Батькам</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-        <a href="../index.html#news"><i class="fi fi-rr-newspaper"></i><span data-i18n="nav_news">Новини</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-        <a href="public-info.html"><i class="fi fi-rr-document"></i><span data-i18n="nav_public_info">Публічна інформація</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-        <a href="contacts.html"><i class="fi fi-rr-comment-alt"></i><span data-i18n="nav_contacts">Контакти</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+            <a href="../index.html"><i class="fi fi-rr-home"></i><span data-i18n="nav_home">Головна</span></a>
+            <a href="about.html"><i class="fi fi-rr-bank"></i><span data-i18n="nav_about">Про ліцей</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+            <a href="education.html" class="is-active" aria-current="page"><i class="fi fi-rr-book-open-cover"></i><span data-i18n="nav_education">Освітній процес</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+            <a href="projects.html"><i class="fi fi-rr-bulb"></i><span data-i18n="nav_projects">Проєктна діяльність</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+            <a href="students.html"><i class="fi fi-rr-graduation-cap"></i><span data-i18n="nav_students">Учням</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+            <a href="admissions.html"><i class="fi fi-rr-users-alt"></i><span data-i18n="nav_admissions">Батькам</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+            <a href="../index.html#news"><i class="fi fi-rr-newspaper"></i><span data-i18n="nav_news">Новини</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+            <a href="public-info.html"><i class="fi fi-rr-document"></i><span data-i18n="nav_public_info">Публічна інформація</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+            <a href="contacts.html"><i class="fi fi-rr-comment-alt"></i><span data-i18n="nav_contacts">Контакти</span><i class="fi fi-rr-angle-small-right chev"></i></a>
         </nav>
         <div class="side__foot">
             <p class="side__quote" data-i18n="sidebar_quote">Освіта — це свобода вибору і можливість змінити світ.</p>
@@ -77,10 +415,10 @@
     </aside>
     <div class="scrim" id="scrim" hidden></div>
 
-<!-- MAIN CONTENT -->
+    <!-- MAIN CONTENT -->
     <main class="portal-main">
 
-                <header class="portal-topbar">
+        <header class="portal-topbar">
             <button class="topbar-menu-toggle" id="menuToggle" aria-label="Відкрити меню" aria-expanded="false" aria-controls="side">
                 <i class="fi fi-rr-menu-burger"></i>
             </button>
@@ -99,149 +437,291 @@
         <!-- Header -->
         <section class="portal-subpage-header">
             <nav class="portal-breadcrumbs">
-                <a href="../index.html">Головна</a>
+                <a href="../index.html" data-i18n="nav_home">Головна</a>
                 <span>/</span>
-                <span>Освітній процес</span>
+                <span data-i18n="nav_education">Освітній процес</span>
             </nav>
-            <h1 class="subpage-title">Освітній процес</h1>
-            <p class="subpage-desc">
-                Розклад дзвінків, форми здобуття освіти, критерії оцінювання, STEM-освіта, атестація та підготовка до випробувань.
+            <h1 class="subpage-title" data-i18n="edu_title">Освітній процес</h1>
+            <p class="subpage-desc" data-i18n="edu_desc">
+                Академічна структура ліцею, графік роботи та дзвінків, форми здобуття освіти, критерії оцінювання навчальних досягнень, підготовка до НМТ та атестація педагогічних працівників.
             </p>
+            <nav class="edu-jumps" aria-label="Розділи сторінки">
+                <a href="#levels" class="edu-jump"><i class="fi fi-rr-layers"></i> Рівні та профілі</a>
+                <a href="#schedule" class="edu-jump"><i class="fi fi-rr-bell"></i> Режим і дзвінки</a>
+                <a href="#forms" class="edu-jump"><i class="fi fi-rr-graduation-cap"></i> Форми навчання</a>
+                <a href="#criteria" class="edu-jump"><i class="fi fi-rr-clipboard-list-check"></i> Критерії оцінювання</a>
+                <a href="#nmt-dpa" class="edu-jump"><i class="fi fi-rr-list-check"></i> НМТ та ДПА</a>
+                <a href="#certification" class="edu-jump"><i class="fi fi-rr-diploma"></i> Атестація педагогів</a>
+            </nav>
         </section>
 
         <div class="portal-content-wrap">
 
-            <!-- Timetable & Shifts -->
-            <section class="portal-section-card">
+            <!-- 1. Academic Structure & Educational Programs -->
+            <section class="portal-section-card" id="levels">
                 <div class="card-heading-group">
-                    <h2 class="card-main-title"><i class="fi fi-rr-bell"></i> Режим роботи та розклад дзвінків</h2>
+                    <h2 class="card-main-title"><i class="fi fi-rr-layers"></i> Освітні рівні та академічні програми</h2>
+                </div>
+                <div class="edu-levels">
+                    <div class="edu-level">
+                        <span class="edu-level__tag">Початкова освіта · 2–4 класи</span>
+                        <h3>Нова українська школа (НУШ)</h3>
+                        <p>Навчання за Державним стандартом початкової освіти: інтегровані курси, дослідницькі завдання, формувальне оцінювання та підтримка групи продовженого дня.</p>
+                    </div>
+                    <div class="edu-level">
+                        <span class="edu-level__tag">Базова середня освіта · 5–9 класи</span>
+                        <h3>Адаптаційний і базовий цикли</h3>
+                        <p>Системне опанування природничо-математичних, мовно-літературних і громадянських дисциплін, раннє виявлення здібностей і допрофільна підготовка у 8–9 класах.</p>
+                    </div>
+                    <div class="edu-level">
+                        <span class="edu-level__tag">Профільна середня освіта · 10–11 класи</span>
+                        <h3>Академічний профільний ліцей</h3>
+                        <p>Поглиблене навчання за математичним, філологічним та історичним профілями, спецкурси за вибором, науково-дослідницькі проєкти МАН та цільова підготовка до НМТ.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Working Regime & Interactive Shift Timetable -->
+            <section class="portal-section-card" id="schedule">
+                <div class="card-heading-group">
+                    <h2 class="card-main-title"><i class="fi fi-rr-bell"></i> <span data-i18n="edu_shifts_title">Режим роботи та розклад дзвінків</span></h2>
                 </div>
 
-                <div class="sub-grid-3">
-                    <div class="sub-card">
-                        <h4><i class="fi fi-rr-users-alt"></i> Змінність занять</h4>
-                        <p><strong>1–2 класи:</strong> I зміна (ранкова)</p>
-                        <p><strong>3–4 класи:</strong> II зміна (післяобідня)</p>
+                <div class="edu-meta-strip">
+                    <div class="edu-meta-box">
+                        <h4><i class="fi fi-rr-calendar-clock"></i> Організація змін</h4>
+                        <p><strong>5–11 класи:</strong> І зміна (08:00 – 15:50)</p>
+                        <p><strong>2–4 класи:</strong> І та ІІ зміни за розкладом</p>
                     </div>
-                    <div class="sub-card">
+                    <div class="edu-meta-box">
                         <h4><i class="fi fi-rr-sun"></i> Група продовженого дня</h4>
-                        <p>Робота ГПД: <strong>12:00 – 18:00</strong></p>
-                        <p>Харчування, прогулянки, розвивальні заняття</p>
+                        <p>Графік ГПД: <strong>12:00 – 18:00</strong></p>
+                        <p>Самопідготовка, прогулянки та творчі заняття</p>
                     </div>
-                    <div class="sub-card">
-                        <h4><i class="fi fi-rr-book-alt"></i> Бібліотека ліцею</h4>
-                        <p>Графік роботи: <strong>08:00 – 17:00</strong></p>
-                        <p>Читальна зала та медіатека</p>
+                    <div class="edu-meta-box">
+                        <h4><i class="fi fi-rr-book-alt"></i> Бібліотека та медіатека</h4>
+                        <p>Пн–Пт: <strong>08:00 – 17:00</strong></p>
+                        <p>Читальна зала, підручники та цифрові ресурси</p>
                     </div>
                 </div>
 
-                <h3 class="sub-section-sub">Графік уроків</h3>
-                <div class="timetable-grid">
-                    <div class="lesson-slot">
-                        <span class="lesson-number">1</span>
-                        <span class="lesson-time">08:00 — 08:45</span>
+                <div class="edu-tabs-bar">
+                    <h3>Графік дзвінків за паралелями</h3>
+                    <div class="edu-tablist" role="tablist" aria-label="Вибір зміни дзвінків">
+                        <button type="button" role="tab" id="eduTab3" class="edu-tab-btn" aria-selected="true" data-panel="eduPanel3">5–11 класи (45 хв)</button>
+                        <button type="button" role="tab" id="eduTab2a" class="edu-tab-btn" aria-selected="false" tabindex="-1" data-panel="eduPanel2a">2–4 класи · І зміна</button>
+                        <button type="button" role="tab" id="eduTab2b" class="edu-tab-btn" aria-selected="false" tabindex="-1" data-panel="eduPanel2b">2–4 класи · ІІ зміна</button>
                     </div>
-                    <div class="lesson-slot">
-                        <span class="lesson-number">2</span>
-                        <span class="lesson-time">08:55 — 09:40</span>
+                </div>
+
+                <!-- 5-11 grades -->
+                <div id="eduPanel3" role="tabpanel" aria-labelledby="eduTab3">
+                    <div class="edu-slots">
+                        <div class="edu-slot">
+                            <div class="edu-slot__top"><span class="edu-slot__num">1-й урок</span><span class="edu-slot__dur">45 хв</span></div>
+                            <div class="edu-slot__time">08:00 — 08:45</div>
+                            <div class="edu-slot__break">Перерва 10 хв</div>
+                        </div>
+                        <div class="edu-slot">
+                            <div class="edu-slot__top"><span class="edu-slot__num">2-й урок</span><span class="edu-slot__dur">45 хв</span></div>
+                            <div class="edu-slot__time">08:55 — 09:40</div>
+                            <div class="edu-slot__break">Перерва 15 хв</div>
+                        </div>
+                        <div class="edu-slot">
+                            <div class="edu-slot__top"><span class="edu-slot__num">3-й урок</span><span class="edu-slot__dur">45 хв</span></div>
+                            <div class="edu-slot__time">09:55 — 10:40</div>
+                            <div class="edu-slot__break">Перерва 15 хв</div>
+                        </div>
+                        <div class="edu-slot">
+                            <div class="edu-slot__top"><span class="edu-slot__num">4-й урок</span><span class="edu-slot__dur">45 хв</span></div>
+                            <div class="edu-slot__time">10:55 — 11:40</div>
+                            <div class="edu-slot__break">Велика перерва 30 хв</div>
+                        </div>
+                        <div class="edu-slot">
+                            <div class="edu-slot__top"><span class="edu-slot__num">5-й урок</span><span class="edu-slot__dur">45 хв</span></div>
+                            <div class="edu-slot__time">12:10 — 12:55</div>
+                            <div class="edu-slot__break">Перерва 20 хв</div>
+                        </div>
+                        <div class="edu-slot">
+                            <div class="edu-slot__top"><span class="edu-slot__num">6-й урок</span><span class="edu-slot__dur">45 хв</span></div>
+                            <div class="edu-slot__time">13:15 — 14:00</div>
+                            <div class="edu-slot__break">Перерва 10 хв</div>
+                        </div>
+                        <div class="edu-slot">
+                            <div class="edu-slot__top"><span class="edu-slot__num">7-й урок</span><span class="edu-slot__dur">45 хв</span></div>
+                            <div class="edu-slot__time">14:10 — 14:55</div>
+                            <div class="edu-slot__break">Перерва 10 хв</div>
+                        </div>
+                        <div class="edu-slot">
+                            <div class="edu-slot__top"><span class="edu-slot__num">8-й урок</span><span class="edu-slot__dur">45 хв</span></div>
+                            <div class="edu-slot__time">15:05 — 15:50</div>
+                            <div class="edu-slot__break">Завершення зміни</div>
+                        </div>
                     </div>
-                    <div class="lesson-slot">
-                        <span class="lesson-number">3</span>
-                        <span class="lesson-time">09:55 — 10:40</span>
+                </div>
+
+                <!-- 2-4 Shift 1 -->
+                <div id="eduPanel2a" role="tabpanel" aria-labelledby="eduTab2a" hidden>
+                    <div class="edu-slots">
+                        <div class="edu-slot">
+                            <div class="edu-slot__top"><span class="edu-slot__num">1-й урок</span><span class="edu-slot__dur">40 хв</span></div>
+                            <div class="edu-slot__time">08:00 — 08:40</div>
+                            <div class="edu-slot__break">Перерва 15 хв</div>
+                        </div>
+                        <div class="edu-slot">
+                            <div class="edu-slot__top"><span class="edu-slot__num">2-й урок</span><span class="edu-slot__dur">40 хв</span></div>
+                            <div class="edu-slot__time">08:55 — 09:35</div>
+                            <div class="edu-slot__break">Перерва 20 хв</div>
+                        </div>
+                        <div class="edu-slot">
+                            <div class="edu-slot__top"><span class="edu-slot__num">3-й урок</span><span class="edu-slot__dur">40 хв</span></div>
+                            <div class="edu-slot__time">09:55 — 10:35</div>
+                            <div class="edu-slot__break">Перерва 15 хв</div>
+                        </div>
+                        <div class="edu-slot">
+                            <div class="edu-slot__top"><span class="edu-slot__num">4-й урок</span><span class="edu-slot__dur">40 хв</span></div>
+                            <div class="edu-slot__time">10:50 — 11:30</div>
+                            <div class="edu-slot__break">Перерва 20 хв</div>
+                        </div>
+                        <div class="edu-slot">
+                            <div class="edu-slot__top"><span class="edu-slot__num">5-й урок</span><span class="edu-slot__dur">40 хв</span></div>
+                            <div class="edu-slot__time">11:50 — 12:30</div>
+                            <div class="edu-slot__break">Завершення І зміни</div>
+                        </div>
                     </div>
-                    <div class="lesson-slot">
-                        <span class="lesson-number">4</span>
-                        <span class="lesson-time">10:55 — 11:40</span>
+                </div>
+
+                <!-- 2-4 Shift 2 -->
+                <div id="eduPanel2b" role="tabpanel" aria-labelledby="eduTab2b" hidden>
+                    <div class="edu-slots">
+                        <div class="edu-slot">
+                            <div class="edu-slot__top"><span class="edu-slot__num">Нульовий урок</span><span class="edu-slot__dur">40 хв</span></div>
+                            <div class="edu-slot__time">12:10 — 12:50</div>
+                            <div class="edu-slot__break">Перерва 25 хв</div>
+                        </div>
+                        <div class="edu-slot">
+                            <div class="edu-slot__top"><span class="edu-slot__num">1-й урок</span><span class="edu-slot__dur">40 хв</span></div>
+                            <div class="edu-slot__time">13:15 — 13:55</div>
+                            <div class="edu-slot__break">Перерва 15 хв</div>
+                        </div>
+                        <div class="edu-slot">
+                            <div class="edu-slot__top"><span class="edu-slot__num">2-й урок</span><span class="edu-slot__dur">40 хв</span></div>
+                            <div class="edu-slot__time">14:10 — 14:50</div>
+                            <div class="edu-slot__break">Перерва 10 хв</div>
+                        </div>
+                        <div class="edu-slot">
+                            <div class="edu-slot__top"><span class="edu-slot__num">3-й урок</span><span class="edu-slot__dur">40 хв</span></div>
+                            <div class="edu-slot__time">15:00 — 15:40</div>
+                            <div class="edu-slot__break">Перерва 10 хв</div>
+                        </div>
+                        <div class="edu-slot">
+                            <div class="edu-slot__top"><span class="edu-slot__num">4-й урок</span><span class="edu-slot__dur">40 хв</span></div>
+                            <div class="edu-slot__time">15:50 — 16:30</div>
+                            <div class="edu-slot__break">Перерва 10 хв</div>
+                        </div>
+                        <div class="edu-slot">
+                            <div class="edu-slot__top"><span class="edu-slot__num">5-й урок</span><span class="edu-slot__dur">40 хв</span></div>
+                            <div class="edu-slot__time">16:40 — 17:20</div>
+                            <div class="edu-slot__break">Завершення ІІ зміни</div>
+                        </div>
                     </div>
-                    <div class="lesson-slot">
-                        <span class="lesson-number">5</span>
-                        <span class="lesson-time">12:10 — 12:55</span>
-                    </div>
-                    <div class="lesson-slot">
-                        <span class="lesson-number">6</span>
-                        <span class="lesson-time">13:15 — 14:00</span>
-                    </div>
-                    <div class="lesson-slot">
-                        <span class="lesson-number">7</span>
-                        <span class="lesson-time">14:10 — 14:55</span>
-                    </div>
-                    <div class="lesson-slot">
-                        <span class="lesson-number">8</span>
-                        <span class="lesson-time">15:05 — 15:50</span>
-                    </div>
+                </div>
+
+                <div class="edu-live-note">
+                    <span>Інтерактивна шкала поточного уроку та зворотний відлік до дзвінка у реальному часі доступні на головній сторінці.</span>
+                    <a href="../index.html#bells">Живий таймер дзвінків <i class="fi fi-rr-arrow-small-right"></i></a>
                 </div>
             </section>
 
-            <!-- Learning Forms -->
-            <section class="portal-section-card">
+            <!-- 3. Forms of Education -->
+            <section class="portal-section-card" id="forms">
                 <div class="card-heading-group">
-                    <h2 class="card-main-title"><i class="fi fi-rr-graduation-cap"></i> Доступні форми навчання</h2>
+                    <h2 class="card-main-title"><i class="fi fi-rr-graduation-cap"></i> <span data-i18n="edu_forms_h2">Доступні форми здобуття освіти</span></h2>
                 </div>
                 <div class="sub-grid-3">
-                    <div class="sub-card">
-                        <h4>Очна та змішана форма</h4>
-                        <p>
-                            Поєднання очних занять у спеціально обладнаних кабінетах із безпечним укриттям та синхронного онлайн-навчання.
+                    <div class="edu-card">
+                        <h4><i class="fi fi-rr-school"></i> <span data-i18n="edu_form1_title">Очна та змішана форма</span></h4>
+                        <p data-i18n="edu_form1_desc">
+                            Очні заняття у кабінетах ліцею з дотриманням безпекових вимог та використанням сертифікованого укриття, поєднані з цифровими матеріалами для безперервності навчання.
                         </p>
                     </div>
-                    <div class="sub-card">
-                        <h4>Дистанційна форма</h4>
-                        <p>
-                            Організація навчального процесу на базі хмарних платформ Google Workspace for Education для учнів, які перебувають за межами міста.
+                    <div class="edu-card">
+                        <h4><i class="fi fi-rr-laptop"></i> <span data-i18n="edu_form2_title">Дистанційна підтримка</span></h4>
+                        <p data-i18n="edu_form2_desc">
+                            Єдине хмарне середовище на базі Google Workspace for Education (Classroom, Meet) та електронний щоденник для синхронної й асинхронної взаємодії з учителями.
                         </p>
                     </div>
-                    <div class="sub-card">
-                        <h4>Сімейна (домашня) та екстернат</h4>
-                        <p>
-                            Індивідуальна освітня траєкторія з проходженням обов'язкового семестрового та річного оцінювання вчителями ліцею.
+                    <div class="edu-card">
+                        <h4><i class="fi fi-rr-user-graduate"></i> <span data-i18n="edu_form3_title">Індивідуальна траєкторія (сімейна, екстернат)</span></h4>
+                        <p data-i18n="edu_form3_desc">
+                            Здобуття освіти за сімейною (домашньою) формою, екстернатом або педагогічним патронажем із консультаційним супроводом та семестровим оцінюванням у ліцеї.
                         </p>
                     </div>
                 </div>
             </section>
 
-            <!-- Assessment Criteria -->
-            <section class="portal-section-card">
+            <!-- 4. Assessment Criteria -->
+            <section class="portal-section-card" id="criteria">
                 <div class="card-heading-group">
-                    <h2 class="card-main-title"><i class="fi fi-rr-clipboard-list-check"></i> Критерії оцінювання навчальних досягнень</h2>
+                    <h2 class="card-main-title"><i class="fi fi-rr-clipboard-list-check"></i> <span data-i18n="edu_criteria_h2">Критерії оцінювання навчальних досягнень</span></h2>
                 </div>
-                <p style="color: #475569; font-size: 0.92rem; line-height: 1.6; margin-bottom: 20px;">
-                    Оцінювання учнів здійснюється за 12-бальною шкалою згідно з наказами МОН України від 21.08.2013 № 1222 (основна школа) та від 13.04.2011 № 329 (старша школа). Ознайомтеся з детальними критеріями за предметами:
+                <p style="color: #475569; font-size: 0.92rem; line-height: 1.62; margin: 0 0 18px;" data-i18n="edu_criteria_desc">
+                    Оцінювання учнів здійснюється за 12-бальною шкалою відповідно до рекомендацій і наказів МОН України (зокрема з урахуванням критеріїв оцінювання НУШ та старшої профільної школи):
                 </p>
+
+                <div class="edu-scale" aria-label="Рівні навчальних досягнень за 12-бальною шкалою">
+                    <div class="edu-scale__item">
+                        <span class="edu-scale__pts">1–3</span>
+                        <div class="edu-scale__lbl">Початковий рівень<span>Розпізнавання окремих об'єктів і понять</span></div>
+                    </div>
+                    <div class="edu-scale__item">
+                        <span class="edu-scale__pts">4–6</span>
+                        <div class="edu-scale__lbl">Середній рівень<span>Відтворення знань та виконання за зразком</span></div>
+                    </div>
+                    <div class="edu-scale__item">
+                        <span class="edu-scale__pts">7–9</span>
+                        <div class="edu-scale__lbl">Достатній рівень<span>Застосування знань у стандартних і практичних задачах</span></div>
+                    </div>
+                    <div class="edu-scale__item">
+                        <span class="edu-scale__pts">10–12</span>
+                        <div class="edu-scale__lbl">Високий рівень<span>Системне, аргументоване та творче розв'язання проблем</span></div>
+                    </div>
+                </div>
 
                 <div class="criteria-grid">
                     <a href="https://drive.google.com/file/d/1z3exkddv3ksVVENWtZWFxRBS1x5lfpGt/view?usp=sharing" target="_blank" rel="noopener" class="doc-download-card">
                         <div class="doc-icon-box"><i class="fi fi-rr-file-pdf"></i></div>
                         <div>
                             <div class="doc-info-title">Українська мова та література</div>
-                            <div class="doc-info-meta">Критерії оцінювання (Google Drive)</div>
+                            <div class="doc-info-meta">Критерії оцінювання (PDF)</div>
                         </div>
                     </a>
                     <a href="https://drive.google.com/file/d/17BF4GFdpZr4JKKuUf53m_ZTTrX518lQL/view?usp=sharing" target="_blank" rel="noopener" class="doc-download-card">
                         <div class="doc-icon-box"><i class="fi fi-rr-file-pdf"></i></div>
                         <div>
                             <div class="doc-info-title">Математика</div>
-                            <div class="doc-info-meta">Критерії оцінювання (Google Drive)</div>
+                            <div class="doc-info-meta">Критерії оцінювання (PDF)</div>
                         </div>
                     </a>
                     <a href="https://drive.google.com/file/d/1Xqq0aJjC9eJhFT97GUprB8ojbuTwninA/view?usp=sharing" target="_blank" rel="noopener" class="doc-download-card">
                         <div class="doc-icon-box"><i class="fi fi-rr-file-pdf"></i></div>
                         <div>
                             <div class="doc-info-title">Іноземна мова</div>
-                            <div class="doc-info-meta">Критерії оцінювання (Google Drive)</div>
+                            <div class="doc-info-meta">Критерії оцінювання (PDF)</div>
                         </div>
                     </a>
                     <a href="https://drive.google.com/file/d/1pqjTpz68vUiG9J5qUy6YO25UK9T5bHRW/view?usp=sharing" target="_blank" rel="noopener" class="doc-download-card">
                         <div class="doc-icon-box"><i class="fi fi-rr-file-pdf"></i></div>
                         <div>
                             <div class="doc-info-title">Історія</div>
-                            <div class="doc-info-meta">Критерії оцінювання (Google Drive)</div>
+                            <div class="doc-info-meta">Критерії оцінювання (PDF)</div>
                         </div>
                     </a>
                     <a href="https://drive.google.com/file/d/1oEIzCzCbIzujcBBrO5JfJG4zJA4sTVxl/view?usp=sharing" target="_blank" rel="noopener" class="doc-download-card">
                         <div class="doc-icon-box"><i class="fi fi-rr-file-pdf"></i></div>
                         <div>
                             <div class="doc-info-title">Фізика та астрономія</div>
-                            <div class="doc-info-meta">Критерії оцінювання (Google Drive)</div>
+                            <div class="doc-info-meta">Критерії оцінювання (PDF)</div>
                         </div>
                     </a>
                     <a href="https://docs.google.com/document/d/1ti5V0dX66X-Gnokruj3st9mJQwxXJQX6/edit?usp=sharing&amp;ouid=114752832436570422464&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener" class="doc-download-card">
@@ -255,84 +735,84 @@
                         <div class="doc-icon-box"><i class="fi fi-rr-file-pdf"></i></div>
                         <div>
                             <div class="doc-info-title">Біологія</div>
-                            <div class="doc-info-meta">Критерії оцінювання (Google Drive)</div>
+                            <div class="doc-info-meta">Критерії оцінювання (PDF)</div>
                         </div>
                     </a>
                     <a href="https://drive.google.com/file/d/18BJWsMn0QD_OviS8nOXaKHczq1DdtKLq/view?usp=sharing" target="_blank" rel="noopener" class="doc-download-card">
                         <div class="doc-icon-box"><i class="fi fi-rr-file-pdf"></i></div>
                         <div>
                             <div class="doc-info-title">Хімія</div>
-                            <div class="doc-info-meta">Критерії оцінювання (Google Drive)</div>
+                            <div class="doc-info-meta">Критерії оцінювання (PDF)</div>
                         </div>
                     </a>
                     <a href="https://drive.google.com/file/d/1mwebTFa_zjRWoEodsP0PAdXE8-amOvEq/view?usp=sharing" target="_blank" rel="noopener" class="doc-download-card">
                         <div class="doc-icon-box"><i class="fi fi-rr-file-pdf"></i></div>
                         <div>
                             <div class="doc-info-title">Географія</div>
-                            <div class="doc-info-meta">Критерії оцінювання (Google Drive)</div>
+                            <div class="doc-info-meta">Критерії оцінювання (PDF)</div>
                         </div>
                     </a>
                     <a href="https://drive.google.com/file/d/1enkqyuxDyYYox_KmIZHwONHXyhsj1i5M/view?usp=sharing" target="_blank" rel="noopener" class="doc-download-card">
                         <div class="doc-icon-box"><i class="fi fi-rr-file-pdf"></i></div>
                         <div>
                             <div class="doc-info-title">Зарубіжна література</div>
-                            <div class="doc-info-meta">Критерії оцінювання (Google Drive)</div>
+                            <div class="doc-info-meta">Критерії оцінювання (PDF)</div>
                         </div>
                     </a>
                     <a href="https://drive.google.com/file/d/1Eoy4fHZu1K69GkPZ81Oc28bkV11ngHyl/view?usp=sharing" target="_blank" rel="noopener" class="doc-download-card">
                         <div class="doc-icon-box"><i class="fi fi-rr-file-pdf"></i></div>
                         <div>
                             <div class="doc-info-title">Правознавство</div>
-                            <div class="doc-info-meta">Критерії оцінювання (Google Drive)</div>
+                            <div class="doc-info-meta">Критерії оцінювання (PDF)</div>
                         </div>
                     </a>
                     <a href="https://drive.google.com/file/d/1WS4kB1pUTheYJuD2liU_Gs-hVzI03L0x/view?usp=sharing" target="_blank" rel="noopener" class="doc-download-card">
                         <div class="doc-icon-box"><i class="fi fi-rr-file-pdf"></i></div>
                         <div>
                             <div class="doc-info-title">Мистецтво</div>
-                            <div class="doc-info-meta">Критерії оцінювання (Google Drive)</div>
+                            <div class="doc-info-meta">Критерії оцінювання (PDF)</div>
                         </div>
                     </a>
                     <a href="https://drive.google.com/file/d/12esPcSFEtYpI10XE1yrZrA8Cs3Ks1Iy-/view?usp=sharing" target="_blank" rel="noopener" class="doc-download-card">
                         <div class="doc-icon-box"><i class="fi fi-rr-file-pdf"></i></div>
                         <div>
                             <div class="doc-info-title">Технології</div>
-                            <div class="doc-info-meta">Критерії оцінювання (Google Drive)</div>
+                            <div class="doc-info-meta">Критерії оцінювання (PDF)</div>
                         </div>
                     </a>
                     <a href="https://drive.google.com/file/d/1dUvLsJ2iGzJBSviovL85N3-NRNq1CzQk/view?usp=sharing" target="_blank" rel="noopener" class="doc-download-card">
                         <div class="doc-icon-box"><i class="fi fi-rr-file-pdf"></i></div>
                         <div>
                             <div class="doc-info-title">Основи здоров'я</div>
-                            <div class="doc-info-meta">Критерії оцінювання (Google Drive)</div>
+                            <div class="doc-info-meta">Критерії оцінювання (PDF)</div>
                         </div>
                     </a>
                     <a href="https://drive.google.com/file/d/10KzpP1q4SReSk9je8zLkd3u_T73qlkM5/view?usp=sharing" target="_blank" rel="noopener" class="doc-download-card">
                         <div class="doc-icon-box"><i class="fi fi-rr-file-pdf"></i></div>
                         <div>
                             <div class="doc-info-title">Фізична культура</div>
-                            <div class="doc-info-meta">Критерії оцінювання (Google Drive)</div>
+                            <div class="doc-info-meta">Критерії оцінювання (PDF)</div>
                         </div>
                     </a>
                 </div>
             </section>
 
-            <!-- NMT & DPA -->
+            <!-- 5. NMT & DPA -->
             <section class="portal-section-card" id="nmt-dpa">
                 <div class="card-heading-group">
-                    <h2 class="card-main-title"><i class="fi fi-rr-list-check"></i> НМТ та ДПА</h2>
+                    <h2 class="card-main-title"><i class="fi fi-rr-list-check"></i> Підготовка до НМТ та ДПА</h2>
                 </div>
-                <div class="sub-grid-2" style="margin-bottom: 20px;">
-                    <div class="sub-card">
-                        <h4>Національний мультипредметний тест (НМТ)</h4>
+                <div class="sub-grid-2" style="margin-bottom: 18px;">
+                    <div class="edu-card">
+                        <h4><i class="fi fi-rr-graduation-cap"></i> Національний мультипредметний тест (НМТ)</h4>
                         <p>
-                            Профільна підготовка випускників 11 класів з української мови, математики, історії України та предметів на вибір. Пробні тестування й індивідуальні консультації вчителів-предметників.
+                            Системна профільна підготовка учнів 10–11 класів з обов'язкових предметів (українська мова, математика, історія України) та дисциплін за вибором. Проведення тренувальних комп'ютерних тестувань і консультацій предметних кафедр.
                         </p>
                     </div>
-                    <div class="sub-card">
-                        <h4>Державна підсумкова атестація (ДПА)</h4>
+                    <div class="edu-card">
+                        <h4><i class="fi fi-rr-file-check"></i> Державна підсумкова атестація (ДПА)</h4>
                         <p>
-                            Інформаційний супровід учнів 4, 9 та 11 класів щодо актуального порядку проведення ДПА згідно з чинними рішеннями Верховної Ради України та МОН.
+                            Нормативно-інформаційний супровід здобувачів освіти 4, 9 та 11 класів відповідно до щорічних рішень Міністерства освіти і науки України та Українського центру оцінювання якості освіти.
                         </p>
                     </div>
                 </div>
@@ -341,64 +821,66 @@
                         <div class="doc-icon-box"><i class="fi fi-rr-globe"></i></div>
                         <div>
                             <div class="doc-info-title">Український центр оцінювання якості освіти (УЦОЯО)</div>
-                            <div class="doc-info-meta">Офіційні програми, графіки та демонстраційні варіанти НМТ</div>
+                            <div class="doc-info-meta">Офіційні програми, календар та демонстраційні варіанти НМТ</div>
                         </div>
                     </a>
                     <a href="https://mon.gov.ua/ua" target="_blank" rel="noopener" class="doc-download-card">
                         <div class="doc-icon-box"><i class="fi fi-rr-bank"></i></div>
                         <div>
                             <div class="doc-info-title">Міністерство освіти і науки України</div>
-                            <div class="doc-info-meta">Нормативні документи щодо проведення ДПА та вступної кампанії</div>
+                            <div class="doc-info-meta">Нормативна база щодо проведення ДПА та вступної кампанії</div>
                         </div>
                     </a>
                 </div>
             </section>
 
-            <!-- DLC Center & Innovations -->
-            <section class="portal-section-card" id="innovations">
-                <div class="card-heading-group">
-                    <h2 class="card-main-title"><i class="fi fi-rr-microchip"></i> Інноваційна діяльність, STEM та DLC</h2>
+            <!-- 6. Callout to Separate Project Activity Page -->
+            <section class="portal-section-card edu-projects-callout">
+                <div>
+                    <h2 class="card-main-title" style="margin-bottom: 10px;"><i class="fi fi-rr-bulb"></i> Проєктна діяльність, STEM та DLC</h2>
+                    <p style="font-size: 0.92rem; color: #334155; line-height: 1.65; margin: 0 0 18px;">
+                        Дослідницькі проєкти профільних 10–11 класів, роботи в Малій академії наук України, робототехніка та освітні ініціативи цифрового центру DLC винесені в окремий розділ нашого сайту.
+                    </p>
+                    <a href="projects.html" class="portal-action-pill">
+                        <span>Перейти до Проєктної діяльності</span>
+                        <i class="fi fi-rr-arrow-small-right"></i>
+                    </a>
                 </div>
-                <div class="sub-split">
-                    <div>
-                        <p style="font-size: 0.92rem; color: #334155; line-height: 1.6; margin: 0 0 12px;">
-                            <strong>DLC (Digital Learning Center)</strong> у Ліцеї №38 — це сучасний високотехнологічний хаб для школярів, обладнаний комп'ютерною технікою, робототехнічними наборами та інтерактивними панелями.
-                        </p>
-                        <p style="font-size: 0.92rem; color: #334155; line-height: 1.6; margin: 0 0 18px;">
-                            Інноваційна діяльність ліцею охоплює впровадження STEM-освіти, проєктне навчання, цифрову платформу Google Workspace for Education, робототехніку та тренінги з медіаграмотності.
-                        </p>
-                        <a href="https://t.me/dlc_poltava" target="_blank" rel="noopener" class="btn-hero-primary" style="font-size: 0.84rem; padding: 10px 18px;">
-                            <i class="fi fi-brands-telegram"></i>
-                            <span>Телеграм-канал DLC центру</span>
-                        </a>
-                    </div>
-                    <div>
-                        <img src="../images/news_robotics.jpg" alt="STEAM та робототехніка в Ліцеї №38" class="sub-media-img">
-                    </div>
+                <div>
+                    <img src="../images/news_robotics.jpg" alt="Проєктна та STEM-діяльність у Ліцеї №38" class="edu-projects-callout__img" loading="lazy">
                 </div>
             </section>
 
-            <!-- Teacher Certification (Atestacia) -->
-            <section class="portal-section-card">
+            <!-- 7. Teacher Certification (Atestacia) -->
+            <section class="portal-section-card" id="certification">
                 <div class="card-heading-group">
-                    <h2 class="card-main-title"><i class="fi fi-rr-diploma"></i> Атестація педагогів 2025–2026</h2>
+                    <h2 class="card-main-title"><i class="fi fi-rr-diploma"></i> <span data-i18n="edu_atest_h2">Атестація педагогічних працівників</span></h2>
                 </div>
-                <p style="color: #475569; font-size: 0.92rem; margin: 0 0 16px;">
-                    Офіційні графіки засідань атестаційної комісії, перелік педагогів, які атестуються, та матеріали підвищення кваліфікації:
+                <p style="color: #475569; font-size: 0.92rem; line-height: 1.6; margin: 0 0 18px;" data-i18n="edu_atest_desc">
+                    Офіційні графіки засідань атестаційної комісії, списки педагогічних працівників, які підлягають черговій та позачерговій атестації, адреса електронної пошти для подання документів та матеріали підвищення кваліфікації:
                 </p>
-                <a href="https://drive.google.com/drive/folders/1sAhy2JfK_LziufcYfRggXhYRST6vajPo?usp=sharing" target="_blank" rel="noopener" class="doc-download-card" style="max-width: 520px;">
-                    <div class="doc-icon-box"><i class="fi fi-rr-folder-open"></i></div>
-                    <div>
-                        <div class="doc-info-title">Матеріали атестації та курсів 2025–2026</div>
-                        <div class="doc-info-meta">Відкрити теку з протоколами та наказами (Google Drive)</div>
-                    </div>
-                </a>
+                <div class="docs-grid">
+                    <a href="https://drive.google.com/drive/folders/1sAhy2JfK_LziufcYfRggXhYRST6vajPo?usp=sharing" target="_blank" rel="noopener" class="doc-download-card">
+                        <div class="doc-icon-box"><i class="fi fi-rr-folder-open"></i></div>
+                        <div>
+                            <div class="doc-info-title" data-i18n="edu_atest_link">Матеріали атестації та курсів підвищення кваліфікації</div>
+                            <div class="doc-info-meta" data-i18n="edu_atest_sub">Накази, графіки та протоколи атестаційної комісії (Google Drive)</div>
+                        </div>
+                    </a>
+                    <a href="https://drive.google.com/file/d/1d60pBrxnSCmEj-ZH2KjJaIs2TuYVf-5S/view?usp=sharing" target="_blank" rel="noopener" class="doc-download-card">
+                        <div class="doc-icon-box"><i class="fi fi-rr-document"></i></div>
+                        <div>
+                            <div class="doc-info-title">Положення та нормативні документи освітнього процесу</div>
+                            <div class="doc-info-meta">Офіційний документ закладу освіти (Google Drive)</div>
+                        </div>
+                    </a>
+                </div>
             </section>
 
         </div>
 
         <footer class="skyline-footer">
-            <div class="skyline-motto">Ліцей №38 — разом до успіху</div>
+            <div class="skyline-motto" data-i18n="footer_motto">Ліцей №38 — разом до успіху!</div>
             <img src="../images/poltava_skyline.svg" alt="Панорама Полтави" class="skyline-svg">
         </footer>
 
@@ -433,6 +915,31 @@
             try { localStorage.setItem('l38-a11y', on ? '1' : '0'); } catch (e) {}
         });
     }
+
+    /* Accessible Shift Tabs on Education Page */
+    (() => {
+        const tabs = [...document.querySelectorAll('.edu-tab-btn')];
+        if (!tabs.length) return;
+        const activate = (targetTab) => {
+            tabs.forEach((t) => {
+                const selected = t === targetTab;
+                t.setAttribute('aria-selected', selected ? 'true' : 'false');
+                t.setAttribute('tabindex', selected ? '0' : '-1');
+                const panel = document.getElementById(t.dataset.panel);
+                if (panel) panel.hidden = !selected;
+            });
+        };
+        tabs.forEach((t, idx) => {
+            t.addEventListener('click', () => activate(t));
+            t.addEventListener('keydown', (e) => {
+                if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+                e.preventDefault();
+                const next = tabs[(idx + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+                next.focus();
+                activate(next);
+            });
+        });
+    })();
 </script>
 <script src="../js/i18n.js" defer></script>
 <script src="../js/search.js" defer></script>

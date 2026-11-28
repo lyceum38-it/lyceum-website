@@ -4,6 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Публічна інформація — Ліцей №38 імені Івана Павловського м. Полтава</title>
+    <meta name="description" content="Прозорість та інформаційна відкритість Ліцею №38 імені Івана Павловського: статут, ліцензії, кошторис, річний звіт директора та реєстр обґрунтувань публічних закупівель.">
+    <link rel="icon" href="../images/logo_school_38.svg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,26 +29,23 @@
             box-shadow: none;
             border: none;
             border-bottom: 1px solid var(--border-light);
-            padding: 8px 0 20px;
+            padding: 8px 0 22px;
             margin: 0 24px 28px;
         }
         .pub-law-pill {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            margin-top: 12px;
-            padding: 6px 14px;
-            border-radius: 999px;
-            background: var(--primary-blue-light);
-            color: var(--primary-blue-dark);
-            font-size: 0.82rem;
+            gap: 6px;
+            margin-top: 10px;
+            color: var(--primary-blue);
+            font-size: 0.84rem;
             font-weight: 600;
             text-decoration: none;
-            transition: background-color 0.2s, color 0.2s;
+            transition: color 0.2s;
         }
         .pub-law-pill:hover {
-            background: var(--primary-blue);
-            color: #ffffff;
+            color: var(--primary-blue-dark);
+            text-decoration: underline;
         }
         .pub-law-pill:focus-visible {
             outline: 2px solid var(--primary-blue);
@@ -88,10 +87,10 @@
             text-decoration: underline;
         }
         .pub-section {
-            margin-bottom: 36px;
+            margin-bottom: 0;
         }
         .pub-section--divided {
-            padding-top: 28px;
+            padding-top: 24px;
             border-top: 1px solid var(--border-light);
         }
         .pub-docs-3 {
@@ -101,7 +100,7 @@
         }
         .pub-docs-3 .doc-download-card {
             clip-path: none;
-            border-radius: 4px;
+            border-radius: 10px;
             background: #ffffff;
         }
         .pub-docs-3 .doc-download-card:focus-visible,
@@ -116,7 +115,7 @@
         }
         .pub-docs-3 .doc-icon-box {
             clip-path: none;
-            border-radius: 4px;
+            border-radius: 8px;
         }
         .pub-list-2 {
             display: grid;
@@ -139,25 +138,57 @@
             clip-path: none;
             border-radius: 999px;
         }
+        .pub-subnote {
+            margin: -12px 0 18px;
+            font-size: 0.88rem;
+            color: #475569;
+            line-height: 1.55;
+        }
         .pub-table-wrap {
-            overflow-x: auto;
+            overflow: auto;
+            max-inline-size: 100%;
+            container-type: inline-size;
             border: 1px solid var(--border-light);
-            border-radius: 4px;
+            border-radius: 12px;
             clip-path: none;
             background: #ffffff;
         }
+        .pub-table-wrap:focus-visible {
+            outline: 2px solid var(--primary-blue);
+            outline-offset: 2px;
+        }
         .pub-table {
             width: 100%;
-            border-collapse: collapse;
+            border-collapse: separate;
+            border-spacing: 0;
             font-size: 0.88rem;
             color: #334155;
             background: #ffffff;
+            --label-2: "Предмет закупівлі";
+            --label-3: "Обґрунтування";
+        }
+        .pub-table caption {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+            border: 0;
+        }
+        .pub-table thead {
+            position: sticky;
+            inset-block-start: 0;
+            z-index: 2;
         }
         .pub-table th,
         .pub-table td {
-            padding: 12px 16px;
+            padding: 13px 18px;
             text-align: left;
             border-bottom: 1px solid var(--border-light);
+            vertical-align: middle;
         }
         .pub-table thead th {
             background: #f8fafc;
@@ -165,30 +196,93 @@
             font-weight: 700;
             font-size: 0.84rem;
         }
+        .pub-table tbody th {
+            position: sticky;
+            inset-inline-start: 0;
+            z-index: 1;
+            background: #ffffff;
+            font-variant-numeric: tabular-nums;
+            font-weight: 700;
+            color: var(--text-navy);
+            white-space: nowrap;
+        }
+        .pub-table tbody tr:last-child th,
         .pub-table tbody tr:last-child td {
             border-bottom: none;
         }
-        .pub-table tbody tr:hover {
+        .pub-table tbody tr:hover td,
+        .pub-table tbody tr:hover th {
             background: #f8fafc;
         }
-        .pub-id {
+        .pub-cpv {
+            display: block;
+            margin-top: 3px;
+            font-size: 0.77rem;
+            color: #64748b;
             font-variant-numeric: tabular-nums;
-            font-weight: 600;
-            color: var(--text-navy);
-            white-space: nowrap;
         }
         .pub-link {
             display: inline-flex;
             align-items: center;
             gap: 6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: #eef4fc;
             color: var(--primary-blue);
-            font-weight: 600;
+            font-weight: 700;
+            font-size: 0.82rem;
             text-decoration: none;
             white-space: nowrap;
+            transition: background-color 0.2s, color 0.2s;
         }
         .pub-link:hover {
-            color: var(--primary-blue-dark);
-            text-decoration: underline;
+            background: var(--primary-blue);
+            color: #ffffff;
+        }
+        @container (width < 620px) {
+            .pub-table,
+            .pub-table thead,
+            .pub-table tbody,
+            .pub-table tr,
+            .pub-table th,
+            .pub-table td {
+                display: block;
+            }
+            .pub-table thead {
+                display: none;
+            }
+            .pub-table tbody tr {
+                border-bottom: 1px solid var(--border-light);
+                padding: 12px 14px;
+            }
+            .pub-table tbody tr:last-child {
+                border-bottom: none;
+            }
+            .pub-table tbody th {
+                position: static;
+                padding: 0 0 6px;
+                border: 0;
+                font-size: 0.9rem;
+                color: var(--primary-blue-dark);
+            }
+            .pub-table td {
+                padding: 4px 0;
+                border: 0;
+            }
+            .pub-table td:nth-child(2)::before {
+                content: var(--label-2) ": ";
+                font-weight: 700;
+                color: var(--text-navy);
+            }
+            .pub-table td:nth-child(3) {
+                padding-top: 8px;
+            }
+            .pub-table td:nth-child(3)::before {
+                content: var(--label-3) ": ";
+                font-weight: 700;
+                color: var(--text-navy);
+                margin-right: 6px;
+            }
         }
         .pub-info-grid {
             display: grid;
@@ -203,8 +297,8 @@
             clip-path: none;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            gap: 14px;
+            justify-content: flex-start;
+            gap: 12px;
         }
         .pub-info-box h3 {
             font-size: 0.95rem;
@@ -225,13 +319,10 @@
             line-height: 1.55;
         }
         .pub-info-pill {
-            display: inline-flex;
-            align-self: flex-start;
-            padding: 4px 12px;
-            border-radius: 999px;
-            background: var(--primary-blue-light);
-            font-size: 0.78rem;
-            font-weight: 600;
+            display: inline-block;
+            margin-top: auto;
+            font-size: 0.82rem;
+            font-weight: 700;
             color: var(--primary-blue-dark);
             font-variant-numeric: tabular-nums;
         }
@@ -240,8 +331,12 @@
             .pub-info-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
+            .pub-info-grid .pub-info-box:last-child:nth-child(odd) {
+                grid-column: 1 / -1;
+            }
         }
         @media (max-width: 720px) {
+            .portal-subpage-header { margin: 0 16px 24px; }
             .pub-docs-3,
             .pub-list-2,
             .pub-stat-grid,
@@ -267,6 +362,7 @@
             <a href="../index.html"><i class="fi fi-rr-home"></i><span data-i18n="nav_home">Головна</span></a>
             <a href="about.html"><i class="fi fi-rr-bank"></i><span data-i18n="nav_about">Про ліцей</span><i class="fi fi-rr-angle-small-right chev"></i></a>
             <a href="education.html"><i class="fi fi-rr-book-open-cover"></i><span data-i18n="nav_education">Освітній процес</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+            <a href="projects.html"><i class="fi fi-rr-bulb"></i><span data-i18n="nav_projects">Проєктна діяльність</span><i class="fi fi-rr-angle-small-right chev"></i></a>
             <a href="students.html"><i class="fi fi-rr-graduation-cap"></i><span data-i18n="nav_students">Учням</span><i class="fi fi-rr-angle-small-right chev"></i></a>
             <a href="admissions.html"><i class="fi fi-rr-users-alt"></i><span data-i18n="nav_admissions">Батькам</span><i class="fi fi-rr-angle-small-right chev"></i></a>
             <a href="../index.html#news"><i class="fi fi-rr-newspaper"></i><span data-i18n="nav_news">Новини</span><i class="fi fi-rr-angle-small-right chev"></i></a>
@@ -305,11 +401,11 @@
 
         <section class="portal-subpage-header">
             <nav class="portal-breadcrumbs">
-                <a href="../index.html">Головна</a>
+                <a href="../index.html" data-i18n="nav_home">Головна</a>
                 <span>/</span>
-                <span>Публічна інформація</span>
+                <span data-i18n="nav_public_info">Публічна інформація</span>
             </nav>
-            <h1 class="subpage-title">Прозорість та інформаційна відкритість</h1>
+            <h1 class="subpage-title" data-i18n="pub_title">Прозорість та інформаційна відкритість</h1>
             <a href="https://zakon.rada.gov.ua/laws/show/2145-19#Text" target="_blank" rel="noopener" class="pub-law-pill">
                 <i class="fi fi-rr-scale"></i> Стаття 30 Закону України «Про освіту» (№ 2145-VIII)
             </a>
@@ -317,7 +413,7 @@
 
         <div class="portal-content-wrap">
 
-            <!-- Official Documents Folders Grid (3x4 = 12 items, crisp rectangles) -->
+            <!-- Official Documents Folders Grid (3x4 = 12 items) -->
             <section class="pub-section">
                 <div class="card-heading-group">
                     <h2 class="card-main-title"><i class="fi fi-rr-folder-open"></i> Офіційні документи та звіти</h2>
@@ -360,15 +456,15 @@
                         <div class="doc-icon-box"><i class="fi fi-rr-marker"></i></div>
                         <div>
                             <div class="doc-info-title">Територія обслуговування</div>
-                            <div class="doc-info-meta">Закріплена за ліцеєм територія мікрорайону</div>
+                            <div class="doc-info-meta">Закріплена за ліцеєм територія обслуговування</div>
                         </div>
                     </a>
 
                     <a href="admissions.html" class="doc-download-card">
-                        <div class="doc-icon-box"><i class="fi fi-rr-backpack"></i></div>
+                        <div class="doc-icon-box"><i class="fi fi-rr-diploma"></i></div>
                         <div>
                             <div class="doc-info-title">Правила прийому до закладу</div>
-                            <div class="doc-info-meta">Умови зарахування до 1-го та 10-го профільних класів</div>
+                            <div class="doc-info-meta">Умови зарахування до профільних 10-х класів та переведення</div>
                         </div>
                     </a>
 
@@ -422,7 +518,7 @@
                 </div>
             </section>
 
-            <!-- Statutory Disclosures (Art. 30 Part 2, 2x2 boxless hairline grid) -->
+            <!-- Statutory Disclosures (Art. 30 Part 2) -->
             <section class="pub-section pub-section--divided">
                 <div class="card-heading-group">
                     <h2 class="card-main-title"><i class="fi fi-rr-document"></i> Обов'язкові відомості закладу (ст. 30 ч. 2)</h2>
@@ -432,7 +528,7 @@
                     <div class="pub-stat-item">
                         <h3><i class="fi fi-rr-graduation-cap"></i> Ліцензований обсяг та контингент учнів</h3>
                         <p>
-                            Ліцензований обсяг відповідає проєктній потужності закладу. Фактична кількість здобувачів освіти 1–11 класів щороку оприлюднюється у річному звіті директора.
+                            Ліцензований обсяг відповідає проєктній потужності закладу. Фактична кількість здобувачів освіти щороку оприлюднюється у річному звіті директора.
                         </p>
                     </div>
 
@@ -459,7 +555,7 @@
                 </div>
             </section>
 
-            <!-- Public Participation & Integrity (boxless hairline list) -->
+            <!-- Public Participation & Integrity -->
             <section class="pub-section pub-section--divided">
                 <div class="card-heading-group">
                     <h2 class="card-main-title"><i class="fi fi-rr-users-alt"></i> Громадські обговорення та доброчесність</h2>
@@ -484,66 +580,115 @@
                 </div>
             </section>
 
-            <!-- State Procurement Justifications (Prozorro) Table -->
-            <section class="pub-section pub-section--divided">
+            <!-- State Procurement Justifications (Prozorro 2026) Table — Verified against all 10 Google Docs -->
+            <section class="pub-section pub-section--divided" id="prozorro">
                 <div class="card-heading-group">
-                    <h2 class="card-main-title"><i class="fi fi-rr-shopping-cart-check"></i> Державні закупівлі — Реєстр обґрунтувань</h2>
+                    <h2 class="card-main-title" id="prozorroHeading"><i class="fi fi-rr-shopping-cart-check"></i> <span data-i18n="pub_prozorro_title">Державні закупівлі — Реєстр обґрунтувань 2026</span></h2>
                 </div>
+                <p class="pub-subnote" data-i18n="pub_prozorro_desc">
+                    Обґрунтування технічних та якісних характеристик предмета закупівлі, розміру бюджетного призначення та очікуваної вартості відповідно до п. 4¹ постанови КМУ від 11.10.2016 № 710:
+                </p>
 
-                <div class="pub-table-wrap">
+                <div class="pub-table-wrap" tabindex="0" role="region" aria-labelledby="prozorroHeading">
                     <table class="pub-table">
+                        <caption>Реєстр обґрунтувань державних закупівель Ліцею №38 за 2026 рік</caption>
                         <thead>
                             <tr>
-                                <th>Ідентифікатор закупівлі</th>
-                                <th>Предмет закупівлі</th>
-                                <th>Обґрунтування</th>
+                                <th scope="col">Ідентифікатор закупівлі</th>
+                                <th scope="col">Предмет закупівлі</th>
+                                <th scope="col">Обґрунтування</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td class="pub-id">UA-2024-03-13-007315-a</td>
-                                <td>Ремонт вентиляції закладу</td>
+                                <th scope="row">UA-2026-03-13-007315-a</th>
+                                <td>
+                                    Послуги з поточного аварійного ремонту вентиляції підвального приміщення (укриття)
+                                    <span class="pub-cpv">ДК 021:2015: 45331000-6 — Встановлення опалювальних, вентиляційних систем і систем кондиціонування повітря</span>
+                                </td>
                                 <td><a href="https://docs.google.com/document/d/1pgeHBxlwYyKWViKxaLmBmDO3CRA8Knqj/edit?usp=sharing" target="_blank" rel="noopener" class="pub-link"><i class="fi fi-rr-document"></i> Відкрити</a></td>
                             </tr>
                             <tr>
-                                <td class="pub-id">UA-2024-03-19-003467-a</td>
-                                <td>Портативна зарядна станція</td>
-                                <td><a href="https://docs.google.com/document/d/1eSvz-Xq9QXeyi5BSH0i-VGYqWOckc82a/edit?usp=sharing" target="_blank" rel="noopener" class="pub-link"><i class="fi fi-rr-document"></i> Відкрити</a></td>
-                            </tr>
-                            <tr>
-                                <td class="pub-id">UA-2024-04-27-005887-a</td>
-                                <td>Машини для обробки даних (комп'ютери)</td>
+                                <th scope="row">UA-2026-03-19-003467-a</th>
+                                <td>
+                                    Портативна зарядна станція
+                                    <span class="pub-cpv">ДК 021:2015: 31680000-6 — Електричне приладдя та супутні товари до електричного обладнання</span>
+                                </td>
                                 <td><a href="https://docs.google.com/document/d/1NAJE7moD-5LpCdMmwC3318EnylFKQfvj/edit?usp=sharing" target="_blank" rel="noopener" class="pub-link"><i class="fi fi-rr-document"></i> Відкрити</a></td>
                             </tr>
                             <tr>
-                                <td class="pub-id">UA-2024-06-30-005521-a</td>
-                                <td>Капітальний ремонт сходової клітки</td>
+                                <th scope="row">UA-2026-04-27-005887-a</th>
+                                <td>
+                                    Машини для обробки даних (апаратна частина) — персональний комп’ютер форм-фактора ноутбук
+                                    <span class="pub-cpv">ДК 021:2015: 30210000-4 — Машини для обробки даних (апаратна частина)</span>
+                                </td>
+                                <td><a href="https://docs.google.com/document/d/1Wvm5NFjVhe7xxC59lSj07d0hlqsyo3rL/edit?usp=sharing" target="_blank" rel="noopener" class="pub-link"><i class="fi fi-rr-document"></i> Відкрити</a></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">UA-2026-06-30-005521-a</th>
+                                <td>
+                                    Послуги з поточного аварійного ремонту сходинкової клітки закладу
+                                    <span class="pub-cpv">ДК 021:2015: 45450000-6 — Інші завершальні будівельні роботи</span>
+                                </td>
+                                <td><a href="https://docs.google.com/document/d/1zcPgGDPshrrFn_M0zcDczjk9cxKbnyaA/edit?usp=sharing" target="_blank" rel="noopener" class="pub-link"><i class="fi fi-rr-document"></i> Відкрити</a></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">UA-2026-07-17-004318-a</th>
+                                <td>
+                                    Послуги з поточного аварійного ремонту чоловічого санвузла другого поверху
+                                    <span class="pub-cpv">ДК 021:2015: 45450000-6 — Інші завершальні будівельні роботи</span>
+                                </td>
                                 <td><a href="https://docs.google.com/document/d/1Fb0pYrFDjnYvNplaPR_stUKmUPcxiVSm/edit?usp=sharing" target="_blank" rel="noopener" class="pub-link"><i class="fi fi-rr-document"></i> Відкрити</a></td>
                             </tr>
                             <tr>
-                                <td class="pub-id">UA-2024-07-17-004318-a</td>
-                                <td>Ремонт санвузлів закладу освіти</td>
-                                <td><a href="https://docs.google.com/document/d/1RSjrh4KyKJ2ltWWdWGzFMKHt1uBzWcA4/edit?usp=sharing" target="_blank" rel="noopener" class="pub-link"><i class="fi fi-rr-document"></i> Відкрити</a></td>
-                            </tr>
-                            <tr>
-                                <td class="pub-id">UA-2024-08-06-007780-a</td>
-                                <td>Поточний ремонт навчальних кабінетів (каб. 60–62)</td>
+                                <th scope="row">UA-2026-07-17-004520-a</th>
+                                <td>
+                                    Послуги з поточного аварійного ремонту жіночого санвузла першого поверху
+                                    <span class="pub-cpv">ДК 021:2015: 45450000-6 — Інші завершальні будівельні роботи</span>
+                                </td>
                                 <td><a href="https://docs.google.com/document/d/14j6JYF_GYuYM90jyRe-MNbuZoiL_RYTz/edit?usp=sharing" target="_blank" rel="noopener" class="pub-link"><i class="fi fi-rr-document"></i> Відкрити</a></td>
                             </tr>
                             <tr>
-                                <td class="pub-id">UA-2024-08-19-005091-a</td>
-                                <td>Шкільні меблі для навчальних кабінетів</td>
+                                <th scope="row">UA-2026-08-06-007780-a</th>
+                                <td>
+                                    Послуги з поточного аварійного ремонту навчального кабінету № 60 (математика)
+                                    <span class="pub-cpv">ДК 021:2015: 45450000-6 — Інші завершальні будівельні роботи</span>
+                                </td>
+                                <td><a href="https://docs.google.com/document/d/1eSvz-Xq9QXeyi5BSH0i-VGYqWOckc82a/edit?usp=sharing" target="_blank" rel="noopener" class="pub-link"><i class="fi fi-rr-document"></i> Відкрити</a></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">UA-2026-08-06-008863-a</th>
+                                <td>
+                                    Послуги з поточного аварійного ремонту навчального кабінету № 61 (математика)
+                                    <span class="pub-cpv">ДК 021:2015: 45450000-6 — Інші завершальні будівельні роботи</span>
+                                </td>
+                                <td><a href="https://docs.google.com/document/d/1RSjrh4KyKJ2ltWWdWGzFMKHt1uBzWcA4/edit?usp=sharing" target="_blank" rel="noopener" class="pub-link"><i class="fi fi-rr-document"></i> Відкрити</a></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">UA-2026-08-06-009444-a</th>
+                                <td>
+                                    Послуги з поточного аварійного ремонту навчального кабінету № 62 (географія)
+                                    <span class="pub-cpv">ДК 021:2015: 45450000-6 — Інші завершальні будівельні роботи</span>
+                                </td>
                                 <td><a href="https://docs.google.com/document/d/1hZSNQWp-SijvjJrIPqYjoyUcn_RDKbbF/edit?usp=sharing" target="_blank" rel="noopener" class="pub-link"><i class="fi fi-rr-document"></i> Відкрити</a></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">UA-2026-08-19-005091-a</th>
+                                <td>
+                                    Шкільні меблі для навчальних кабінетів
+                                    <span class="pub-cpv">Обґрунтування закупівлі шкільних меблів для закладу освіти</span>
+                                </td>
+                                <td><a href="https://docs.google.com/document/d/1hDSZ2_UTyS3dYkU3dXC1VrTNp2jbt1nq/edit?usp=sharing" target="_blank" rel="noopener" class="pub-link"><i class="fi fi-rr-document"></i> Відкрити</a></td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
             </section>
 
-            <!-- Safety & Inclusive Environment (softly rounded cards + oval pills) -->
+            <!-- Safety & Inclusive Environment -->
             <section class="pub-section pub-section--divided">
                 <div class="card-heading-group">
-                    <h2 class="card-main-title"><i class="fi fi-rr-heart"></i> Безпечне освітнє середовище та інклюзія</h2>
+                    <h2 class="card-main-title"><i class="fi fi-rr-heart"></i> <span data-i18n="pub_safe_title">Безпечне освітнє середовище та інклюзія</span></h2>
                 </div>
                 <div class="pub-info-grid">
                     <div class="pub-info-box">
@@ -563,7 +708,6 @@
                                 Вхід до будівлі обладнано пандусом з нормативним ухилом, дверні отвори забезпечують безперешкодний рух осіб на кріслах колісних.
                             </p>
                         </div>
-                        <span class="pub-info-pill">Доступно для маломобільних груп</span>
                     </div>
 
                     <div class="pub-info-box">
@@ -573,7 +717,6 @@
                                 Відповідно до ст. 7 Закону України «Про освіту», мовою освітнього процесу в Комунальному закладі «Полтавський ліцей №38» є державна українська мова.
                             </p>
                         </div>
-                        <span class="pub-info-pill">Ст. 7 Закону «Про освіту»</span>
                     </div>
                 </div>
             </section>
@@ -581,7 +724,7 @@
         </div>
 
         <footer class="skyline-footer">
-            <div class="skyline-motto">Ліцей №38 — разом до успіху</div>
+            <div class="skyline-motto" data-i18n="footer_motto">Ліцей №38 — разом до успіху!</div>
             <img src="../images/poltava_skyline.svg" alt="Панорама Полтави" class="skyline-svg">
         </footer>
 

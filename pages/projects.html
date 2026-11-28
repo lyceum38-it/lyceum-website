@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="uk" data-i18n-title-key="page_title_projects">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Проєктна діяльність — Ліцей №38 імені Івана Павловського м. Полтава</title>
+    <meta name="description" content="Проєктна та науково-дослідницька діяльність Ліцею №38 імені Івана Павловського: профільні учнівські проєкти, Мала академія наук (МАН), STEM та робототехніка, цифровий центр DLC і громадянські ініціативи.">
+    <link rel="icon" href="../images/logo_school_38.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-brands/css/uicons-brands.css">
+    <link href="../css/fonts.css" rel="stylesheet">
+    <link href="../css/portal-theme.css" rel="stylesheet">
+    <style>
+        .topbar-search input, .topbar-lang, .topbar-lang a, .prj-btn { clip-path: none !important; border-radius: 999px !important; }
+        .portal-subpage-header { background: transparent; border: none; border-bottom: 1px solid var(--border-light); box-shadow: none; clip-path: none; border-radius: 0; padding: 8px 0 24px; margin: 0 24px 28px; }
+        .portal-section-card { clip-path: none; border-radius: 14px; }
+        .doc-download-card { clip-path: none; border-radius: 10px; background: #ffffff; }
+        .doc-icon-box { clip-path: none; border-radius: 8px; }
+        .doc-download-card:focus-visible, .prj-btn:focus-visible { outline: 2px solid var(--primary-blue); outline-offset: 2px; }
+
+        .prj-hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+            gap: 32px;
+            align-items: center;
+        }
+        .prj-hero__title {
+            margin: 0 0 12px;
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: var(--text-navy);
+            line-height: 1.2;
+        }
+        .prj-hero__lead {
+            margin: 0 0 20px;
+            font-size: 0.94rem;
+            color: #334155;
+            line-height: 1.68;
+        }
+        .prj-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .prj-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 20px;
+            background: var(--primary-blue);
+            color: #ffffff;
+            font-size: 0.86rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+        .prj-btn:hover {
+            background: var(--primary-blue-dark);
+            transform: translateY(-1px);
+        }
+        .prj-btn--ghost {
+            background: #ffffff;
+            color: var(--text-navy);
+            border: 1px solid var(--border-light);
+        }
+        .prj-btn--ghost:hover {
+            background: #f8fafc;
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+        .prj-hero__media img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid var(--border-light);
+            display: block;
+        }
+
+        /* 4 Flagship Project Directions for Profile Lyceum */
+        .prj-directions {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+        .prj-dir {
+            background: #f8fafc;
+            border: 1px solid var(--border-light);
+            border-top: 3px solid var(--primary-blue);
+            border-radius: 12px;
+            padding: 22px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .prj-dir__head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .prj-dir__tag {
+            color: var(--primary-blue-dark);
+            font-size: 0.75rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .prj-dir h3 {
+            margin: 0;
+            font-size: 1.04rem;
+            font-weight: 800;
+            color: var(--text-navy);
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+        .prj-dir h3 i { color: var(--primary-blue); font-size: 1.15rem; }
+        .prj-dir p {
+            margin: 0;
+            font-size: 0.89rem;
+            color: #334155;
+            line-height: 1.62;
+        }
+        .prj-dir ul {
+            margin: 2px 0 0;
+            padding-left: 18px;
+            font-size: 0.86rem;
+            color: #475569;
+            line-height: 1.65;
+        }
+
+        /* Lifecycle Steps (4 stages of student project work in profile high school) */
+        .prj-steps {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .prj-step {
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 18px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .prj-step__num {
+            color: var(--primary-blue);
+            font-size: 0.92rem;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            line-height: 1;
+        }
+        .prj-step h4 {
+            margin: 0;
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: var(--text-navy);
+        }
+        .prj-step p {
+            margin: 0;
+            font-size: 0.84rem;
+            color: #475569;
+            line-height: 1.58;
+        }
+
+        /* DLC & Ecosystem Showcase */
+        .prj-dlc-split {
+            display: grid;
+            grid-template-columns: 340px minmax(0, 1fr);
+            gap: 28px;
+            align-items: stretch;
+        }
+        .prj-dlc-split img {
+            width: 100%;
+            height: 100%;
+            min-height: 230px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid var(--border-light);
+            display: block;
+        }
+        .prj-dlc-features {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+        .prj-dlc-feat {
+            background: #f8fafc;
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            padding: 14px 16px;
+        }
+        .prj-dlc-feat strong {
+            display: block;
+            font-size: 0.88rem;
+            color: var(--text-navy);
+            margin-bottom: 4px;
+        }
+        .prj-dlc-feat span {
+            font-size: 0.81rem;
+            color: #475569;
+            line-height: 1.5;
+            display: block;
+        }
+
+        #partners .docs-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        @media (max-width: 1040px) {
+            .prj-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .prj-dlc-split { grid-template-columns: 1fr; }
+            .prj-dlc-split img { height: 230px; }
+        }
+        @media (max-width: 900px) {
+            .prj-hero, .prj-directions, .prj-dlc-features { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 720px) {
+            #partners .docs-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            .portal-subpage-header { margin: 0 16px 24px; }
+            .prj-steps { grid-template-columns: 1fr; }
+        }
+    </style>
+    <script>try{if(localStorage.getItem('l38-a11y')==='1')document.documentElement.classList.add('a11y');if(localStorage.getItem('l38-lang')==='en')document.documentElement.lang='en';}catch(e){}</script>
+</head>
+<body>
+
+<div class="portal-layout">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="side" id="side" aria-label="Меню сайту">
+        <a href="../index.html" class="side__brand">
+            <img src="../images/logo_school_38.svg" alt="Емблема Ліцею №38" width="76" height="76">
+            <b data-i18n="brand_name">Ліцей №38</b>
+            <span data-i18n="brand_sub">імені Івана Павловського</span>
+            <small data-i18n="brand_city">м. Полтава</small>
+        </a>
+        <nav class="side__nav">
+            <a href="../index.html"><i class="fi fi-rr-home"></i><span data-i18n="nav_home">Головна</span></a>
+            <a href="about.html"><i class="fi fi-rr-bank"></i><span data-i18n="nav_about">Про ліцей</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+            <a href="education.html"><i class="fi fi-rr-book-open-cover"></i><span data-i18n="nav_education">Освітній процес</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+            <a href="projects.html" class="is-active" aria-current="page"><i class="fi fi-rr-bulb"></i><span data-i18n="nav_projects">Проєктна діяльність</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+            <a href="students.html"><i class="fi fi-rr-graduation-cap"></i><span data-i18n="nav_students">Учням</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+            <a href="admissions.html"><i class="fi fi-rr-users-alt"></i><span data-i18n="nav_admissions">Батькам</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+            <a href="../index.html#news"><i class="fi fi-rr-newspaper"></i><span data-i18n="nav_news">Новини</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+            <a href="public-info.html"><i class="fi fi-rr-document"></i><span data-i18n="nav_public_info">Публічна інформація</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+            <a href="contacts.html"><i class="fi fi-rr-comment-alt"></i><span data-i18n="nav_contacts">Контакти</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+        </nav>
+        <div class="side__foot">
+            <p class="side__quote" data-i18n="sidebar_quote">Освіта — це свобода вибору і можливість змінити світ.</p>
+            <div class="side__soc">
+                <a href="https://www.facebook.com/profile.php?id=61566362163102" target="_blank" rel="noopener" aria-label="Facebook"><i class="fi fi-brands-facebook"></i></a>
+                <a href="https://www.youtube.com/@poltavaschool38" target="_blank" rel="noopener" aria-label="YouTube"><i class="fi fi-brands-youtube"></i></a>
+                <a href="mailto:poltava.school38@gmail.com" aria-label="Email"><i class="fi fi-rr-envelope"></i></a>
+            </div>
+        </div>
+    </aside>
+    <div class="scrim" id="scrim" hidden></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="portal-main">
+
+        <header class="portal-topbar">
+            <button class="topbar-menu-toggle" id="menuToggle" aria-label="Відкрити меню" aria-expanded="false" aria-controls="side">
+                <i class="fi fi-rr-menu-burger"></i>
+            </button>
+            <div class="topbar-search">
+                <i class="fi fi-rr-search"></i>
+                <input type="search" placeholder="Пошук..." aria-label="Пошук по сайту" data-i18n-placeholder="search_placeholder">
+            </div>
+            <div class="topbar-lang">
+                <a href="#" class="active" data-lang-switch="uk" aria-label="Українська версія">UA</a>
+                <span style="color: #cbd5e1;">|</span>
+                <a href="#" data-lang-switch="en" aria-label="English version">EN</a>
+            </div>
+            <button type="button" class="top__a11y-btn" id="a11yBtn" aria-pressed="false" title="Версія для людей з порушенням зору" aria-label="Збільшити шрифт і контраст" data-i18n-title="a11y_title" data-i18n-aria="a11y_aria"><i class="fi fi-rr-eye"></i></button>
+        </header>
+
+        <section class="portal-subpage-header">
+            <nav class="portal-breadcrumbs">
+                <a href="../index.html" data-i18n="nav_home">Головна</a>
+                <span>/</span>
+                <span data-i18n="nav_projects">Проєктна діяльність</span>
+            </nav>
+            <h1 class="subpage-title" data-i18n="projects_title">Проєктна та дослідницька діяльність</h1>
+            <p class="subpage-desc" data-i18n="projects_desc">
+                Ключова складова профільної освіти Ліцею №38: учнівські наукові дослідження МАН, інженерні та STEM-розробки, освітні ініціативи цифрового центру DLC та суспільні проєкти.
+            </p>
+        </section>
+
+        <div class="portal-content-wrap">
+
+            <!-- 1. Hero / Profile Lyceum Focus -->
+            <section class="portal-section-card">
+                <div class="prj-hero">
+                    <div>
+                        <h2 class="prj-hero__title" data-i18n="projects_hero_title">Від навчальної ідеї до реального проєкту й наукового захисту</h2>
+                        <p class="prj-hero__lead" data-i18n="projects_hero_lead">
+                            У Ліцеї №38 імені Івана Павловського проєктне навчання об’єднує знання з профільних дисциплін із практичною роботою в команді. Учні 5–11 класів готують власні дослідження під керівництвом викладачів кафедр, презентують інженерні й ІТ-рішення на базі центру DLC та захищають наукові праці у всеукраїнських конкурсах.
+                        </p>
+                        <div class="prj-actions">
+                            <a href="#directions" class="prj-btn"><i class="fi fi-rr-apps"></i> Напрями проєктів</a>
+                            <a href="https://t.me/dlc_poltava" target="_blank" rel="noopener" class="prj-btn prj-btn--ghost"><i class="fi fi-brands-telegram"></i> Спільнота DLC</a>
+                        </div>
+                    </div>
+                    <div class="prj-hero__media">
+                        <img src="../images/projects_dlc_hero.jpg" alt="Командна робота учнів Ліцею №38 над STEM-проєктом">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Main Directions of Project Work -->
+            <section class="portal-section-card" id="directions">
+                <div class="card-heading-group">
+                    <h2 class="card-main-title"><i class="fi fi-rr-apps"></i> Пріоритетні напрями проєктної діяльності ліцею</h2>
+                </div>
+
+                <div class="prj-directions">
+                    <div class="prj-dir">
+                        <div class="prj-dir__head">
+                            <h3><i class="fi fi-rr-microchip"></i> STEM, ІТ та робототехніка</h3>
+                            <span class="prj-dir__tag">Математичний профіль</span>
+                        </div>
+                        <p>Прикладні технологічні розробки учнів на перетині математики, інформатики, фізики та конструювання:</p>
+                        <ul>
+                            <li>Програмування вебдодатків, алгоритмів аналізу даних і цифрових сервісів;</li>
+                            <li>Робототехнічні моделі, мікроконтролери та участь у профільних турнірах;</li>
+                            <li>Командні міжпредметні STEAM-проєкти спільно з міським STEAM-центром.</li>
+                        </ul>
+                    </div>
+
+                    <div class="prj-dir">
+                        <div class="prj-dir__head">
+                            <h3><i class="fi fi-rr-flask"></i> Науково-дослідницькі проєкти МАН</h3>
+                            <span class="prj-dir__tag">Історичний профіль</span>
+                        </div>
+                        <p>Індивідуальні й групові академічні дослідження учнів 8–11 класів у відділеннях Малої академії наук України:</p>
+                        <ul>
+                            <li>Експериментальні праці з біології, екології, хімії, фізики та географії;</li>
+                            <li>Історико-краєзнавчі студії спадщини Полтавщини та наукового доробку Івана Павловського;</li>
+                            <li>Академічне письмо, оформлення джерельної бази та публічний захист робіт.</li>
+                        </ul>
+                    </div>
+
+                    <div class="prj-dir">
+                        <div class="prj-dir__head">
+                            <h3><i class="fi fi-rr-globe"></i> Мовно-комунікаційні та міжнародні ініціативи</h3>
+                            <span class="prj-dir__tag">Філологічний профіль</span>
+                        </div>
+                        <p>Проєкти з розвитку міжкультурного діалогу, медіаграмотності й сучасної української та європейської культури:</p>
+                        <ul>
+                            <li>Англомовні дискусійні клуби, перекладацькі та літературно-мистецькі студії;</li>
+                            <li>Учнівська журналістика, подкасти та відеорепортажі медіацентру ліцею;</li>
+                            <li>Онлайн-співпраця з освітніми ініціативами та партнерськими школами.</li>
+                        </ul>
+                    </div>
+
+                    <div class="prj-dir">
+                        <div class="prj-dir__head">
+                            <h3><i class="fi fi-rr-heart"></i> Соціальні, екологічні та волонтерські проєкти</h3>
+                            <span class="prj-dir__tag">Учнівське самоврядування</span>
+                        </div>
+                        <p>Громадянські ініціативи ліцеїстів, спрямовані на підтримку громади Полтави та захисників України:</p>
+                        <ul>
+                            <li>Благодійні ярмарки, волонтерські збори та акції підтримки підрозділів ЗСУ;</li>
+                            <li>Екологічні ініціативи з озеленення простору ліцею та відповідального споживання;</li>
+                            <li>Просвітницькі тренінги з безпеки, домедичної допомоги та доброчесності.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. How Profile Project Work Is Organized -->
+            <section class="portal-section-card" id="stages">
+                <div class="card-heading-group">
+                    <h2 class="card-main-title"><i class="fi fi-rr-route"></i> Етапи роботи над учнівським проєктом у ліцеї</h2>
+                </div>
+                <div class="prj-steps">
+                    <div class="prj-step">
+                        <span class="prj-step__num">1.</span>
+                        <h4>Вибір теми та ментора</h4>
+                        <p>Учень або команда формулюють актуальну проблему в межах обраного профілю разом із учителем-наставником відповідної кафедри.</p>
+                    </div>
+                    <div class="prj-step">
+                        <span class="prj-step__num">2.</span>
+                        <h4>Дослідження і прототип</h4>
+                        <p>Робота з науковими джерелами, лабораторні експерименти, збір даних або розробка програмного чи інженерного прототипу в DLC.</p>
+                    </div>
+                    <div class="prj-step">
+                        <span class="prj-step__num">3.</span>
+                        <h4>Публічна презентація</h4>
+                        <p>Захист результатів проєкту перед експертною комісією ліцею, на науково-практичних конференціях та профільних тижнях кафедр.</p>
+                    </div>
+                    <div class="prj-step">
+                        <span class="prj-step__num">4.</span>
+                        <h4>Конкурси та впровадження</h4>
+                        <p>Представлення найкращих робіт на ІІ і ІІІ етапах конкурсу-захисту МАН, олімпіадах, STEM-змаганнях та у шкільному просторі.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. DLC Digital Learning Center as Project Hub -->
+            <section class="portal-section-card" id="dlc-hub">
+                <div class="card-heading-group">
+                    <h2 class="card-main-title"><i class="fi fi-rr-laptop"></i> DLC — Цифровий освітній центр як простір проєктів</h2>
+                </div>
+                <div class="prj-dlc-split">
+                    <img src="../images/projects_dlc_space.jpg" alt="Обладнання цифрового освітнього центру DLC у Ліцеї №38" loading="lazy">
+                    <div>
+                        <p style="margin: 0 0 10px; font-size: 0.92rem; color: #334155; line-height: 1.65;">
+                            <strong>Digital Learning Center (DLC)</strong> функціонує у Ліцеї №38 як відкрита технологічна лабораторія та коворкінг для індивідуальної й командної проєктної діяльності школярів.
+                        </p>
+                        <p style="margin: 0; font-size: 0.9rem; color: #475569; line-height: 1.62;">
+                            Простір обладнано сучасними ноутбуками, інтерактивними панелями, наборами для конструювання та швидкісним інтернетом для проведення воркшопів, хакатонів і консультацій з науковими керівниками.
+                        </p>
+                        <div class="prj-dlc-features">
+                            <div class="prj-dlc-feat">
+                                <strong>Командний коворкінг</strong>
+                                <span>Робота над груповими презентаціями та дослідницькими проєктами після уроків.</span>
+                            </div>
+                            <div class="prj-dlc-feat">
+                                <strong>Цифрові навички й ШІ</strong>
+                                <span>Тренінги з програмування, медіаграмотності та етичного використання ШІ в навчанні.</span>
+                            </div>
+                            <div class="prj-dlc-feat">
+                                <strong>Освітні події</strong>
+                                <span>Майстер-класи, інтелектуальні турніри та зустрічі з фахівцями ІТ і науки.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. Partner Platforms & Official Links -->
+            <section class="portal-section-card" id="partners">
+                <div class="card-heading-group">
+                    <h2 class="card-main-title"><i class="fi fi-rr-link-alt"></i> Партнерські освітні платформи та матеріали</h2>
+                </div>
+                <div class="docs-grid">
+                    <a href="https://man.gov.ua/" target="_blank" rel="noopener" class="doc-download-card">
+                        <div class="doc-icon-box"><i class="fi fi-rr-diploma"></i></div>
+                        <div>
+                            <div class="doc-info-title">Мала академія наук України (МАН)</div>
+                            <div class="doc-info-meta">Вимоги до науково-дослідницьких робіт, секції та всеукраїнські конкурси</div>
+                        </div>
+                    </a>
+                    <a href="https://steamcentre.github.io/index.html" target="_blank" rel="noopener" class="doc-download-card">
+                        <div class="doc-icon-box"><i class="fi fi-rr-microchip"></i></div>
+                        <div>
+                            <div class="doc-info-title">STEAM-центр</div>
+                            <div class="doc-info-meta">Освітні ресурси, міжпредметні проєкти та інженерні ініціативи</div>
+                        </div>
+                    </a>
+                    <a href="https://t.me/dlc_poltava" target="_blank" rel="noopener" class="doc-download-card">
+                        <div class="doc-icon-box"><i class="fi fi-brands-telegram"></i></div>
+                        <div>
+                            <div class="doc-info-title">Telegram-канал DLC Ліцею №38</div>
+                            <div class="doc-info-meta">Анонси проєктних занять, клубів та подій цифрового освітнього центру</div>
+                        </div>
+                    </a>
+                    <a href="https://www.poltavaman.com.ua/konkursy/olimpiads/zavdanya" target="_blank" rel="noopener noreferrer" class="doc-download-card">
+                        <div class="doc-icon-box"><i class="fi fi-rr-folder-open"></i></div>
+                        <div>
+                            <div class="doc-info-title">Матеріали конкурсів, олімпіад та академічної доброчесності</div>
+                            <div class="doc-info-meta">Завдання та матеріали олімпіад (Полтавська МАН)</div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+        </div>
+
+        <footer class="skyline-footer">
+            <div class="skyline-motto" data-i18n="footer_motto">Ліцей №38 — разом до успіху!</div>
+            <img src="../images/poltava_skyline.svg" alt="Панорама Полтави" class="skyline-svg">
+        </footer>
+
+    </main>
+</div>
+
+<script>
+    const menuToggle = document.getElementById('menuToggle');
+    const side = document.getElementById('side');
+    const scrim = document.getElementById('scrim');
+    if (menuToggle && side) {
+        const toggleMenu = (open) => {
+            side.classList.toggle('is-open', open);
+            menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            if (scrim) scrim.hidden = !open;
+            document.body.style.overflow = open ? 'hidden' : '';
+        };
+        menuToggle.addEventListener('click', () => toggleMenu(!side.classList.contains('is-open')));
+        if (scrim) scrim.addEventListener('click', () => toggleMenu(false));
+        window.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleMenu(false); });
+        side.addEventListener('click', (e) => {
+            if (e.target.closest('a') && window.innerWidth <= 1060) toggleMenu(false);
+        });
+    }
+    const a11yBtn = document.getElementById('a11yBtn');
+    if (a11yBtn) {
+        const isA11y = document.documentElement.classList.contains('a11y');
+        a11yBtn.setAttribute('aria-pressed', isA11y ? 'true' : 'false');
+        a11yBtn.addEventListener('click', () => {
+            const on = document.documentElement.classList.toggle('a11y');
+            a11yBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+            try { localStorage.setItem('l38-a11y', on ? '1' : '0'); } catch (e) {}
+        });
+    }
+</script>
+<script src="../js/i18n.js" defer></script>
+<script src="../js/search.js" defer></script>
+</body>
+</html>

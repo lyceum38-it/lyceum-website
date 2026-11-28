@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Контакти — Ліцей №38 імені Івана Павловського м. Полтава</title>
 
+    <link rel="icon" href="../images/logo_school_38.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -29,6 +30,9 @@
             border-bottom: 1px solid var(--border-light);
             padding: 8px 0 20px;
             margin: 0 24px 28px;
+        }
+        .portal-content-wrap {
+            gap: 0;
         }
         .cnt-cards-3 {
             display: grid;
@@ -102,7 +106,7 @@
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 28px;
-            align-items: stretch;
+            align-items: start;
             padding: 28px 0;
             border-bottom: 1px solid var(--border-light);
         }
@@ -122,7 +126,6 @@
         .cnt-schedule-list {
             display: flex;
             flex-direction: column;
-            flex: 1;
         }
         .cnt-schedule-item {
             padding: 16px 0;
@@ -187,7 +190,6 @@
             outline-offset: 2px;
         }
         .cnt-submit {
-            margin-top: auto;
             background: var(--primary-blue);
             color: #ffffff;
             border: none;
@@ -225,7 +227,7 @@
         .cnt-route-box {
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
+            justify-content: flex-start;
             gap: 16px;
             background: #ffffff;
             padding: 22px 24px;
@@ -286,6 +288,7 @@
             <a href="../index.html"><i class="fi fi-rr-home"></i><span data-i18n="nav_home">Головна</span></a>
             <a href="about.html"><i class="fi fi-rr-bank"></i><span data-i18n="nav_about">Про ліцей</span><i class="fi fi-rr-angle-small-right chev"></i></a>
             <a href="education.html"><i class="fi fi-rr-book-open-cover"></i><span data-i18n="nav_education">Освітній процес</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+            <a href="projects.html"><i class="fi fi-rr-bulb"></i><span data-i18n="nav_projects">Проєктна діяльність</span><i class="fi fi-rr-angle-small-right chev"></i></a>
             <a href="students.html"><i class="fi fi-rr-graduation-cap"></i><span data-i18n="nav_students">Учням</span><i class="fi fi-rr-angle-small-right chev"></i></a>
             <a href="admissions.html"><i class="fi fi-rr-users-alt"></i><span data-i18n="nav_admissions">Батькам</span><i class="fi fi-rr-angle-small-right chev"></i></a>
             <a href="../index.html#news"><i class="fi fi-rr-newspaper"></i><span data-i18n="nav_news">Новини</span><i class="fi fi-rr-angle-small-right chev"></i></a>
@@ -425,10 +428,10 @@
                         <div>
                             <label class="cnt-label" for="cntTopic">Тема звернення</label>
                             <select id="cntTopic" class="cnt-input">
-                                <option>Питання щодо вступу до 1 чи 10 класу</option>
+                                <option>Вступ до 10-х профільних класів або переведення</option>
                                 <option>Отримання довідки з місця навчання</option>
                                 <option>Організація освітнього процесу та розклад</option>
-                                <option>Співпраця та благодійна допомога</option>
+                                <option>Проєктна діяльність, МАН та співпраця</option>
                                 <option>Інше питання</option>
                             </select>
                         </div>
