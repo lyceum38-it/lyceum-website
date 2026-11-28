@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="uk" data-i18n-title-key="page_title_contacts">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,13 +9,16 @@
     <link rel="icon" href="../images/logo_school_38.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
 
-    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+    <link rel="stylesheet"
+        href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
     <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-brands/css/uicons-brands.css">
     <link href="../css/fonts.css" rel="stylesheet">
     <link href="../css/portal-theme.css" rel="stylesheet">
-    <script>try{if(localStorage.getItem('l38-a11y')==='1')document.documentElement.classList.add('a11y');if(localStorage.getItem('l38-lang')==='en')document.documentElement.lang='en';}catch(e){}</script>
+    <script>try { if (localStorage.getItem('l38-a11y') === '1') document.documentElement.classList.add('a11y'); if (localStorage.getItem('l38-lang') === 'en') document.documentElement.lang = 'en'; } catch (e) { }</script>
     <style>
         .topbar-search input,
         .topbar-lang,
@@ -22,6 +26,7 @@
             clip-path: none;
             border-radius: 999px;
         }
+
         .portal-subpage-header {
             background: transparent;
             clip-path: none;
@@ -31,9 +36,11 @@
             padding: 8px 0 20px;
             margin: 0 24px 28px;
         }
+
         .portal-content-wrap {
             gap: 0;
         }
+
         .cnt-cards-3 {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -41,11 +48,13 @@
             padding-bottom: 28px;
             border-bottom: 1px solid var(--border-light);
         }
+
         .cnt-card {
             display: flex;
             gap: 14px;
             align-items: flex-start;
         }
+
         .cnt-card__icon {
             width: 40px;
             height: 40px;
@@ -59,32 +68,38 @@
             font-size: 1.15rem;
             flex-shrink: 0;
         }
+
         .cnt-card h3 {
             font-size: 0.96rem;
             font-weight: 700;
             color: var(--text-navy);
             margin: 0 0 6px;
         }
+
         .cnt-card p {
             font-size: 0.88rem;
             color: #334155;
             margin: 0;
             line-height: 1.6;
         }
+
         .cnt-card a {
             color: var(--primary-blue);
             font-weight: 600;
             text-decoration: none;
         }
+
         .cnt-card a:hover {
             text-decoration: underline;
         }
+
         .cnt-social-row {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
             margin-top: 10px;
         }
+
         .cnt-social-link {
             display: inline-flex;
             align-items: center;
@@ -98,10 +113,12 @@
             color: var(--primary-blue);
             text-decoration: none;
         }
+
         .cnt-social-link:hover {
             border-color: var(--primary-blue);
             text-decoration: none;
         }
+
         .cnt-grid-2 {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -110,10 +127,12 @@
             padding: 28px 0;
             border-bottom: 1px solid var(--border-light);
         }
+
         .cnt-panel-plain {
             display: flex;
             flex-direction: column;
         }
+
         .cnt-panel-form {
             background: #ffffff;
             border: 1px solid var(--border-light);
@@ -123,23 +142,28 @@
             display: flex;
             flex-direction: column;
         }
+
         .cnt-schedule-list {
             display: flex;
             flex-direction: column;
         }
+
         .cnt-schedule-item {
             padding: 16px 0;
             border-top: 1px solid var(--border-light);
         }
+
         .cnt-schedule-item strong {
             font-size: 0.92rem;
             color: var(--text-navy);
         }
+
         .cnt-schedule-name {
             font-size: 0.85rem;
             color: #475569;
             margin-top: 4px;
         }
+
         .cnt-schedule-time {
             font-size: 0.85rem;
             color: var(--text-navy);
@@ -147,17 +171,20 @@
             margin-top: 6px;
             font-variant-numeric: tabular-nums;
         }
+
         .cnt-form {
             display: flex;
             flex-direction: column;
             gap: 12px;
             flex: 1;
         }
+
         .cnt-form-row {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 12px;
         }
+
         .cnt-label {
             display: block;
             font-size: 0.84rem;
@@ -165,6 +192,7 @@
             color: #334155;
             margin-bottom: 4px;
         }
+
         .cnt-input {
             width: 100%;
             padding: 10px 14px;
@@ -176,19 +204,23 @@
             background: #ffffff;
             color: var(--text-navy);
         }
+
         .cnt-input::placeholder {
             color: #64748b;
         }
+
         .cnt-input:focus-visible {
             outline: 2px solid var(--primary-blue);
             outline-offset: 1px;
             border-color: var(--primary-blue);
         }
+
         .cnt-submit:focus-visible,
         .cnt-social-link:focus-visible {
             outline: 2px solid var(--primary-blue);
             outline-offset: 2px;
         }
+
         .cnt-submit {
             background: var(--primary-blue);
             color: #ffffff;
@@ -205,14 +237,17 @@
             gap: 8px;
             transition: background-color 0.2s;
         }
+
         .cnt-submit:hover {
             background: var(--primary-blue-dark);
         }
+
         .cnt-req-note {
             font-size: 0.8rem;
             color: #475569;
             margin: -12px 0 14px;
         }
+
         .cnt-form-status {
             margin-top: 12px;
             padding: 12px 14px;
@@ -223,15 +258,18 @@
             font-size: 0.86rem;
             font-weight: 600;
         }
+
         .cnt-map-section {
             padding-top: 28px;
         }
+
         .cnt-map-grid {
             display: grid;
             grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
             gap: 20px;
             align-items: stretch;
         }
+
         .cnt-map-frame {
             height: 320px;
             border: 1px solid var(--border-light);
@@ -239,6 +277,7 @@
             clip-path: none;
             overflow: hidden;
         }
+
         .cnt-route-box {
             display: flex;
             flex-direction: column;
@@ -250,18 +289,21 @@
             border-radius: 12px;
             clip-path: none;
         }
+
         .cnt-route-box h3 {
             font-size: 0.94rem;
             font-weight: 700;
             color: var(--text-navy);
             margin: 0 0 10px;
         }
+
         .cnt-route-box p {
             font-size: 0.86rem;
             color: #334155;
             line-height: 1.55;
             margin: 0 0 10px;
         }
+
         .cnt-route-note {
             background: #f8fafc;
             border: 1px solid var(--border-light);
@@ -271,15 +313,18 @@
             font-size: 0.84rem;
             color: #334155;
         }
+
         @media (max-width: 1024px) {
             .cnt-cards-3 {
                 grid-template-columns: 1fr;
             }
+
             .cnt-grid-2,
             .cnt-map-grid {
                 grid-template-columns: 1fr;
             }
         }
+
         @media (max-width: 560px) {
             .cnt-form-row {
                 grid-template-columns: 1fr;
@@ -287,258 +332,303 @@
         }
     </style>
 </head>
+
 <body>
-<a class="skip-link" href="#main-content" data-i18n="skip_to_content">Перейти до змісту</a>
+    <a class="skip-link" href="#main-content" data-i18n="skip_to_content">Перейти до змісту</a>
 
-<div class="portal-layout">
+    <div class="portal-layout">
 
-    <!-- ================= SIDEBAR ================= -->
-    <aside class="side" id="side" aria-label="Меню сайту">
-        <a href="../index.html" class="side__brand">
-            <img src="../images/logo_school_38.svg" alt="Емблема Ліцею №38" width="76" height="76">
-            <b data-i18n="brand_name">Ліцей №38</b>
-            <span data-i18n="brand_sub">імені Івана Павловського</span>
-            <small data-i18n="brand_city">м. Полтава</small>
-        </a>
-        <nav class="side__nav" aria-label="Основна навігація">
-            <a href="../index.html"><i class="fi fi-rr-home" aria-hidden="true"></i><span data-i18n="nav_home">Головна</span></a>
-            <a href="about.html"><i class="fi fi-rr-bank" aria-hidden="true"></i><span data-i18n="nav_about">Про ліцей</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
-            <a href="education.html"><i class="fi fi-rr-book-open-cover" aria-hidden="true"></i><span data-i18n="nav_education">Освітній процес</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
-            <a href="projects.html"><i class="fi fi-rr-bulb" aria-hidden="true"></i><span data-i18n="nav_projects">Проєктна діяльність</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
-            <a href="students.html"><i class="fi fi-rr-graduation-cap" aria-hidden="true"></i><span data-i18n="nav_students">Учням</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
-            <a href="admissions.html"><i class="fi fi-rr-users-alt" aria-hidden="true"></i><span data-i18n="nav_admissions">Батькам</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
-            <a href="../index.html#news"><i class="fi fi-rr-newspaper" aria-hidden="true"></i><span data-i18n="nav_news">Новини</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
-            <a href="public-info.html"><i class="fi fi-rr-document" aria-hidden="true"></i><span data-i18n="nav_public_info">Публічна інформація</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
-            <a href="contacts.html" class="is-active" aria-current="page"><i class="fi fi-rr-comment-alt" aria-hidden="true"></i><span data-i18n="nav_contacts">Контакти</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
-        </nav>
-        <div class="side__foot">
-            <p class="side__quote" data-i18n="sidebar_quote">Освіта — це свобода вибору і можливість змінити світ.</p>
-            <div class="side__soc">
-                <a href="https://www.facebook.com/profile.php?id=61566362163102" target="_blank" rel="noopener" aria-label="Facebook"><i class="fi fi-brands-facebook" aria-hidden="true"></i></a>
-                <a href="https://www.youtube.com/@poltavaschool38" target="_blank" rel="noopener" aria-label="YouTube"><i class="fi fi-brands-youtube" aria-hidden="true"></i></a>
-                <a href="mailto:poltava.school38@gmail.com" aria-label="Email"><i class="fi fi-rr-envelope" aria-hidden="true"></i></a>
-            </div>
-        </div>
-    </aside>
-    <div class="scrim" id="scrim" hidden></div>
-
-    <!-- MAIN CONTENT -->
-    <main class="portal-main" id="main-content" tabindex="-1">
-
-        <header class="portal-topbar">
-            <button class="topbar-menu-toggle" id="menuToggle" aria-label="Відкрити меню" aria-expanded="false" aria-controls="side">
-                <i class="fi fi-rr-menu-burger" aria-hidden="true"></i>
-            </button>
-            <div class="topbar-search">
-                <i class="fi fi-rr-search" aria-hidden="true"></i>
-                <input type="search" placeholder="Пошук..." aria-label="Пошук по сайту" data-i18n-placeholder="search_placeholder">
-            </div>
-            <div class="topbar-lang">
-                <a href="#" class="active" data-lang-switch="uk" title="Українська версія">UA</a>
-                <span style="color: #cbd5e1;">|</span>
-                <a href="#" data-lang-switch="en" title="English version">EN</a>
-            </div>
-            <button type="button" class="top__a11y-btn" id="a11yBtn" aria-pressed="false" title="Версія для людей з порушенням зору" aria-label="Збільшити шрифт і контраст" data-i18n-title="a11y_title" data-i18n-aria="a11y_aria"><i class="fi fi-rr-eye" aria-hidden="true"></i></button>
-        </header>
-
-        <section class="portal-subpage-header">
-            <nav class="portal-breadcrumbs" aria-label="Навігаційний шлях">
-                <a href="../index.html">Головна</a>
-                <span aria-hidden="true">/</span>
-                <span aria-current="page">Контакти</span>
+        <!-- ================= SIDEBAR ================= -->
+        <aside class="side" id="side" aria-label="Меню сайту">
+            <a href="../index.html" class="side__brand">
+                <img src="../images/logo_school_38.svg" alt="Емблема Ліцею №38" width="76" height="76">
+                <b data-i18n="brand_name">Ліцей №38</b>
+                <span data-i18n="brand_sub">імені Івана Павловського</span>
+                <small data-i18n="brand_city">м. Полтава</small>
+            </a>
+            <nav class="side__nav" aria-label="Основна навігація">
+                <a href="../index.html"><i class="fi fi-rr-home" aria-hidden="true"></i><span
+                        data-i18n="nav_home">Головна</span></a>
+                <a href="about.html"><i class="fi fi-rr-bank" aria-hidden="true"></i><span data-i18n="nav_about">Про
+                        ліцей</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
+                <a href="education.html"><i class="fi fi-rr-book-open-cover" aria-hidden="true"></i><span
+                        data-i18n="nav_education">Освітній процес</span><i class="fi fi-rr-angle-small-right chev"
+                        aria-hidden="true"></i></a>
+                <a href="projects.html"><i class="fi fi-rr-bulb" aria-hidden="true"></i><span
+                        data-i18n="nav_projects">Проєктна діяльність</span><i class="fi fi-rr-angle-small-right chev"
+                        aria-hidden="true"></i></a>
+                <a href="students.html"><i class="fi fi-rr-graduation-cap" aria-hidden="true"></i><span
+                        data-i18n="nav_students">Учням</span><i class="fi fi-rr-angle-small-right chev"
+                        aria-hidden="true"></i></a>
+                <a href="admissions.html"><i class="fi fi-rr-users-alt" aria-hidden="true"></i><span
+                        data-i18n="nav_admissions">Батькам</span><i class="fi fi-rr-angle-small-right chev"
+                        aria-hidden="true"></i></a>
+                <a href="../index.html#news"><i class="fi fi-rr-newspaper" aria-hidden="true"></i><span
+                        data-i18n="nav_news">Новини</span><i class="fi fi-rr-angle-small-right chev"
+                        aria-hidden="true"></i></a>
+                <a href="public-info.html"><i class="fi fi-rr-document" aria-hidden="true"></i><span
+                        data-i18n="nav_public_info">Публічна інформація</span><i class="fi fi-rr-angle-small-right chev"
+                        aria-hidden="true"></i></a>
+                <a href="contacts.html" class="is-active" aria-current="page"><i class="fi fi-rr-comment-alt"
+                        aria-hidden="true"></i><span data-i18n="nav_contacts">Контакти</span><i
+                        class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
             </nav>
-            <h1 class="subpage-title">Контактна інформація</h1>
-        </section>
-
-        <div class="portal-content-wrap">
-
-            <!-- Primary Contact Cards -->
-            <div class="cnt-cards-3">
-                <div class="cnt-card">
-                    <div class="cnt-card__icon"><i class="fi fi-rr-marker" aria-hidden="true"></i></div>
-                    <div>
-                        <h3>Адреса ліцею</h3>
-                        <p>
-                            36014, Україна, м. Полтава,<br>
-                            <strong>вул. Юліана Матвійчука, 74</strong><br>
-                            <span style="font-size: 0.82rem; color: #475569;">(колишня вул. Пушкіна)</span>
-                        </p>
-                    </div>
-                </div>
-
-                <div class="cnt-card">
-                    <div class="cnt-card__icon"><i class="fi fi-rr-phone-call" aria-hidden="true"></i></div>
-                    <div>
-                        <h3>Телефони</h3>
-                        <p>
-                            Приймальня: <strong style="font-variant-numeric: tabular-nums;">(0532) 56-22-71</strong><br>
-                            Черговий: <strong style="font-variant-numeric: tabular-nums;">(0532) 56-22-71</strong><br>
-                            <span style="font-size: 0.82rem; color: #475569;">Пн–Пт: 08:00 – 17:00</span>
-                        </p>
-                    </div>
-                </div>
-
-                <div class="cnt-card">
-                    <div class="cnt-card__icon"><i class="fi fi-rr-envelope" aria-hidden="true"></i></div>
-                    <div>
-                        <h3>Електронна пошта та соцмережі</h3>
-                        <p>
-                            <a href="mailto:poltava.school38@gmail.com">poltava.school38@gmail.com</a>
-                        </p>
-                        <div class="cnt-social-row">
-                            <a href="https://www.facebook.com/549811235813519/" target="_blank" rel="noopener" class="cnt-social-link"><i class="fi fi-brands-facebook" aria-hidden="true"></i> Facebook</a>
-                            <a href="https://www.youtube.com/@poltavaschool38" target="_blank" rel="noopener" class="cnt-social-link"><i class="fi fi-brands-youtube" aria-hidden="true"></i> YouTube</a>
-                        </div>
-                    </div>
+            <div class="side__foot">
+                <p class="side__quote" data-i18n="sidebar_quote">Освіта — це свобода вибору і можливість змінити світ.
+                </p>
+                <div class="side__soc">
+                    <a href="https://www.facebook.com/profile.php?id=61566362163102" target="_blank" rel="noopener"
+                        aria-label="Facebook"><i class="fi fi-brands-facebook" aria-hidden="true"></i></a>
+                    <a href="https://www.youtube.com/@poltavaschool38" target="_blank" rel="noopener"
+                        aria-label="YouTube"><i class="fi fi-brands-youtube" aria-hidden="true"></i></a>
+                    <a href="mailto:poltava.school38@gmail.com" aria-label="Email"><i class="fi fi-rr-envelope"
+                            aria-hidden="true"></i></a>
                 </div>
             </div>
+        </aside>
+        <div class="scrim" id="scrim" hidden></div>
 
-            <!-- Reception Hours & Feedback Form Grid -->
-            <div class="cnt-grid-2">
-                <!-- Administration Reception Hours (boxless hairline list) -->
-                <section class="cnt-panel-plain">
-                    <div class="card-heading-group">
-                        <h2 class="card-main-title"><i class="fi fi-rr-clock" aria-hidden="true"></i> Графік прийому громадян</h2>
-                    </div>
-                    <div class="cnt-schedule-list">
-                        <div class="cnt-schedule-item">
-                            <strong>Директор ліцею</strong>
-                            <div class="cnt-schedule-name">Веркалець Тетяна Ярославівна</div>
-                            <div class="cnt-schedule-time">Понеділок: 14:00 – 17:00 | Четвер: 09:00 – 12:00</div>
-                        </div>
+        <!-- MAIN CONTENT -->
+        <main class="portal-main" id="main-content" tabindex="-1">
 
-                        <div class="cnt-schedule-item">
-                            <strong>Заступники з навчально-виховної роботи</strong>
-                            <div class="cnt-schedule-name">Старостенко Наталія Анатоліївна та заступники директора</div>
-                            <div class="cnt-schedule-time">Вівторок: 10:00 – 13:00 | П'ятниця: 14:00 – 16:30</div>
-                        </div>
-
-                        <div class="cnt-schedule-item">
-                            <strong>Канцелярія та видача довідок</strong>
-                            <div class="cnt-schedule-name">Секретар закладу</div>
-                            <div class="cnt-schedule-time">Пн–Пт: 09:00 – 16:00 (перерва 12:30 – 13:00)</div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Feedback Form (softly rounded interactive card) -->
-                <section class="cnt-panel-form">
-                    <div class="card-heading-group">
-                        <h2 class="card-main-title"><i class="fi fi-rr-comment-alt" aria-hidden="true"></i> Зворотний зв’язок</h2>
-                    </div>
-                    <p class="cnt-req-note" data-i18n="contacts_required_note">* — обов'язкові поля</p>
-                    <form onsubmit="event.preventDefault(); const st = document.getElementById('cntFormStatus'); if (st) st.hidden = false; this.reset();" class="cnt-form">
-                        <div>
-                            <label class="cnt-label" for="cntName">Ім'я та прізвище *</label>
-                            <input id="cntName" type="text" required aria-required="true" autocomplete="name" placeholder="Олександр Шевченко" class="cnt-input">
-                        </div>
-                        <div class="cnt-form-row">
-                            <div>
-                                <label class="cnt-label" for="cntPhone">Телефон *</label>
-                                <input id="cntPhone" type="tel" required aria-required="true" autocomplete="tel" placeholder="+38 (0__) ___-__-__" class="cnt-input">
-                            </div>
-                            <div>
-                                <label class="cnt-label" for="cntEmail">E-mail</label>
-                                <input id="cntEmail" type="email" autocomplete="email" placeholder="name@email.com" class="cnt-input">
-                            </div>
-                        </div>
-                        <div>
-                            <label class="cnt-label" for="cntTopic">Тема звернення</label>
-                            <select id="cntTopic" class="cnt-input">
-                                <option>Вступ до 10-х профільних класів або переведення</option>
-                                <option>Отримання довідки з місця навчання</option>
-                                <option>Організація освітнього процесу та розклад</option>
-                                <option>Проєктна діяльність, МАН та співпраця</option>
-                                <option>Інше питання</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="cnt-label" for="cntMsg">Повідомлення *</label>
-                            <textarea id="cntMsg" rows="3" required aria-required="true" placeholder="Текст звернення" class="cnt-input" style="resize: vertical;"></textarea>
-                        </div>
-                        <button type="submit" class="cnt-submit">
-                            <i class="fi fi-rr-paper-plane" aria-hidden="true"></i> Надіслати звернення
-                        </button>
-                    </form>
-                    <div id="cntFormStatus" class="cnt-form-status" role="status" aria-live="polite" hidden><span data-i18n="contacts_form_success">Дякуємо! Ваше звернення надіслано. Ми зв’яжемося з вами найближчим часом.</span></div>
-                </section>
-            </div>
-
-            <!-- Interactive Map & Route Guidance -->
-            <section class="cnt-map-section">
-                <div class="card-heading-group">
-                    <h2 class="card-main-title"><i class="fi fi-rr-map" aria-hidden="true"></i> Як до нас дістатися</h2>
+            <header class="portal-topbar">
+                <button class="topbar-menu-toggle" id="menuToggle" aria-label="Відкрити меню" aria-expanded="false"
+                    aria-controls="side">
+                    <i class="fi fi-rr-menu-burger" aria-hidden="true"></i>
+                </button>
+                <div class="topbar-search">
+                    <i class="fi fi-rr-search" aria-hidden="true"></i>
+                    <input type="search" placeholder="Пошук..." aria-label="Пошук по сайту"
+                        data-i18n-placeholder="search_placeholder">
                 </div>
-                <div class="cnt-map-grid">
-                    <div class="cnt-map-frame">
-                        <iframe
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2586.3477811909874!2d34.542240976868695!3d49.59114704889725!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40d825f77893a79d%3A0x7bebe29352e82f7c!2z0LLRg9C70LjRhtGPINCu0LvRltCw0L3QsCDQnNCw0YLQstGW0LnRh9GD0LrQsCwgNzQsINCf0L7Qu9GC0LDQstCwLCDQn9C-0LvRgtCw0LLRgdGM0LrQsCDQvtCx0LvQsNGB0YLRjCwgMzYwMDA!5e0!3m2!1suk!2sua!4v1711560000000!5m2!1suk!2sua"
-                            width="100%"
-                            height="100%"
-                            style="border:0;"
-                            allowfullscreen=""
-                            loading="lazy"
-                            referrerpolicy="no-referrer-when-downgrade"
-                            title="Розташування Ліцею №38 на карті Полтави">
-                        </iframe>
-                    </div>
-                    <div class="cnt-route-box">
-                        <div>
-                            <h3>Маршрути транспорту</h3>
-                            <p>
-                                <strong>Тролейбуси:</strong> №1, №4, №12 (зупинка «вул. Юліана Матвійчука» або «Парк Перемоги»).
-                            </p>
-                            <p style="margin-bottom: 0;">
-                                <strong>Маршрутні таксі:</strong> міські маршрути сполучення «Центр — Сади-1, 2», «Південний вокзал — Алмазний».
-                            </p>
-                        </div>
-                        <div class="cnt-route-note">
-                            <i class="fi fi-rr-info" aria-hidden="true" style="color: var(--primary-blue); margin-right: 6px;"></i>Центральний вхід облаштований пандусом та кнопкою виклику чергового.
-                        </div>
-                    </div>
+                <div class="topbar-lang">
+                    <a href="#" class="active" data-lang-switch="uk" title="Українська версія">UA</a>
+                    <span style="color: #cbd5e1;">|</span>
+                    <a href="#" data-lang-switch="en" title="English version">EN</a>
                 </div>
+                <button type="button" class="top__a11y-btn" id="a11yBtn" aria-pressed="false"
+                    title="Версія для людей з порушенням зору" aria-label="Збільшити шрифт і контраст"
+                    data-i18n-title="a11y_title" data-i18n-aria="a11y_aria"><i class="fi fi-rr-eye"
+                        aria-hidden="true"></i></button>
+            </header>
+
+            <section class="portal-subpage-header">
+                <nav class="portal-breadcrumbs" aria-label="Навігаційний шлях">
+                    <a href="../index.html">Головна</a>
+                    <span aria-hidden="true">/</span>
+                    <span aria-current="page">Контакти</span>
+                </nav>
+                <h1 class="subpage-title">Контактна інформація</h1>
             </section>
 
-        </div>
+            <div class="portal-content-wrap">
 
-        <footer class="skyline-footer">
-            <div class="skyline-motto">Ліцей №38 — відкриті до діалогу</div>
-            <img src="../images/poltava_skyline.svg" alt="" aria-hidden="true" class="skyline-svg">
-        </footer>
+                <!-- Primary Contact Cards -->
+                <div class="cnt-cards-3">
+                    <div class="cnt-card">
+                        <div class="cnt-card__icon"><i class="fi fi-rr-marker" aria-hidden="true"></i></div>
+                        <div>
+                            <h3>Адреса ліцею</h3>
+                            <p>
+                                36014, Україна, м. Полтава,<br>
+                                <strong>вул. Юліана Матвійчука, 74</strong><br>
+                                <span style="font-size: 0.82rem; color: #475569;">(колишня вул. Пушкіна)</span>
+                            </p>
+                        </div>
+                    </div>
 
-    </main>
-</div>
+                    <div class="cnt-card">
+                        <div class="cnt-card__icon"><i class="fi fi-rr-phone-call" aria-hidden="true"></i></div>
+                        <div>
+                            <h3>Телефони</h3>
+                            <p>
+                                Приймальня: <strong style="font-variant-numeric: tabular-nums;">(0532)
+                                    56-22-71</strong><br>
+                                Черговий: <strong style="font-variant-numeric: tabular-nums;">(0532)
+                                    56-22-71</strong><br>
+                                <span style="font-size: 0.82rem; color: #475569;">Пн–Пт: 08:00 – 17:00</span>
+                            </p>
+                        </div>
+                    </div>
 
-<script>
-    const menuToggle = document.getElementById('menuToggle');
-    const side = document.getElementById('side');
-    const scrim = document.getElementById('scrim');
-    if (menuToggle && side) {
-        const toggleMenu = (open) => {
-            side.classList.toggle('is-open', open);
-            menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-            if (scrim) scrim.hidden = !open;
-            document.body.style.overflow = open ? 'hidden' : '';
-        };
-        menuToggle.addEventListener('click', () => toggleMenu(!side.classList.contains('is-open')));
-        if (scrim) scrim.addEventListener('click', () => toggleMenu(false));
-        window.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleMenu(false); });
-        side.addEventListener('click', (e) => {
-            if (e.target.closest('a') && window.innerWidth <= 1060) toggleMenu(false);
-        });
-    }
-    const a11yBtn = document.getElementById('a11yBtn');
-    if (a11yBtn) {
-        const isA11y = document.documentElement.classList.contains('a11y');
-        a11yBtn.setAttribute('aria-pressed', isA11y ? 'true' : 'false');
-        a11yBtn.addEventListener('click', () => {
-            const on = document.documentElement.classList.toggle('a11y');
-            a11yBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-            try { localStorage.setItem('l38-a11y', on ? '1' : '0'); } catch (e) {}
-        });
-    }
-</script>
-<script src="../js/i18n.js" defer></script>
-<script src="../js/search.js" defer></script>
+                    <div class="cnt-card">
+                        <div class="cnt-card__icon"><i class="fi fi-rr-envelope" aria-hidden="true"></i></div>
+                        <div>
+                            <h3>Електронна пошта та соцмережі</h3>
+                            <p>
+                                <a href="mailto:poltava.school38@gmail.com">poltava.school38@gmail.com</a>
+                            </p>
+                            <div class="cnt-social-row">
+                                <a href="https://www.facebook.com/549811235813519/" target="_blank" rel="noopener"
+                                    class="cnt-social-link"><i class="fi fi-brands-facebook" aria-hidden="true"></i>
+                                    Facebook</a>
+                                <a href="https://www.youtube.com/@poltavaschool38" target="_blank" rel="noopener"
+                                    class="cnt-social-link"><i class="fi fi-brands-youtube" aria-hidden="true"></i>
+                                    YouTube</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reception Hours & Feedback Form Grid -->
+                <div class="cnt-grid-2">
+                    <!-- Administration Reception Hours (boxless hairline list) -->
+                    <section class="cnt-panel-plain">
+                        <div class="card-heading-group">
+                            <h2 class="card-main-title"><i class="fi fi-rr-clock" aria-hidden="true"></i> Графік прийому
+                                громадян</h2>
+                        </div>
+                        <div class="cnt-schedule-list">
+                            <div class="cnt-schedule-item">
+                                <strong>Директор ліцею</strong>
+                                <div class="cnt-schedule-name">Веркалець Тетяна Ярославівна</div>
+                                <div class="cnt-schedule-time">Понеділок: 14:00 – 17:00 | Четвер: 09:00 – 12:00</div>
+                            </div>
+
+                            <div class="cnt-schedule-item">
+                                <strong>Заступники з навчально-виховної роботи</strong>
+                                <div class="cnt-schedule-name">Носуля Богдан Миколайович та заступники директора</div>
+                                <div class="cnt-schedule-time">Вівторок: 10:00 – 13:00 | П'ятниця: 14:00 – 16:30</div>
+                            </div>
+
+                            <div class="cnt-schedule-item">
+                                <strong>Канцелярія та видача довідок</strong>
+                                <div class="cnt-schedule-name">Секретар закладу</div>
+                                <div class="cnt-schedule-time">Пн–Пт: 09:00 – 16:00 (перерва 12:30 – 13:00)</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Feedback Form (softly rounded interactive card) -->
+                    <section class="cnt-panel-form">
+                        <div class="card-heading-group">
+                            <h2 class="card-main-title"><i class="fi fi-rr-comment-alt" aria-hidden="true"></i>
+                                Зворотний зв’язок</h2>
+                        </div>
+                        <p class="cnt-req-note" data-i18n="contacts_required_note">* — обов'язкові поля</p>
+                        <form
+                            onsubmit="event.preventDefault(); const st = document.getElementById('cntFormStatus'); if (st) st.hidden = false; this.reset();"
+                            class="cnt-form">
+                            <div>
+                                <label class="cnt-label" for="cntName">Ім'я та прізвище *</label>
+                                <input id="cntName" type="text" required aria-required="true" autocomplete="name"
+                                    placeholder="Олександр Шевченко" class="cnt-input">
+                            </div>
+                            <div class="cnt-form-row">
+                                <div>
+                                    <label class="cnt-label" for="cntPhone">Телефон *</label>
+                                    <input id="cntPhone" type="tel" required aria-required="true" autocomplete="tel"
+                                        placeholder="+38 (0__) ___-__-__" class="cnt-input">
+                                </div>
+                                <div>
+                                    <label class="cnt-label" for="cntEmail">E-mail</label>
+                                    <input id="cntEmail" type="email" autocomplete="email" placeholder="name@email.com"
+                                        class="cnt-input">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="cnt-label" for="cntTopic">Тема звернення</label>
+                                <select id="cntTopic" class="cnt-input">
+                                    <option>Вступ до 10-х профільних класів або переведення</option>
+                                    <option>Отримання довідки з місця навчання</option>
+                                    <option>Організація освітнього процесу та розклад</option>
+                                    <option>Проєктна діяльність, МАН та співпраця</option>
+                                    <option>Інше питання</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="cnt-label" for="cntMsg">Повідомлення *</label>
+                                <textarea id="cntMsg" rows="3" required aria-required="true"
+                                    placeholder="Текст звернення" class="cnt-input"
+                                    style="resize: vertical;"></textarea>
+                            </div>
+                            <button type="submit" class="cnt-submit">
+                                <i class="fi fi-rr-paper-plane" aria-hidden="true"></i> Надіслати звернення
+                            </button>
+                        </form>
+                        <div id="cntFormStatus" class="cnt-form-status" role="status" aria-live="polite" hidden><span
+                                data-i18n="contacts_form_success">Дякуємо! Ваше звернення надіслано. Ми зв’яжемося з
+                                вами найближчим часом.</span></div>
+                    </section>
+                </div>
+
+                <!-- Interactive Map & Route Guidance -->
+                <section class="cnt-map-section">
+                    <div class="card-heading-group">
+                        <h2 class="card-main-title"><i class="fi fi-rr-map" aria-hidden="true"></i> Як до нас дістатися
+                        </h2>
+                    </div>
+                    <div class="cnt-map-grid">
+                        <div class="cnt-map-frame">
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2586.3477811909874!2d34.542240976868695!3d49.59114704889725!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40d825f77893a79d%3A0x7bebe29352e82f7c!2z0LLRg9C70LjRhtGPINCu0LvRltCw0L3QsCDQnNCw0YLQstGW0LnRh9GD0LrQsCwgNzQsINCf0L7Qu9GC0LDQstCwLCDQn9C-0LvRgtCw0LLRgdGM0LrQsCDQvtCx0LvQsNGB0YLRjCwgMzYwMDA!5e0!3m2!1suk!2sua!4v1711560000000!5m2!1suk!2sua"
+                                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"
+                                title="Розташування Ліцею №38 на карті Полтави">
+                            </iframe>
+                        </div>
+                        <div class="cnt-route-box">
+                            <div>
+                                <h3>Маршрути транспорту</h3>
+                                <p>
+                                    <strong>Тролейбуси:</strong> №1, №4, №12 (зупинка «вул. Юліана Матвійчука» або «Парк
+                                    Перемоги»).
+                                </p>
+                                <p style="margin-bottom: 0;">
+                                    <strong>Маршрутні таксі:</strong> міські маршрути сполучення «Центр — Сади-1, 2»,
+                                    «Південний вокзал — Алмазний».
+                                </p>
+                            </div>
+                            <div class="cnt-route-note">
+                                <i class="fi fi-rr-info" aria-hidden="true"
+                                    style="color: var(--primary-blue); margin-right: 6px;"></i>Центральний вхід
+                                облаштований пандусом та кнопкою виклику чергового.
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <footer class="skyline-footer">
+                <div class="skyline-motto">Ліцей №38 — відкриті до діалогу</div>
+                <img src="../images/poltava_skyline.svg" alt="" aria-hidden="true" class="skyline-svg">
+            </footer>
+
+        </main>
+    </div>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const side = document.getElementById('side');
+        const scrim = document.getElementById('scrim');
+        if (menuToggle && side) {
+            const toggleMenu = (open) => {
+                side.classList.toggle('is-open', open);
+                menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+                if (scrim) scrim.hidden = !open;
+                document.body.style.overflow = open ? 'hidden' : '';
+            };
+            menuToggle.addEventListener('click', () => toggleMenu(!side.classList.contains('is-open')));
+            if (scrim) scrim.addEventListener('click', () => toggleMenu(false));
+            window.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleMenu(false); });
+            side.addEventListener('click', (e) => {
+                if (e.target.closest('a') && window.innerWidth <= 1060) toggleMenu(false);
+            });
+        }
+        const a11yBtn = document.getElementById('a11yBtn');
+        if (a11yBtn) {
+            const isA11y = document.documentElement.classList.contains('a11y');
+            a11yBtn.setAttribute('aria-pressed', isA11y ? 'true' : 'false');
+            a11yBtn.addEventListener('click', () => {
+                const on = document.documentElement.classList.toggle('a11y');
+                a11yBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+                try { localStorage.setItem('l38-a11y', on ? '1' : '0'); } catch (e) { }
+            });
+        }
+    </script>
+    <script src="../js/i18n.js" defer></script>
+    <script src="../js/search.js" defer></script>
 </body>
+
 </html>
