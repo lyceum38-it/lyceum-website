@@ -219,6 +219,7 @@
     </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content" data-i18n="skip_to_content">Перейти до змісту</a>
 
 <div class="portal-layout">
 
@@ -230,52 +231,52 @@
             <span data-i18n="brand_sub">імені Івана Павловського</span>
             <small data-i18n="brand_city">м. Полтава</small>
         </a>
-        <nav class="side__nav">
-            <a href="../index.html"><i class="fi fi-rr-home"></i><span data-i18n="nav_home">Головна</span></a>
-            <a href="about.html"><i class="fi fi-rr-bank"></i><span data-i18n="nav_about">Про ліцей</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-            <a href="education.html"><i class="fi fi-rr-book-open-cover"></i><span data-i18n="nav_education">Освітній процес</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-            <a href="projects.html"><i class="fi fi-rr-bulb"></i><span data-i18n="nav_projects">Проєктна діяльність</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-            <a href="students.html"><i class="fi fi-rr-graduation-cap"></i><span data-i18n="nav_students">Учням</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-            <a href="admissions.html" class="is-active" aria-current="page"><i class="fi fi-rr-users-alt"></i><span data-i18n="nav_admissions">Батькам</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-            <a href="../index.html#news"><i class="fi fi-rr-newspaper"></i><span data-i18n="nav_news">Новини</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-            <a href="public-info.html"><i class="fi fi-rr-document"></i><span data-i18n="nav_public_info">Публічна інформація</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-            <a href="contacts.html"><i class="fi fi-rr-comment-alt"></i><span data-i18n="nav_contacts">Контакти</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+        <nav class="side__nav" aria-label="Основна навігація">
+            <a href="../index.html"><i class="fi fi-rr-home" aria-hidden="true"></i><span data-i18n="nav_home">Головна</span></a>
+            <a href="about.html"><i class="fi fi-rr-bank" aria-hidden="true"></i><span data-i18n="nav_about">Про ліцей</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
+            <a href="education.html"><i class="fi fi-rr-book-open-cover" aria-hidden="true"></i><span data-i18n="nav_education">Освітній процес</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
+            <a href="projects.html"><i class="fi fi-rr-bulb" aria-hidden="true"></i><span data-i18n="nav_projects">Проєктна діяльність</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
+            <a href="students.html"><i class="fi fi-rr-graduation-cap" aria-hidden="true"></i><span data-i18n="nav_students">Учням</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
+            <a href="admissions.html" class="is-active" aria-current="page"><i class="fi fi-rr-users-alt" aria-hidden="true"></i><span data-i18n="nav_admissions">Батькам</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
+            <a href="../index.html#news"><i class="fi fi-rr-newspaper" aria-hidden="true"></i><span data-i18n="nav_news">Новини</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
+            <a href="public-info.html"><i class="fi fi-rr-document" aria-hidden="true"></i><span data-i18n="nav_public_info">Публічна інформація</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
+            <a href="contacts.html"><i class="fi fi-rr-comment-alt" aria-hidden="true"></i><span data-i18n="nav_contacts">Контакти</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
         </nav>
         <div class="side__foot">
             <p class="side__quote" data-i18n="sidebar_quote">Освіта — це свобода вибору і можливість змінити світ.</p>
             <div class="side__soc">
-                <a href="https://www.facebook.com/profile.php?id=61566362163102" target="_blank" rel="noopener" aria-label="Facebook"><i class="fi fi-brands-facebook"></i></a>
-                <a href="https://www.youtube.com/@poltavaschool38" target="_blank" rel="noopener" aria-label="YouTube"><i class="fi fi-brands-youtube"></i></a>
-                <a href="mailto:poltava.school38@gmail.com" aria-label="Email"><i class="fi fi-rr-envelope"></i></a>
+                <a href="https://www.facebook.com/profile.php?id=61566362163102" target="_blank" rel="noopener" aria-label="Facebook"><i class="fi fi-brands-facebook" aria-hidden="true"></i></a>
+                <a href="https://www.youtube.com/@poltavaschool38" target="_blank" rel="noopener" aria-label="YouTube"><i class="fi fi-brands-youtube" aria-hidden="true"></i></a>
+                <a href="mailto:poltava.school38@gmail.com" aria-label="Email"><i class="fi fi-rr-envelope" aria-hidden="true"></i></a>
             </div>
         </div>
     </aside>
     <div class="scrim" id="scrim" hidden></div>
 
     <!-- MAIN CONTENT -->
-    <main class="portal-main">
+    <main class="portal-main" id="main-content" tabindex="-1">
 
         <header class="portal-topbar">
             <button class="topbar-menu-toggle" id="menuToggle" aria-label="Відкрити меню" aria-expanded="false" aria-controls="side">
-                <i class="fi fi-rr-menu-burger"></i>
+                <i class="fi fi-rr-menu-burger" aria-hidden="true"></i>
             </button>
             <div class="topbar-search">
-                <i class="fi fi-rr-search"></i>
+                <i class="fi fi-rr-search" aria-hidden="true"></i>
                 <input type="search" placeholder="Пошук..." aria-label="Пошук по сайту" data-i18n-placeholder="search_placeholder">
             </div>
             <div class="topbar-lang">
-                <a href="#" class="active" data-lang-switch="uk" aria-label="Українська версія">UA</a>
+                <a href="#" class="active" data-lang-switch="uk" title="Українська версія">UA</a>
                 <span style="color: #cbd5e1;">|</span>
-                <a href="#" data-lang-switch="en" aria-label="English version">EN</a>
+                <a href="#" data-lang-switch="en" title="English version">EN</a>
             </div>
-            <button type="button" class="top__a11y-btn" id="a11yBtn" aria-pressed="false" title="Версія для людей з порушенням зору" aria-label="Збільшити шрифт і контраст" data-i18n-title="a11y_title" data-i18n-aria="a11y_aria"><i class="fi fi-rr-eye"></i></button>
+            <button type="button" class="top__a11y-btn" id="a11yBtn" aria-pressed="false" title="Версія для людей з порушенням зору" aria-label="Збільшити шрифт і контраст" data-i18n-title="a11y_title" data-i18n-aria="a11y_aria"><i class="fi fi-rr-eye" aria-hidden="true"></i></button>
         </header>
 
         <section class="portal-subpage-header">
-            <nav class="portal-breadcrumbs">
+            <nav class="portal-breadcrumbs" aria-label="Навігаційний шлях">
                 <a href="../index.html" data-i18n="nav_home">Головна</a>
-                <span>/</span>
-                <span data-i18n="nav_admissions_full">Вступ та батькам</span>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page" data-i18n="nav_admissions_full">Вступ та батькам</span>
             </nav>
             <h1 class="subpage-title" data-i18n="admissions_title">Вступ та інформація для батьків</h1>
             <p class="subpage-desc" data-i18n="admissions_desc">
@@ -295,8 +296,8 @@
                             Комунальний заклад «Полтавський ліцей №38 імені Івана Павловського Полтавської міської ради» здійснює набір випускників 9-х класів до 10-х академічних профільних класів, а також зарахування учнів за переведенням за наявності вільних місць. Освітній процес поєднує поглиблене вивчення профільних предметів, дослідницьку роботу в МАН та підготовку до НМТ.
                         </p>
                         <div class="adm-intro__actions">
-                            <a href="#tenth-grade" class="adm-btn"><i class="fi fi-rr-diploma"></i> <span data-i18n="admit_promo_btn10">Профілі 10-х класів</span></a>
-                            <a href="contacts.html" class="adm-btn adm-btn--ghost"><i class="fi fi-rr-phone-call"></i> <span>Консультація приймальні</span></a>
+                            <a href="#tenth-grade" class="adm-btn"><i class="fi fi-rr-diploma" aria-hidden="true"></i> <span data-i18n="admit_promo_btn10">Профілі 10-х класів</span></a>
+                            <a href="contacts.html" class="adm-btn adm-btn--ghost"><i class="fi fi-rr-phone-call" aria-hidden="true"></i> <span>Консультація приймальні</span></a>
                         </div>
                     </div>
                     <div class="adm-intro__media">
@@ -308,19 +309,19 @@
             <!-- Admission to Grade 10 Profiles -->
             <section class="portal-section-card" id="tenth-grade">
                 <div class="card-heading-group">
-                    <h2 class="card-main-title"><i class="fi fi-rr-diploma"></i> <span data-i18n="admit_g10_title">Профільні напрями старшої школи (10–11 класи)</span></h2>
+                    <h2 class="card-main-title"><i class="fi fi-rr-diploma" aria-hidden="true"></i> <span data-i18n="admit_g10_title">Профільні напрями старшої школи (10–11 класи)</span></h2>
                 </div>
                 <div class="adm-grid-3">
                     <div class="adm-profile-card">
-                        <h3><i class="fi fi-rr-calculator"></i> <span data-i18n="admit_g10_math_title">Математичний профіль</span></h3>
+                        <h3><i class="fi fi-rr-calculator" aria-hidden="true"></i> <span data-i18n="admit_g10_math_title">Математичний профіль</span></h3>
                         <p data-i18n="admit_g10_math_desc">Поглиблене вивчення алгебри, геометрії, інформатики, програмування та практичних STEM-проєктів на базі DLC.</p>
                     </div>
                     <div class="adm-profile-card">
-                        <h3><i class="fi fi-rr-book-alt"></i> <span data-i18n="admit_g10_phil_title">Філологічний профіль</span></h3>
+                        <h3><i class="fi fi-rr-book-alt" aria-hidden="true"></i> <span data-i18n="admit_g10_phil_title">Філологічний профіль</span></h3>
                         <p data-i18n="admit_g10_phil_desc">Поглиблене вивчення української мови, літератури та англійської мови, академічне письмо й міжнародні проєкти.</p>
                     </div>
                     <div class="adm-profile-card">
-                        <h3><i class="fi fi-rr-bank"></i> <span data-i18n="admit_g10_sci_title">Історичний профіль</span></h3>
+                        <h3><i class="fi fi-rr-bank" aria-hidden="true"></i> <span data-i18n="admit_g10_sci_title">Історичний профіль</span></h3>
                         <p data-i18n="admit_g10_sci_desc">Поглиблене вивчення історії України, всесвітньої історії, громадянської освіти й правознавства, дослідницька робота в МАН та підготовка до НМТ.</p>
                     </div>
                 </div>
@@ -329,12 +330,12 @@
             <!-- Documents & Enrollment Procedure for Grade 10 / Transfer -->
             <section class="portal-section-card" id="documents">
                 <div class="card-heading-group">
-                    <h2 class="card-main-title"><i class="fi fi-rr-folder-open"></i> Порядок зарахування та перелік документів</h2>
+                    <h2 class="card-main-title"><i class="fi fi-rr-folder-open" aria-hidden="true"></i> Порядок зарахування та перелік документів</h2>
                 </div>
 
                 <div class="adm-grid-2">
                     <div class="adm-card">
-                        <h3><i class="fi fi-rr-file-check"></i> Документи для вступу до 10-го класу</h3>
+                        <h3><i class="fi fi-rr-file-check" aria-hidden="true"></i> Документи для вступу до 10-го класу</h3>
                         <ul>
                             <li>Заява одного з батьків (законних представників) або вступника (за умови досягнення повноліття) про зарахування на обраний профіль;</li>
                             <li>Свідоцтво про здобуття базової середньої освіти (після закінчення 9-го класу) та додаток до нього;</li>
@@ -344,7 +345,7 @@
                     </div>
 
                     <div class="adm-card">
-                        <h3><i class="fi fi-rr-refresh"></i> Переведення учнів та консультації</h3>
+                        <h3><i class="fi fi-rr-refresh" aria-hidden="true"></i> Переведення учнів та консультації</h3>
                         <ul>
                             <li>Зарахування учнів за переведенням з інших закладів освіти здійснюється упродовж року за наявності вільних місць у відповідних паралелях;</li>
                             <li>Для переведення подаються заява батьків, особова справа здобувача освіти та медична довідка;</li>
@@ -356,7 +357,7 @@
 
                 <div class="adm-docs-2">
                     <a href="https://drive.google.com/file/d/1gVOiwRNhdzq9VMVZH5KWN_WIGmvUu2co/view?usp=sharing" target="_blank" rel="noopener" class="doc-download-card">
-                        <div class="doc-icon-box"><i class="fi fi-rr-marker"></i></div>
+                        <div class="doc-icon-box"><i class="fi fi-rr-marker" aria-hidden="true"></i></div>
                         <div>
                             <div class="doc-info-title">Територія обслуговування ліцею</div>
                             <div class="doc-info-meta">Офіційний перелік закріплених адрес обслуговування (Google Drive)</div>
@@ -364,7 +365,7 @@
                     </a>
 
                     <a href="https://drive.google.com/file/d/1ETd0Nt_iHvCq8ouPOzJ6FCdwwDEF3YLf/view?usp=sharing" target="_blank" rel="noopener" class="doc-download-card">
-                        <div class="doc-icon-box"><i class="fi fi-rr-shield-check"></i></div>
+                        <div class="doc-icon-box"><i class="fi fi-rr-shield-check" aria-hidden="true"></i></div>
                         <div>
                             <div class="doc-info-title">Правила доступу і перебування</div>
                             <div class="doc-info-meta">Порядок перебування учасників освітнього процесу та відвідувачів</div>
@@ -376,17 +377,17 @@
             <!-- Safety, Shelters & Energy -->
             <section class="portal-section-card" id="safety">
                 <div class="card-heading-group">
-                    <h2 class="card-main-title"><i class="fi fi-rr-shield-check"></i> <span data-i18n="admit_safe_title">Безпека: укриття та електропостачання</span></h2>
+                    <h2 class="card-main-title"><i class="fi fi-rr-shield-check" aria-hidden="true"></i> <span data-i18n="admit_safe_title">Безпека: укриття та електропостачання</span></h2>
                 </div>
                 <div class="adm-grid-2">
                     <div class="adm-card adm-card--white">
-                        <h3><i class="fi fi-rr-door-closed"></i> <span data-i18n="admit_safe_c1_title">Облаштоване укриття</span></h3>
+                        <h3><i class="fi fi-rr-door-closed" aria-hidden="true"></i> <span data-i18n="admit_safe_c1_title">Облаштоване укриття</span></h3>
                         <p data-i18n="admit_safe_c1_desc">
                             Ліцей має сертифіковане укриття з оновленою системою вентиляції, двома евакуаційними виходами, санвузлами, запасом питної води, місцями для сидіння та медикаментами.
                         </p>
                     </div>
                     <div class="adm-card adm-card--white">
-                        <h3><i class="fi fi-rr-bolt"></i> <span data-i18n="admit_safe_c2_title">Аварійне живлення</span></h3>
+                        <h3><i class="fi fi-rr-bolt" aria-hidden="true"></i> <span data-i18n="admit_safe_c2_title">Аварійне живлення</span></h3>
                         <p data-i18n="admit_safe_c2_desc">
                             Заклад забезпечено портативними зарядними станціями та автономними світильниками для стабільного освітлення коридорів, навчальних зон, санвузлів та укриття.
                         </p>
@@ -398,7 +399,7 @@
 
         <footer class="skyline-footer">
             <div class="skyline-motto" data-i18n="footer_motto">Ліцей №38 — разом до успіху!</div>
-            <img src="../images/poltava_skyline.svg" alt="Панорама Полтави" class="skyline-svg">
+            <img src="../images/poltava_skyline.svg" alt="" class="skyline-svg">
         </footer>
 
     </main>

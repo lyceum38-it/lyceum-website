@@ -233,6 +233,7 @@
     <script>try{if(localStorage.getItem('l38-a11y')==='1')document.documentElement.classList.add('a11y');if(localStorage.getItem('l38-lang')==='en')document.documentElement.lang='en';}catch(e){}</script>
 </head>
 <body>
+<a class="skip-link" href="#main-content" data-i18n="skip_to_content">Перейти до змісту</a>
 
 <div class="portal-layout">
 
@@ -244,52 +245,52 @@
             <span data-i18n="brand_sub">імені Івана Павловського</span>
             <small data-i18n="brand_city">м. Полтава</small>
         </a>
-        <nav class="side__nav">
-            <a href="../index.html"><i class="fi fi-rr-home"></i><span data-i18n="nav_home">Головна</span></a>
-            <a href="about.html"><i class="fi fi-rr-bank"></i><span data-i18n="nav_about">Про ліцей</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-            <a href="education.html"><i class="fi fi-rr-book-open-cover"></i><span data-i18n="nav_education">Освітній процес</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-            <a href="projects.html" class="is-active" aria-current="page"><i class="fi fi-rr-bulb"></i><span data-i18n="nav_projects">Проєктна діяльність</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-            <a href="students.html"><i class="fi fi-rr-graduation-cap"></i><span data-i18n="nav_students">Учням</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-            <a href="admissions.html"><i class="fi fi-rr-users-alt"></i><span data-i18n="nav_admissions">Батькам</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-            <a href="../index.html#news"><i class="fi fi-rr-newspaper"></i><span data-i18n="nav_news">Новини</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-            <a href="public-info.html"><i class="fi fi-rr-document"></i><span data-i18n="nav_public_info">Публічна інформація</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-            <a href="contacts.html"><i class="fi fi-rr-comment-alt"></i><span data-i18n="nav_contacts">Контакти</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+        <nav class="side__nav" aria-label="Основна навігація">
+            <a href="../index.html"><i class="fi fi-rr-home" aria-hidden="true"></i><span data-i18n="nav_home">Головна</span></a>
+            <a href="about.html"><i class="fi fi-rr-bank" aria-hidden="true"></i><span data-i18n="nav_about">Про ліцей</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
+            <a href="education.html"><i class="fi fi-rr-book-open-cover" aria-hidden="true"></i><span data-i18n="nav_education">Освітній процес</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
+            <a href="projects.html" class="is-active" aria-current="page"><i class="fi fi-rr-bulb" aria-hidden="true"></i><span data-i18n="nav_projects">Проєктна діяльність</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
+            <a href="students.html"><i class="fi fi-rr-graduation-cap" aria-hidden="true"></i><span data-i18n="nav_students">Учням</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
+            <a href="admissions.html"><i class="fi fi-rr-users-alt" aria-hidden="true"></i><span data-i18n="nav_admissions">Батькам</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
+            <a href="../index.html#news"><i class="fi fi-rr-newspaper" aria-hidden="true"></i><span data-i18n="nav_news">Новини</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
+            <a href="public-info.html"><i class="fi fi-rr-document" aria-hidden="true"></i><span data-i18n="nav_public_info">Публічна інформація</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
+            <a href="contacts.html"><i class="fi fi-rr-comment-alt" aria-hidden="true"></i><span data-i18n="nav_contacts">Контакти</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
         </nav>
         <div class="side__foot">
             <p class="side__quote" data-i18n="sidebar_quote">Освіта — це свобода вибору і можливість змінити світ.</p>
             <div class="side__soc">
-                <a href="https://www.facebook.com/profile.php?id=61566362163102" target="_blank" rel="noopener" aria-label="Facebook"><i class="fi fi-brands-facebook"></i></a>
-                <a href="https://www.youtube.com/@poltavaschool38" target="_blank" rel="noopener" aria-label="YouTube"><i class="fi fi-brands-youtube"></i></a>
-                <a href="mailto:poltava.school38@gmail.com" aria-label="Email"><i class="fi fi-rr-envelope"></i></a>
+                <a href="https://www.facebook.com/profile.php?id=61566362163102" target="_blank" rel="noopener" aria-label="Facebook"><i class="fi fi-brands-facebook" aria-hidden="true"></i></a>
+                <a href="https://www.youtube.com/@poltavaschool38" target="_blank" rel="noopener" aria-label="YouTube"><i class="fi fi-brands-youtube" aria-hidden="true"></i></a>
+                <a href="mailto:poltava.school38@gmail.com" aria-label="Email"><i class="fi fi-rr-envelope" aria-hidden="true"></i></a>
             </div>
         </div>
     </aside>
     <div class="scrim" id="scrim" hidden></div>
 
     <!-- MAIN CONTENT -->
-    <main class="portal-main">
+    <main class="portal-main" id="main-content" tabindex="-1">
 
         <header class="portal-topbar">
             <button class="topbar-menu-toggle" id="menuToggle" aria-label="Відкрити меню" aria-expanded="false" aria-controls="side">
-                <i class="fi fi-rr-menu-burger"></i>
+                <i class="fi fi-rr-menu-burger" aria-hidden="true"></i>
             </button>
             <div class="topbar-search">
-                <i class="fi fi-rr-search"></i>
+                <i class="fi fi-rr-search" aria-hidden="true"></i>
                 <input type="search" placeholder="Пошук..." aria-label="Пошук по сайту" data-i18n-placeholder="search_placeholder">
             </div>
             <div class="topbar-lang">
-                <a href="#" class="active" data-lang-switch="uk" aria-label="Українська версія">UA</a>
+                <a href="#" class="active" data-lang-switch="uk" title="Українська версія">UA</a>
                 <span style="color: #cbd5e1;">|</span>
-                <a href="#" data-lang-switch="en" aria-label="English version">EN</a>
+                <a href="#" data-lang-switch="en" title="English version">EN</a>
             </div>
-            <button type="button" class="top__a11y-btn" id="a11yBtn" aria-pressed="false" title="Версія для людей з порушенням зору" aria-label="Збільшити шрифт і контраст" data-i18n-title="a11y_title" data-i18n-aria="a11y_aria"><i class="fi fi-rr-eye"></i></button>
+            <button type="button" class="top__a11y-btn" id="a11yBtn" aria-pressed="false" title="Версія для людей з порушенням зору" aria-label="Збільшити шрифт і контраст" data-i18n-title="a11y_title" data-i18n-aria="a11y_aria"><i class="fi fi-rr-eye" aria-hidden="true"></i></button>
         </header>
 
         <section class="portal-subpage-header">
-            <nav class="portal-breadcrumbs">
+            <nav class="portal-breadcrumbs" aria-label="Навігаційний шлях">
                 <a href="../index.html" data-i18n="nav_home">Головна</a>
-                <span>/</span>
-                <span data-i18n="nav_projects">Проєктна діяльність</span>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page" data-i18n="nav_projects">Проєктна діяльність</span>
             </nav>
             <h1 class="subpage-title" data-i18n="projects_title">Проєктна та дослідницька діяльність</h1>
             <p class="subpage-desc" data-i18n="projects_desc">
@@ -308,8 +309,8 @@
                             У Ліцеї №38 імені Івана Павловського проєктне навчання об’єднує знання з профільних дисциплін із практичною роботою в команді. Учні 5–11 класів готують власні дослідження під керівництвом викладачів кафедр, презентують інженерні й ІТ-рішення на базі центру DLC та захищають наукові праці у всеукраїнських конкурсах.
                         </p>
                         <div class="prj-actions">
-                            <a href="#directions" class="prj-btn"><i class="fi fi-rr-apps"></i> Напрями проєктів</a>
-                            <a href="https://t.me/dlc_poltava" target="_blank" rel="noopener" class="prj-btn prj-btn--ghost"><i class="fi fi-brands-telegram"></i> Спільнота DLC</a>
+                            <a href="#directions" class="prj-btn"><i class="fi fi-rr-apps" aria-hidden="true"></i> Напрями проєктів</a>
+                            <a href="https://t.me/dlc_poltava" target="_blank" rel="noopener" class="prj-btn prj-btn--ghost"><i class="fi fi-brands-telegram" aria-hidden="true"></i> Спільнота DLC</a>
                         </div>
                     </div>
                     <div class="prj-hero__media">
@@ -321,13 +322,13 @@
             <!-- 2. Main Directions of Project Work -->
             <section class="portal-section-card" id="directions">
                 <div class="card-heading-group">
-                    <h2 class="card-main-title"><i class="fi fi-rr-apps"></i> Пріоритетні напрями проєктної діяльності ліцею</h2>
+                    <h2 class="card-main-title"><i class="fi fi-rr-apps" aria-hidden="true"></i> Пріоритетні напрями проєктної діяльності ліцею</h2>
                 </div>
 
                 <div class="prj-directions">
                     <div class="prj-dir">
                         <div class="prj-dir__head">
-                            <h3><i class="fi fi-rr-microchip"></i> STEM, ІТ та робототехніка</h3>
+                            <h3><i class="fi fi-rr-microchip" aria-hidden="true"></i> STEM, ІТ та робототехніка</h3>
                             <span class="prj-dir__tag">Математичний профіль</span>
                         </div>
                         <p>Прикладні технологічні розробки учнів на перетині математики, інформатики, фізики та конструювання:</p>
@@ -340,7 +341,7 @@
 
                     <div class="prj-dir">
                         <div class="prj-dir__head">
-                            <h3><i class="fi fi-rr-flask"></i> Науково-дослідницькі проєкти МАН</h3>
+                            <h3><i class="fi fi-rr-flask" aria-hidden="true"></i> Науково-дослідницькі проєкти МАН</h3>
                             <span class="prj-dir__tag">Історичний профіль</span>
                         </div>
                         <p>Індивідуальні й групові академічні дослідження учнів 8–11 класів у відділеннях Малої академії наук України:</p>
@@ -353,7 +354,7 @@
 
                     <div class="prj-dir">
                         <div class="prj-dir__head">
-                            <h3><i class="fi fi-rr-globe"></i> Мовно-комунікаційні та міжнародні ініціативи</h3>
+                            <h3><i class="fi fi-rr-globe" aria-hidden="true"></i> Мовно-комунікаційні та міжнародні ініціативи</h3>
                             <span class="prj-dir__tag">Філологічний профіль</span>
                         </div>
                         <p>Проєкти з розвитку міжкультурного діалогу, медіаграмотності й сучасної української та європейської культури:</p>
@@ -366,7 +367,7 @@
 
                     <div class="prj-dir">
                         <div class="prj-dir__head">
-                            <h3><i class="fi fi-rr-heart"></i> Соціальні, екологічні та волонтерські проєкти</h3>
+                            <h3><i class="fi fi-rr-heart" aria-hidden="true"></i> Соціальні, екологічні та волонтерські проєкти</h3>
                             <span class="prj-dir__tag">Учнівське самоврядування</span>
                         </div>
                         <p>Громадянські ініціативи ліцеїстів, спрямовані на підтримку громади Полтави та захисників України:</p>
@@ -382,7 +383,7 @@
             <!-- 3. How Profile Project Work Is Organized -->
             <section class="portal-section-card" id="stages">
                 <div class="card-heading-group">
-                    <h2 class="card-main-title"><i class="fi fi-rr-route"></i> Етапи роботи над учнівським проєктом у ліцеї</h2>
+                    <h2 class="card-main-title"><i class="fi fi-rr-route" aria-hidden="true"></i> Етапи роботи над учнівським проєктом у ліцеї</h2>
                 </div>
                 <div class="prj-steps">
                     <div class="prj-step">
@@ -411,7 +412,7 @@
             <!-- 4. DLC Digital Learning Center as Project Hub -->
             <section class="portal-section-card" id="dlc-hub">
                 <div class="card-heading-group">
-                    <h2 class="card-main-title"><i class="fi fi-rr-laptop"></i> DLC — Цифровий освітній центр як простір проєктів</h2>
+                    <h2 class="card-main-title"><i class="fi fi-rr-laptop" aria-hidden="true"></i> DLC — Цифровий освітній центр як простір проєктів</h2>
                 </div>
                 <div class="prj-dlc-split">
                     <img src="../images/projects_dlc_space.jpg" alt="Обладнання цифрового освітнього центру DLC у Ліцеї №38" loading="lazy">
@@ -443,32 +444,32 @@
             <!-- 5. Partner Platforms & Official Links -->
             <section class="portal-section-card" id="partners">
                 <div class="card-heading-group">
-                    <h2 class="card-main-title"><i class="fi fi-rr-link-alt"></i> Партнерські освітні платформи та матеріали</h2>
+                    <h2 class="card-main-title"><i class="fi fi-rr-link-alt" aria-hidden="true"></i> Партнерські освітні платформи та матеріали</h2>
                 </div>
                 <div class="docs-grid">
                     <a href="https://man.gov.ua/" target="_blank" rel="noopener" class="doc-download-card">
-                        <div class="doc-icon-box"><i class="fi fi-rr-diploma"></i></div>
+                        <div class="doc-icon-box"><i class="fi fi-rr-diploma" aria-hidden="true"></i></div>
                         <div>
                             <div class="doc-info-title">Мала академія наук України (МАН)</div>
                             <div class="doc-info-meta">Вимоги до науково-дослідницьких робіт, секції та всеукраїнські конкурси</div>
                         </div>
                     </a>
                     <a href="https://steamcentre.github.io/index.html" target="_blank" rel="noopener" class="doc-download-card">
-                        <div class="doc-icon-box"><i class="fi fi-rr-microchip"></i></div>
+                        <div class="doc-icon-box"><i class="fi fi-rr-microchip" aria-hidden="true"></i></div>
                         <div>
                             <div class="doc-info-title">STEAM-центр</div>
                             <div class="doc-info-meta">Освітні ресурси, міжпредметні проєкти та інженерні ініціативи</div>
                         </div>
                     </a>
                     <a href="https://t.me/dlc_poltava" target="_blank" rel="noopener" class="doc-download-card">
-                        <div class="doc-icon-box"><i class="fi fi-brands-telegram"></i></div>
+                        <div class="doc-icon-box"><i class="fi fi-brands-telegram" aria-hidden="true"></i></div>
                         <div>
                             <div class="doc-info-title">Telegram-канал DLC Ліцею №38</div>
                             <div class="doc-info-meta">Анонси проєктних занять, клубів та подій цифрового освітнього центру</div>
                         </div>
                     </a>
                     <a href="https://www.poltavaman.com.ua/konkursy/olimpiads/zavdanya" target="_blank" rel="noopener noreferrer" class="doc-download-card">
-                        <div class="doc-icon-box"><i class="fi fi-rr-folder-open"></i></div>
+                        <div class="doc-icon-box"><i class="fi fi-rr-folder-open" aria-hidden="true"></i></div>
                         <div>
                             <div class="doc-info-title">Матеріали конкурсів, олімпіад та академічної доброчесності</div>
                             <div class="doc-info-meta">Завдання та матеріали олімпіад (Полтавська МАН)</div>
@@ -481,7 +482,7 @@
 
         <footer class="skyline-footer">
             <div class="skyline-motto" data-i18n="footer_motto">Ліцей №38 — разом до успіху!</div>
-            <img src="../images/poltava_skyline.svg" alt="Панорама Полтави" class="skyline-svg">
+            <img src="../images/poltava_skyline.svg" alt="" class="skyline-svg">
         </footer>
 
     </main>

@@ -13,7 +13,7 @@
   };
   btn.addEventListener('click', () => setMenu(!side.classList.contains('is-open')));
   scrim.addEventListener('click', () => setMenu(false));
-  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && side.classList.contains('is-open')) { setMenu(false); btn.focus(); } });
   side.addEventListener('click', e => { if (e.target.closest('a') && innerWidth <= 1060) setMenu(false); });
 
   /* Accessibility toggle */
@@ -24,6 +24,7 @@
     a11yBtn.addEventListener('click', () => {
       const active = document.documentElement.classList.toggle('a11y');
       a11yBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      window.dispatchEvent(new CustomEvent('a11ychange', { detail: { active } }));
       try {
         localStorage.setItem('l38-a11y', active ? '1' : '0');
       } catch (e) {}

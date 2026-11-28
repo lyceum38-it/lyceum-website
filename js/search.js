@@ -1005,7 +1005,7 @@
         margin-top: 2px;
         font-size: 12px;
         line-height: 1.35;
-        color: #6b7a93;
+        color: #475569;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -1055,7 +1055,7 @@
         font-family: var(--f-head, "e-Ukraine Head", system-ui, sans-serif);
         font-size: 13.5px;
         font-weight: 700;
-        color: #6b7a93;
+        color: #475569;
       }
 
       .l38-search-pulse {

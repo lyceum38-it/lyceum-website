@@ -499,26 +499,27 @@
     }
   };
 
+  const isA11y = () => document.documentElement.classList.contains('a11y');
+
+  const clearCanvases = () => {
+    ctx.clearRect(0, 0, width, height);
+    if (beeCtx) beeCtx.clearRect(0, 0, beeWidth, beeHeight);
+  };
+
   const onVisibility = () => {
-    if (document.hidden || reducedMotionQuery.matches) {
+    if (document.hidden || reducedMotionQuery.matches || isA11y()) {
       stopLoop();
+      if (reducedMotionQuery.matches || isA11y()) clearCanvases();
     } else if (!rafId) {
       rafId = requestAnimationFrame(draw);
     }
   };
 
-  reducedMotionQuery.addEventListener('change', e => {
-    if (e.matches) {
-      stopLoop();
-      ctx.clearRect(0, 0, width, height);
-      if (beeCtx) beeCtx.clearRect(0, 0, beeWidth, beeHeight);
-    } else {
-      onVisibility();
-    }
-  });
+  reducedMotionQuery.addEventListener('change', onVisibility);
+  window.addEventListener('a11ychange', onVisibility);
 
   resize();
   window.addEventListener('resize', resize, { passive: true });
   document.addEventListener('visibilitychange', onVisibility);
-  rafId = requestAnimationFrame(draw);
+  if (!isA11y()) rafId = requestAnimationFrame(draw);
 })();

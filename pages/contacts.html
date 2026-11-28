@@ -170,7 +170,7 @@
             padding: 10px 14px;
             border-radius: 8px;
             clip-path: none;
-            border: 1px solid #94a3b8;
+            border: 1px solid #64748b;
             font-size: 0.88rem;
             font-family: inherit;
             background: #ffffff;
@@ -207,6 +207,21 @@
         }
         .cnt-submit:hover {
             background: var(--primary-blue-dark);
+        }
+        .cnt-req-note {
+            font-size: 0.8rem;
+            color: #475569;
+            margin: -12px 0 14px;
+        }
+        .cnt-form-status {
+            margin-top: 12px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            background: #ecfdf5;
+            border: 1px solid #10b981;
+            color: #065f46;
+            font-size: 0.86rem;
+            font-weight: 600;
         }
         .cnt-map-section {
             padding-top: 28px;
@@ -273,6 +288,7 @@
     </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content" data-i18n="skip_to_content">Перейти до змісту</a>
 
 <div class="portal-layout">
 
@@ -284,52 +300,52 @@
             <span data-i18n="brand_sub">імені Івана Павловського</span>
             <small data-i18n="brand_city">м. Полтава</small>
         </a>
-        <nav class="side__nav">
-            <a href="../index.html"><i class="fi fi-rr-home"></i><span data-i18n="nav_home">Головна</span></a>
-            <a href="about.html"><i class="fi fi-rr-bank"></i><span data-i18n="nav_about">Про ліцей</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-            <a href="education.html"><i class="fi fi-rr-book-open-cover"></i><span data-i18n="nav_education">Освітній процес</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-            <a href="projects.html"><i class="fi fi-rr-bulb"></i><span data-i18n="nav_projects">Проєктна діяльність</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-            <a href="students.html"><i class="fi fi-rr-graduation-cap"></i><span data-i18n="nav_students">Учням</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-            <a href="admissions.html"><i class="fi fi-rr-users-alt"></i><span data-i18n="nav_admissions">Батькам</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-            <a href="../index.html#news"><i class="fi fi-rr-newspaper"></i><span data-i18n="nav_news">Новини</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-            <a href="public-info.html"><i class="fi fi-rr-document"></i><span data-i18n="nav_public_info">Публічна інформація</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-            <a href="contacts.html" class="is-active" aria-current="page"><i class="fi fi-rr-comment-alt"></i><span data-i18n="nav_contacts">Контакти</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+        <nav class="side__nav" aria-label="Основна навігація">
+            <a href="../index.html"><i class="fi fi-rr-home" aria-hidden="true"></i><span data-i18n="nav_home">Головна</span></a>
+            <a href="about.html"><i class="fi fi-rr-bank" aria-hidden="true"></i><span data-i18n="nav_about">Про ліцей</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
+            <a href="education.html"><i class="fi fi-rr-book-open-cover" aria-hidden="true"></i><span data-i18n="nav_education">Освітній процес</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
+            <a href="projects.html"><i class="fi fi-rr-bulb" aria-hidden="true"></i><span data-i18n="nav_projects">Проєктна діяльність</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
+            <a href="students.html"><i class="fi fi-rr-graduation-cap" aria-hidden="true"></i><span data-i18n="nav_students">Учням</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
+            <a href="admissions.html"><i class="fi fi-rr-users-alt" aria-hidden="true"></i><span data-i18n="nav_admissions">Батькам</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
+            <a href="../index.html#news"><i class="fi fi-rr-newspaper" aria-hidden="true"></i><span data-i18n="nav_news">Новини</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
+            <a href="public-info.html"><i class="fi fi-rr-document" aria-hidden="true"></i><span data-i18n="nav_public_info">Публічна інформація</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
+            <a href="contacts.html" class="is-active" aria-current="page"><i class="fi fi-rr-comment-alt" aria-hidden="true"></i><span data-i18n="nav_contacts">Контакти</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
         </nav>
         <div class="side__foot">
             <p class="side__quote" data-i18n="sidebar_quote">Освіта — це свобода вибору і можливість змінити світ.</p>
             <div class="side__soc">
-                <a href="https://www.facebook.com/profile.php?id=61566362163102" target="_blank" rel="noopener" aria-label="Facebook"><i class="fi fi-brands-facebook"></i></a>
-                <a href="https://www.youtube.com/@poltavaschool38" target="_blank" rel="noopener" aria-label="YouTube"><i class="fi fi-brands-youtube"></i></a>
-                <a href="mailto:poltava.school38@gmail.com" aria-label="Email"><i class="fi fi-rr-envelope"></i></a>
+                <a href="https://www.facebook.com/profile.php?id=61566362163102" target="_blank" rel="noopener" aria-label="Facebook"><i class="fi fi-brands-facebook" aria-hidden="true"></i></a>
+                <a href="https://www.youtube.com/@poltavaschool38" target="_blank" rel="noopener" aria-label="YouTube"><i class="fi fi-brands-youtube" aria-hidden="true"></i></a>
+                <a href="mailto:poltava.school38@gmail.com" aria-label="Email"><i class="fi fi-rr-envelope" aria-hidden="true"></i></a>
             </div>
         </div>
     </aside>
     <div class="scrim" id="scrim" hidden></div>
 
     <!-- MAIN CONTENT -->
-    <main class="portal-main">
+    <main class="portal-main" id="main-content" tabindex="-1">
 
         <header class="portal-topbar">
             <button class="topbar-menu-toggle" id="menuToggle" aria-label="Відкрити меню" aria-expanded="false" aria-controls="side">
-                <i class="fi fi-rr-menu-burger"></i>
+                <i class="fi fi-rr-menu-burger" aria-hidden="true"></i>
             </button>
             <div class="topbar-search">
-                <i class="fi fi-rr-search"></i>
+                <i class="fi fi-rr-search" aria-hidden="true"></i>
                 <input type="search" placeholder="Пошук..." aria-label="Пошук по сайту" data-i18n-placeholder="search_placeholder">
             </div>
             <div class="topbar-lang">
-                <a href="#" class="active" data-lang-switch="uk" aria-label="Українська версія">UA</a>
+                <a href="#" class="active" data-lang-switch="uk" title="Українська версія">UA</a>
                 <span style="color: #cbd5e1;">|</span>
-                <a href="#" data-lang-switch="en" aria-label="English version">EN</a>
+                <a href="#" data-lang-switch="en" title="English version">EN</a>
             </div>
-            <button type="button" class="top__a11y-btn" id="a11yBtn" aria-pressed="false" title="Версія для людей з порушенням зору" aria-label="Збільшити шрифт і контраст" data-i18n-title="a11y_title" data-i18n-aria="a11y_aria"><i class="fi fi-rr-eye"></i></button>
+            <button type="button" class="top__a11y-btn" id="a11yBtn" aria-pressed="false" title="Версія для людей з порушенням зору" aria-label="Збільшити шрифт і контраст" data-i18n-title="a11y_title" data-i18n-aria="a11y_aria"><i class="fi fi-rr-eye" aria-hidden="true"></i></button>
         </header>
 
         <section class="portal-subpage-header">
-            <nav class="portal-breadcrumbs">
+            <nav class="portal-breadcrumbs" aria-label="Навігаційний шлях">
                 <a href="../index.html">Головна</a>
-                <span>/</span>
-                <span>Контакти</span>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Контакти</span>
             </nav>
             <h1 class="subpage-title">Контактна інформація</h1>
         </section>
@@ -339,7 +355,7 @@
             <!-- Primary Contact Cards -->
             <div class="cnt-cards-3">
                 <div class="cnt-card">
-                    <div class="cnt-card__icon"><i class="fi fi-rr-marker"></i></div>
+                    <div class="cnt-card__icon"><i class="fi fi-rr-marker" aria-hidden="true"></i></div>
                     <div>
                         <h3>Адреса ліцею</h3>
                         <p>
@@ -351,7 +367,7 @@
                 </div>
 
                 <div class="cnt-card">
-                    <div class="cnt-card__icon"><i class="fi fi-rr-phone-call"></i></div>
+                    <div class="cnt-card__icon"><i class="fi fi-rr-phone-call" aria-hidden="true"></i></div>
                     <div>
                         <h3>Телефони</h3>
                         <p>
@@ -363,15 +379,15 @@
                 </div>
 
                 <div class="cnt-card">
-                    <div class="cnt-card__icon"><i class="fi fi-rr-envelope"></i></div>
+                    <div class="cnt-card__icon"><i class="fi fi-rr-envelope" aria-hidden="true"></i></div>
                     <div>
                         <h3>Електронна пошта та соцмережі</h3>
                         <p>
                             <a href="mailto:poltava.school38@gmail.com">poltava.school38@gmail.com</a>
                         </p>
                         <div class="cnt-social-row">
-                            <a href="https://www.facebook.com/549811235813519/" target="_blank" rel="noopener" class="cnt-social-link"><i class="fi fi-brands-facebook"></i> Facebook</a>
-                            <a href="https://www.youtube.com/@poltavaschool38" target="_blank" rel="noopener" class="cnt-social-link"><i class="fi fi-brands-youtube"></i> YouTube</a>
+                            <a href="https://www.facebook.com/549811235813519/" target="_blank" rel="noopener" class="cnt-social-link"><i class="fi fi-brands-facebook" aria-hidden="true"></i> Facebook</a>
+                            <a href="https://www.youtube.com/@poltavaschool38" target="_blank" rel="noopener" class="cnt-social-link"><i class="fi fi-brands-youtube" aria-hidden="true"></i> YouTube</a>
                         </div>
                     </div>
                 </div>
@@ -382,7 +398,7 @@
                 <!-- Administration Reception Hours (boxless hairline list) -->
                 <section class="cnt-panel-plain">
                     <div class="card-heading-group">
-                        <h2 class="card-main-title"><i class="fi fi-rr-clock"></i> Графік прийому громадян</h2>
+                        <h2 class="card-main-title"><i class="fi fi-rr-clock" aria-hidden="true"></i> Графік прийому громадян</h2>
                     </div>
                     <div class="cnt-schedule-list">
                         <div class="cnt-schedule-item">
@@ -408,21 +424,22 @@
                 <!-- Feedback Form (softly rounded interactive card) -->
                 <section class="cnt-panel-form">
                     <div class="card-heading-group">
-                        <h2 class="card-main-title"><i class="fi fi-rr-comment-alt"></i> Зворотний зв’язок</h2>
+                        <h2 class="card-main-title"><i class="fi fi-rr-comment-alt" aria-hidden="true"></i> Зворотний зв’язок</h2>
                     </div>
-                    <form onsubmit="event.preventDefault(); alert('Ваше звернення прийнято і передано до канцелярії ліцею.'); this.reset();" class="cnt-form">
+                    <p class="cnt-req-note" data-i18n="contacts_required_note">* — обов'язкові поля</p>
+                    <form onsubmit="event.preventDefault(); const st = document.getElementById('cntFormStatus'); if (st) st.hidden = false; this.reset();" class="cnt-form">
                         <div>
                             <label class="cnt-label" for="cntName">Ім'я та прізвище *</label>
-                            <input id="cntName" type="text" required placeholder="Олександр Шевченко" class="cnt-input">
+                            <input id="cntName" type="text" required aria-required="true" autocomplete="name" placeholder="Олександр Шевченко" class="cnt-input">
                         </div>
                         <div class="cnt-form-row">
                             <div>
                                 <label class="cnt-label" for="cntPhone">Телефон *</label>
-                                <input id="cntPhone" type="tel" required placeholder="+38 (0__) ___-__-__" class="cnt-input">
+                                <input id="cntPhone" type="tel" required aria-required="true" autocomplete="tel" placeholder="+38 (0__) ___-__-__" class="cnt-input">
                             </div>
                             <div>
                                 <label class="cnt-label" for="cntEmail">E-mail</label>
-                                <input id="cntEmail" type="email" placeholder="name@email.com" class="cnt-input">
+                                <input id="cntEmail" type="email" autocomplete="email" placeholder="name@email.com" class="cnt-input">
                             </div>
                         </div>
                         <div>
@@ -437,19 +454,20 @@
                         </div>
                         <div>
                             <label class="cnt-label" for="cntMsg">Повідомлення *</label>
-                            <textarea id="cntMsg" rows="3" required placeholder="Текст звернення" class="cnt-input" style="resize: vertical;"></textarea>
+                            <textarea id="cntMsg" rows="3" required aria-required="true" placeholder="Текст звернення" class="cnt-input" style="resize: vertical;"></textarea>
                         </div>
                         <button type="submit" class="cnt-submit">
-                            <i class="fi fi-rr-paper-plane"></i> Надіслати звернення
+                            <i class="fi fi-rr-paper-plane" aria-hidden="true"></i> Надіслати звернення
                         </button>
                     </form>
+                    <div id="cntFormStatus" class="cnt-form-status" role="status" aria-live="polite" hidden><span data-i18n="contacts_form_success">Дякуємо! Ваше звернення надіслано. Ми зв’яжемося з вами найближчим часом.</span></div>
                 </section>
             </div>
 
             <!-- Interactive Map & Route Guidance -->
             <section class="cnt-map-section">
                 <div class="card-heading-group">
-                    <h2 class="card-main-title"><i class="fi fi-rr-map"></i> Як до нас дістатися</h2>
+                    <h2 class="card-main-title"><i class="fi fi-rr-map" aria-hidden="true"></i> Як до нас дістатися</h2>
                 </div>
                 <div class="cnt-map-grid">
                     <div class="cnt-map-frame">
@@ -475,7 +493,7 @@
                             </p>
                         </div>
                         <div class="cnt-route-note">
-                            <i class="fi fi-rr-info" style="color: var(--primary-blue); margin-right: 6px;"></i>Центральний вхід облаштований пандусом та кнопкою виклику чергового.
+                            <i class="fi fi-rr-info" aria-hidden="true" style="color: var(--primary-blue); margin-right: 6px;"></i>Центральний вхід облаштований пандусом та кнопкою виклику чергового.
                         </div>
                     </div>
                 </div>
@@ -485,7 +503,7 @@
 
         <footer class="skyline-footer">
             <div class="skyline-motto">Ліцей №38 — відкриті до діалогу</div>
-            <img src="../images/poltava_skyline.svg" alt="Панорама Полтави" class="skyline-svg">
+            <img src="../images/poltava_skyline.svg" alt="" aria-hidden="true" class="skyline-svg">
         </footer>
 
     </main>

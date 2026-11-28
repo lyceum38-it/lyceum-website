@@ -347,6 +347,7 @@
     </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content" data-i18n="skip_to_content">Перейти до змісту</a>
 
 <div class="portal-layout">
 
@@ -358,56 +359,56 @@
             <span data-i18n="brand_sub">імені Івана Павловського</span>
             <small data-i18n="brand_city">м. Полтава</small>
         </a>
-        <nav class="side__nav">
-            <a href="../index.html"><i class="fi fi-rr-home"></i><span data-i18n="nav_home">Головна</span></a>
-            <a href="about.html"><i class="fi fi-rr-bank"></i><span data-i18n="nav_about">Про ліцей</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-            <a href="education.html"><i class="fi fi-rr-book-open-cover"></i><span data-i18n="nav_education">Освітній процес</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-            <a href="projects.html"><i class="fi fi-rr-bulb"></i><span data-i18n="nav_projects">Проєктна діяльність</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-            <a href="students.html"><i class="fi fi-rr-graduation-cap"></i><span data-i18n="nav_students">Учням</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-            <a href="admissions.html"><i class="fi fi-rr-users-alt"></i><span data-i18n="nav_admissions">Батькам</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-            <a href="../index.html#news"><i class="fi fi-rr-newspaper"></i><span data-i18n="nav_news">Новини</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-            <a href="public-info.html" class="is-active" aria-current="page"><i class="fi fi-rr-document"></i><span data-i18n="nav_public_info">Публічна інформація</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-            <a href="contacts.html"><i class="fi fi-rr-comment-alt"></i><span data-i18n="nav_contacts">Контакти</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+        <nav class="side__nav" aria-label="Основна навігація">
+            <a href="../index.html"><i class="fi fi-rr-home" aria-hidden="true"></i><span data-i18n="nav_home">Головна</span></a>
+            <a href="about.html"><i class="fi fi-rr-bank" aria-hidden="true"></i><span data-i18n="nav_about">Про ліцей</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
+            <a href="education.html"><i class="fi fi-rr-book-open-cover" aria-hidden="true"></i><span data-i18n="nav_education">Освітній процес</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
+            <a href="projects.html"><i class="fi fi-rr-bulb" aria-hidden="true"></i><span data-i18n="nav_projects">Проєктна діяльність</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
+            <a href="students.html"><i class="fi fi-rr-graduation-cap" aria-hidden="true"></i><span data-i18n="nav_students">Учням</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
+            <a href="admissions.html"><i class="fi fi-rr-users-alt" aria-hidden="true"></i><span data-i18n="nav_admissions">Батькам</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
+            <a href="../index.html#news"><i class="fi fi-rr-newspaper" aria-hidden="true"></i><span data-i18n="nav_news">Новини</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
+            <a href="public-info.html" class="is-active" aria-current="page"><i class="fi fi-rr-document" aria-hidden="true"></i><span data-i18n="nav_public_info">Публічна інформація</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
+            <a href="contacts.html"><i class="fi fi-rr-comment-alt" aria-hidden="true"></i><span data-i18n="nav_contacts">Контакти</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
         </nav>
         <div class="side__foot">
             <p class="side__quote" data-i18n="sidebar_quote">Освіта — це свобода вибору і можливість змінити світ.</p>
             <div class="side__soc">
-                <a href="https://www.facebook.com/profile.php?id=61566362163102" target="_blank" rel="noopener" aria-label="Facebook"><i class="fi fi-brands-facebook"></i></a>
-                <a href="https://www.youtube.com/@poltavaschool38" target="_blank" rel="noopener" aria-label="YouTube"><i class="fi fi-brands-youtube"></i></a>
-                <a href="mailto:poltava.school38@gmail.com" aria-label="Email"><i class="fi fi-rr-envelope"></i></a>
+                <a href="https://www.facebook.com/profile.php?id=61566362163102" target="_blank" rel="noopener" aria-label="Facebook"><i class="fi fi-brands-facebook" aria-hidden="true"></i></a>
+                <a href="https://www.youtube.com/@poltavaschool38" target="_blank" rel="noopener" aria-label="YouTube"><i class="fi fi-brands-youtube" aria-hidden="true"></i></a>
+                <a href="mailto:poltava.school38@gmail.com" aria-label="Email"><i class="fi fi-rr-envelope" aria-hidden="true"></i></a>
             </div>
         </div>
     </aside>
     <div class="scrim" id="scrim" hidden></div>
 
     <!-- MAIN CONTENT -->
-    <main class="portal-main">
+    <main class="portal-main" id="main-content" tabindex="-1">
 
         <header class="portal-topbar">
             <button class="topbar-menu-toggle" id="menuToggle" aria-label="Відкрити меню" aria-expanded="false" aria-controls="side">
-                <i class="fi fi-rr-menu-burger"></i>
+                <i class="fi fi-rr-menu-burger" aria-hidden="true"></i>
             </button>
             <div class="topbar-search">
-                <i class="fi fi-rr-search"></i>
+                <i class="fi fi-rr-search" aria-hidden="true"></i>
                 <input type="search" placeholder="Пошук..." aria-label="Пошук по сайту" data-i18n-placeholder="search_placeholder">
             </div>
             <div class="topbar-lang">
-                <a href="#" class="active" data-lang-switch="uk" aria-label="Українська версія">UA</a>
+                <a href="#" class="active" data-lang-switch="uk" title="Українська версія">UA</a>
                 <span style="color: #cbd5e1;">|</span>
-                <a href="#" data-lang-switch="en" aria-label="English version">EN</a>
+                <a href="#" data-lang-switch="en" title="English version">EN</a>
             </div>
-            <button type="button" class="top__a11y-btn" id="a11yBtn" aria-pressed="false" title="Версія для людей з порушенням зору" aria-label="Збільшити шрифт і контраст" data-i18n-title="a11y_title" data-i18n-aria="a11y_aria"><i class="fi fi-rr-eye"></i></button>
+            <button type="button" class="top__a11y-btn" id="a11yBtn" aria-pressed="false" title="Версія для людей з порушенням зору" aria-label="Збільшити шрифт і контраст" data-i18n-title="a11y_title" data-i18n-aria="a11y_aria"><i class="fi fi-rr-eye" aria-hidden="true"></i></button>
         </header>
 
         <section class="portal-subpage-header">
-            <nav class="portal-breadcrumbs">
+            <nav class="portal-breadcrumbs" aria-label="Навігаційний шлях">
                 <a href="../index.html" data-i18n="nav_home">Головна</a>
-                <span>/</span>
-                <span data-i18n="nav_public_info">Публічна інформація</span>
+                <span aria-hidden="true">/</span>
+                <span data-i18n="nav_public_info" aria-current="page">Публічна інформація</span>
             </nav>
             <h1 class="subpage-title" data-i18n="pub_title">Прозорість та інформаційна відкритість</h1>
             <a href="https://zakon.rada.gov.ua/laws/show/2145-19#Text" target="_blank" rel="noopener" class="pub-law-pill">
-                <i class="fi fi-rr-scale"></i> Стаття 30 Закону України «Про освіту» (№ 2145-VIII)
+                <i class="fi fi-rr-scale" aria-hidden="true"></i> Стаття 30 Закону України «Про освіту» (№ 2145-VIII)
             </a>
         </section>
 
@@ -416,12 +417,12 @@
             <!-- Official Documents Folders Grid (3x4 = 12 items) -->
             <section class="pub-section">
                 <div class="card-heading-group">
-                    <h2 class="card-main-title"><i class="fi fi-rr-folder-open"></i> Офіційні документи та звіти</h2>
+                    <h2 class="card-main-title"><i class="fi fi-rr-folder-open" aria-hidden="true"></i> Офіційні документи та звіти</h2>
                 </div>
 
                 <div class="pub-docs-3">
                     <a href="https://drive.google.com/drive/folders/1W15YdcKuYPWiDT8ZuIuxLTejAlcHZt5v?usp=sharing" target="_blank" rel="noopener" class="doc-download-card">
-                        <div class="doc-icon-box"><i class="fi fi-rr-file-invoice"></i></div>
+                        <div class="doc-icon-box"><i class="fi fi-rr-file-invoice" aria-hidden="true"></i></div>
                         <div>
                             <div class="doc-info-title">Установчі документи (Статут, ліцензії)</div>
                             <div class="doc-info-meta">Статут ліцею, ліцензії на освітню діяльність</div>
@@ -429,7 +430,7 @@
                     </a>
 
                     <a href="https://docs.google.com/presentation/d/1TbB6l9UzW--2yyjsCSnbjKzf0T0jtwma/edit?usp=sharing&ouid=114517100879949554042&rtpof=true&sd=true" target="_blank" rel="noopener" class="doc-download-card">
-                        <div class="doc-icon-box"><i class="fi fi-rr-sitemap"></i></div>
+                        <div class="doc-icon-box"><i class="fi fi-rr-sitemap" aria-hidden="true"></i></div>
                         <div>
                             <div class="doc-info-title">Структура та органи управління</div>
                             <div class="doc-info-meta">Схема управління та органи самоврядування закладу</div>
@@ -437,7 +438,7 @@
                     </a>
 
                     <a href="about.html#moSection" class="doc-download-card">
-                        <div class="doc-icon-box"><i class="fi fi-rr-users-alt"></i></div>
+                        <div class="doc-icon-box"><i class="fi fi-rr-users-alt" aria-hidden="true"></i></div>
                         <div>
                             <div class="doc-info-title">Кадровий склад закладу</div>
                             <div class="doc-info-meta">Педагогічний колектив згідно з ліцензійними умовами</div>
@@ -445,7 +446,7 @@
                     </a>
 
                     <a href="education.html" class="doc-download-card">
-                        <div class="doc-icon-box"><i class="fi fi-rr-book-open-cover"></i></div>
+                        <div class="doc-icon-box"><i class="fi fi-rr-book-open-cover" aria-hidden="true"></i></div>
                         <div>
                             <div class="doc-info-title">Освітні програми</div>
                             <div class="doc-info-meta">Освітні програми та перелік освітніх компонентів</div>
@@ -453,7 +454,7 @@
                     </a>
 
                     <a href="https://drive.google.com/file/d/1gVOiwRNhdzq9VMVZH5KWN_WIGmvUu2co/view?usp=sharing" target="_blank" rel="noopener" class="doc-download-card">
-                        <div class="doc-icon-box"><i class="fi fi-rr-marker"></i></div>
+                        <div class="doc-icon-box"><i class="fi fi-rr-marker" aria-hidden="true"></i></div>
                         <div>
                             <div class="doc-info-title">Територія обслуговування</div>
                             <div class="doc-info-meta">Закріплена за ліцеєм територія обслуговування</div>
@@ -461,7 +462,7 @@
                     </a>
 
                     <a href="admissions.html" class="doc-download-card">
-                        <div class="doc-icon-box"><i class="fi fi-rr-diploma"></i></div>
+                        <div class="doc-icon-box"><i class="fi fi-rr-diploma" aria-hidden="true"></i></div>
                         <div>
                             <div class="doc-info-title">Правила прийому до закладу</div>
                             <div class="doc-info-meta">Умови зарахування до профільних 10-х класів та переведення</div>
@@ -469,7 +470,7 @@
                     </a>
 
                     <a href="https://drive.google.com/file/d/1KmtzwEbVgvTSDKF9GVjWxeD5gfX9TAW6/view?usp=sharing" target="_blank" rel="noopener" class="doc-download-card">
-                        <div class="doc-icon-box"><i class="fi fi-rr-building"></i></div>
+                        <div class="doc-icon-box"><i class="fi fi-rr-building" aria-hidden="true"></i></div>
                         <div>
                             <div class="doc-info-title">Матеріально-технічна база</div>
                             <div class="doc-info-meta">Інфраструктура, навчальні кабінети та обладнання</div>
@@ -477,7 +478,7 @@
                     </a>
 
                     <a href="https://drive.google.com/drive/folders/1q-AxS4YK9RM0JhxNncR46MdFfKs-dXZQ?usp=sharing" target="_blank" rel="noopener" class="doc-download-card">
-                        <div class="doc-icon-box"><i class="fi fi-rr-document"></i></div>
+                        <div class="doc-icon-box"><i class="fi fi-rr-document" aria-hidden="true"></i></div>
                         <div>
                             <div class="doc-info-title">Річний звіт директора</div>
                             <div class="doc-info-meta">Річний звіт про діяльність закладу освіти</div>
@@ -485,7 +486,7 @@
                     </a>
 
                     <a href="https://drive.google.com/drive/folders/13ywtiVEyOg7Xp55JxBtjq2WyNe0uvZci?usp=sharing" target="_blank" rel="noopener" class="doc-download-card">
-                        <div class="doc-icon-box"><i class="fi fi-rr-chart-line-up"></i></div>
+                        <div class="doc-icon-box"><i class="fi fi-rr-chart-line-up" aria-hidden="true"></i></div>
                         <div>
                             <div class="doc-info-title">Результати моніторингу</div>
                             <div class="doc-info-meta">Результати моніторингу якості освіти</div>
@@ -493,7 +494,7 @@
                     </a>
 
                     <a href="https://drive.google.com/drive/folders/1swSxTrAwmhJHzFjC5oQmWbixKk5VTQ-v?usp=sharing" target="_blank" rel="noopener" class="doc-download-card">
-                        <div class="doc-icon-box"><i class="fi fi-rr-book-alt"></i></div>
+                        <div class="doc-icon-box"><i class="fi fi-rr-book-alt" aria-hidden="true"></i></div>
                         <div>
                             <div class="doc-info-title">Забезпечення підручниками</div>
                             <div class="doc-info-meta">Перелік електронних та друкованих підручників</div>
@@ -501,7 +502,7 @@
                     </a>
 
                     <a href="https://drive.google.com/file/d/1ETd0Nt_iHvCq8ouPOzJ6FCdwwDEF3YLf/view?usp=sharing" target="_blank" rel="noopener" class="doc-download-card">
-                        <div class="doc-icon-box"><i class="fi fi-rr-shield-check"></i></div>
+                        <div class="doc-icon-box"><i class="fi fi-rr-shield-check" aria-hidden="true"></i></div>
                         <div>
                             <div class="doc-info-title">Правила доступу і поведінки</div>
                             <div class="doc-info-meta">Правила поведінки здобувачів, доступу і перебування</div>
@@ -509,7 +510,7 @@
                     </a>
 
                     <a href="https://drive.google.com/drive/folders/1cOtL4XhBX5EIkLjsMNLSmwAfQ_TVq-8-?usp=sharing" target="_blank" rel="noopener" class="doc-download-card">
-                        <div class="doc-icon-box"><i class="fi fi-rr-coins"></i></div>
+                        <div class="doc-icon-box"><i class="fi fi-rr-coins" aria-hidden="true"></i></div>
                         <div>
                             <div class="doc-info-title">Кошторис, фінанси та благодійна допомога</div>
                             <div class="doc-info-meta">Надходження, використання коштів і благодійна допомога (ч. 3)</div>
@@ -521,33 +522,33 @@
             <!-- Statutory Disclosures (Art. 30 Part 2) -->
             <section class="pub-section pub-section--divided">
                 <div class="card-heading-group">
-                    <h2 class="card-main-title"><i class="fi fi-rr-document"></i> Обов'язкові відомості закладу (ст. 30 ч. 2)</h2>
+                    <h2 class="card-main-title"><i class="fi fi-rr-document" aria-hidden="true"></i> Обов'язкові відомості закладу (ст. 30 ч. 2)</h2>
                 </div>
 
                 <div class="pub-stat-grid">
                     <div class="pub-stat-item">
-                        <h3><i class="fi fi-rr-graduation-cap"></i> Ліцензований обсяг та контингент учнів</h3>
+                        <h3><i class="fi fi-rr-graduation-cap" aria-hidden="true"></i> Ліцензований обсяг та контингент учнів</h3>
                         <p>
                             Ліцензований обсяг відповідає проєктній потужності закладу. Фактична кількість здобувачів освіти щороку оприлюднюється у річному звіті директора.
                         </p>
                     </div>
 
                     <div class="pub-stat-item">
-                        <h3><i class="fi fi-rr-briefcase"></i> Вакантні посади та порядок конкурсу</h3>
+                        <h3><i class="fi fi-rr-briefcase" aria-hidden="true"></i> Вакантні посади та порядок конкурсу</h3>
                         <p>
                             Інформація про наявність вакантних посад, порядок і умови проведення конкурсу на їх заміщення публікується у разі відкриття вакансій. Звернення — через <a href="contacts.html">канцелярію ліцею</a>.
                         </p>
                     </div>
 
                     <div class="pub-stat-item">
-                        <h3><i class="fi fi-rr-receipt"></i> Додаткові освітні та інші послуги</h3>
+                        <h3><i class="fi fi-rr-receipt" aria-hidden="true"></i> Додаткові освітні та інші послуги</h3>
                         <p>
                             Освітні послуги в межах державного стандарту загальної середньої освіти надаються безоплатно. Платні додаткові освітні послуги закладом не надаються.
                         </p>
                     </div>
 
                     <div class="pub-stat-item">
-                        <h3><i class="fi fi-rr-book-open-cover"></i> Освітні компоненти та оцінювання</h3>
+                        <h3><i class="fi fi-rr-book-open-cover" aria-hidden="true"></i> Освітні компоненти та оцінювання</h3>
                         <p>
                             Перелік освітніх компонентів, профільних напрямів та критеріїв оцінювання навчальних досягнень оприлюднено в розділі <a href="education.html">Освітній процес</a>.
                         </p>
@@ -558,12 +559,12 @@
             <!-- Public Participation & Integrity -->
             <section class="pub-section pub-section--divided">
                 <div class="card-heading-group">
-                    <h2 class="card-main-title"><i class="fi fi-rr-users-alt"></i> Громадські обговорення та доброчесність</h2>
+                    <h2 class="card-main-title"><i class="fi fi-rr-users-alt" aria-hidden="true"></i> Громадські обговорення та доброчесність</h2>
                 </div>
 
                 <div class="pub-list-2">
                     <a href="https://oblrada-pl.gov.ua/interview" target="_blank" rel="noopener" class="pub-list-item">
-                        <div class="doc-icon-box"><i class="fi fi-rr-comment-alt"></i></div>
+                        <div class="doc-icon-box"><i class="fi fi-rr-comment-alt" aria-hidden="true"></i></div>
                         <div>
                             <div class="doc-info-title">Громадські обговорення</div>
                             <div class="doc-info-meta">Портал консультацій та опитувань Полтавської обласної ради</div>
@@ -571,7 +572,7 @@
                     </a>
 
                     <a href="https://drive.google.com/drive/u/0/folders/1WfgUZC6vkn6HveMW-GVl1hb94lsqXYQ8" target="_blank" rel="noopener" class="pub-list-item">
-                        <div class="doc-icon-box"><i class="fi fi-rr-diploma"></i></div>
+                        <div class="doc-icon-box"><i class="fi fi-rr-diploma" aria-hidden="true"></i></div>
                         <div>
                             <div class="doc-info-title">Тиждень доброчесності</div>
                             <div class="doc-info-meta">Матеріали та заходи з академічної доброчесності (Google Drive)</div>
@@ -583,7 +584,7 @@
             <!-- State Procurement Justifications (Prozorro 2026) Table — Verified against all 10 Google Docs -->
             <section class="pub-section pub-section--divided" id="prozorro">
                 <div class="card-heading-group">
-                    <h2 class="card-main-title" id="prozorroHeading"><i class="fi fi-rr-shopping-cart-check"></i> <span data-i18n="pub_prozorro_title">Державні закупівлі — Реєстр обґрунтувань 2026</span></h2>
+                    <h2 class="card-main-title" id="prozorroHeading"><i class="fi fi-rr-shopping-cart-check" aria-hidden="true"></i> <span data-i18n="pub_prozorro_title">Державні закупівлі — Реєстр обґрунтувань 2026</span></h2>
                 </div>
                 <p class="pub-subnote" data-i18n="pub_prozorro_desc">
                     Обґрунтування технічних та якісних характеристик предмета закупівлі, розміру бюджетного призначення та очікуваної вартості відповідно до п. 4¹ постанови КМУ від 11.10.2016 № 710:
@@ -606,7 +607,7 @@
                                     Послуги з поточного аварійного ремонту вентиляції підвального приміщення (укриття)
                                     <span class="pub-cpv">ДК 021:2015: 45331000-6 — Встановлення опалювальних, вентиляційних систем і систем кондиціонування повітря</span>
                                 </td>
-                                <td><a href="https://docs.google.com/document/d/1pgeHBxlwYyKWViKxaLmBmDO3CRA8Knqj/edit?usp=sharing" target="_blank" rel="noopener" class="pub-link"><i class="fi fi-rr-document"></i> Відкрити</a></td>
+                                <td><a href="https://docs.google.com/document/d/1pgeHBxlwYyKWViKxaLmBmDO3CRA8Knqj/edit?usp=sharing" target="_blank" rel="noopener" class="pub-link" aria-label="Відкрити обґрунтування UA-2026-03-13-007315-a"><i class="fi fi-rr-document" aria-hidden="true"></i> Відкрити</a></td>
                             </tr>
                             <tr>
                                 <th scope="row">UA-2026-03-19-003467-a</th>
@@ -614,7 +615,7 @@
                                     Портативна зарядна станція
                                     <span class="pub-cpv">ДК 021:2015: 31680000-6 — Електричне приладдя та супутні товари до електричного обладнання</span>
                                 </td>
-                                <td><a href="https://docs.google.com/document/d/1NAJE7moD-5LpCdMmwC3318EnylFKQfvj/edit?usp=sharing" target="_blank" rel="noopener" class="pub-link"><i class="fi fi-rr-document"></i> Відкрити</a></td>
+                                <td><a href="https://docs.google.com/document/d/1NAJE7moD-5LpCdMmwC3318EnylFKQfvj/edit?usp=sharing" target="_blank" rel="noopener" class="pub-link" aria-label="Відкрити обґрунтування UA-2026-03-19-003467-a"><i class="fi fi-rr-document" aria-hidden="true"></i> Відкрити</a></td>
                             </tr>
                             <tr>
                                 <th scope="row">UA-2026-04-27-005887-a</th>
@@ -622,7 +623,7 @@
                                     Машини для обробки даних (апаратна частина) — персональний комп’ютер форм-фактора ноутбук
                                     <span class="pub-cpv">ДК 021:2015: 30210000-4 — Машини для обробки даних (апаратна частина)</span>
                                 </td>
-                                <td><a href="https://docs.google.com/document/d/1Wvm5NFjVhe7xxC59lSj07d0hlqsyo3rL/edit?usp=sharing" target="_blank" rel="noopener" class="pub-link"><i class="fi fi-rr-document"></i> Відкрити</a></td>
+                                <td><a href="https://docs.google.com/document/d/1Wvm5NFjVhe7xxC59lSj07d0hlqsyo3rL/edit?usp=sharing" target="_blank" rel="noopener" class="pub-link" aria-label="Відкрити обґрунтування UA-2026-04-27-005887-a"><i class="fi fi-rr-document" aria-hidden="true"></i> Відкрити</a></td>
                             </tr>
                             <tr>
                                 <th scope="row">UA-2026-06-30-005521-a</th>
@@ -630,7 +631,7 @@
                                     Послуги з поточного аварійного ремонту сходинкової клітки закладу
                                     <span class="pub-cpv">ДК 021:2015: 45450000-6 — Інші завершальні будівельні роботи</span>
                                 </td>
-                                <td><a href="https://docs.google.com/document/d/1zcPgGDPshrrFn_M0zcDczjk9cxKbnyaA/edit?usp=sharing" target="_blank" rel="noopener" class="pub-link"><i class="fi fi-rr-document"></i> Відкрити</a></td>
+                                <td><a href="https://docs.google.com/document/d/1zcPgGDPshrrFn_M0zcDczjk9cxKbnyaA/edit?usp=sharing" target="_blank" rel="noopener" class="pub-link" aria-label="Відкрити обґрунтування UA-2026-06-30-005521-a"><i class="fi fi-rr-document" aria-hidden="true"></i> Відкрити</a></td>
                             </tr>
                             <tr>
                                 <th scope="row">UA-2026-07-17-004318-a</th>
@@ -638,7 +639,7 @@
                                     Послуги з поточного аварійного ремонту чоловічого санвузла другого поверху
                                     <span class="pub-cpv">ДК 021:2015: 45450000-6 — Інші завершальні будівельні роботи</span>
                                 </td>
-                                <td><a href="https://docs.google.com/document/d/1Fb0pYrFDjnYvNplaPR_stUKmUPcxiVSm/edit?usp=sharing" target="_blank" rel="noopener" class="pub-link"><i class="fi fi-rr-document"></i> Відкрити</a></td>
+                                <td><a href="https://docs.google.com/document/d/1Fb0pYrFDjnYvNplaPR_stUKmUPcxiVSm/edit?usp=sharing" target="_blank" rel="noopener" class="pub-link" aria-label="Відкрити обґрунтування UA-2026-07-17-004318-a"><i class="fi fi-rr-document" aria-hidden="true"></i> Відкрити</a></td>
                             </tr>
                             <tr>
                                 <th scope="row">UA-2026-07-17-004520-a</th>
@@ -646,7 +647,7 @@
                                     Послуги з поточного аварійного ремонту жіночого санвузла першого поверху
                                     <span class="pub-cpv">ДК 021:2015: 45450000-6 — Інші завершальні будівельні роботи</span>
                                 </td>
-                                <td><a href="https://docs.google.com/document/d/14j6JYF_GYuYM90jyRe-MNbuZoiL_RYTz/edit?usp=sharing" target="_blank" rel="noopener" class="pub-link"><i class="fi fi-rr-document"></i> Відкрити</a></td>
+                                <td><a href="https://docs.google.com/document/d/14j6JYF_GYuYM90jyRe-MNbuZoiL_RYTz/edit?usp=sharing" target="_blank" rel="noopener" class="pub-link" aria-label="Відкрити обґрунтування UA-2026-07-17-004520-a"><i class="fi fi-rr-document" aria-hidden="true"></i> Відкрити</a></td>
                             </tr>
                             <tr>
                                 <th scope="row">UA-2026-08-06-007780-a</th>
@@ -654,7 +655,7 @@
                                     Послуги з поточного аварійного ремонту навчального кабінету № 60 (математика)
                                     <span class="pub-cpv">ДК 021:2015: 45450000-6 — Інші завершальні будівельні роботи</span>
                                 </td>
-                                <td><a href="https://docs.google.com/document/d/1eSvz-Xq9QXeyi5BSH0i-VGYqWOckc82a/edit?usp=sharing" target="_blank" rel="noopener" class="pub-link"><i class="fi fi-rr-document"></i> Відкрити</a></td>
+                                <td><a href="https://docs.google.com/document/d/1eSvz-Xq9QXeyi5BSH0i-VGYqWOckc82a/edit?usp=sharing" target="_blank" rel="noopener" class="pub-link" aria-label="Відкрити обґрунтування UA-2026-08-06-007780-a"><i class="fi fi-rr-document" aria-hidden="true"></i> Відкрити</a></td>
                             </tr>
                             <tr>
                                 <th scope="row">UA-2026-08-06-008863-a</th>
@@ -662,7 +663,7 @@
                                     Послуги з поточного аварійного ремонту навчального кабінету № 61 (математика)
                                     <span class="pub-cpv">ДК 021:2015: 45450000-6 — Інші завершальні будівельні роботи</span>
                                 </td>
-                                <td><a href="https://docs.google.com/document/d/1RSjrh4KyKJ2ltWWdWGzFMKHt1uBzWcA4/edit?usp=sharing" target="_blank" rel="noopener" class="pub-link"><i class="fi fi-rr-document"></i> Відкрити</a></td>
+                                <td><a href="https://docs.google.com/document/d/1RSjrh4KyKJ2ltWWdWGzFMKHt1uBzWcA4/edit?usp=sharing" target="_blank" rel="noopener" class="pub-link" aria-label="Відкрити обґрунтування UA-2026-08-06-008863-a"><i class="fi fi-rr-document" aria-hidden="true"></i> Відкрити</a></td>
                             </tr>
                             <tr>
                                 <th scope="row">UA-2026-08-06-009444-a</th>
@@ -670,7 +671,7 @@
                                     Послуги з поточного аварійного ремонту навчального кабінету № 62 (географія)
                                     <span class="pub-cpv">ДК 021:2015: 45450000-6 — Інші завершальні будівельні роботи</span>
                                 </td>
-                                <td><a href="https://docs.google.com/document/d/1hZSNQWp-SijvjJrIPqYjoyUcn_RDKbbF/edit?usp=sharing" target="_blank" rel="noopener" class="pub-link"><i class="fi fi-rr-document"></i> Відкрити</a></td>
+                                <td><a href="https://docs.google.com/document/d/1hZSNQWp-SijvjJrIPqYjoyUcn_RDKbbF/edit?usp=sharing" target="_blank" rel="noopener" class="pub-link" aria-label="Відкрити обґрунтування UA-2026-08-06-009444-a"><i class="fi fi-rr-document" aria-hidden="true"></i> Відкрити</a></td>
                             </tr>
                             <tr>
                                 <th scope="row">UA-2026-08-19-005091-a</th>
@@ -678,7 +679,7 @@
                                     Шкільні меблі для навчальних кабінетів
                                     <span class="pub-cpv">Обґрунтування закупівлі шкільних меблів для закладу освіти</span>
                                 </td>
-                                <td><a href="https://docs.google.com/document/d/1hDSZ2_UTyS3dYkU3dXC1VrTNp2jbt1nq/edit?usp=sharing" target="_blank" rel="noopener" class="pub-link"><i class="fi fi-rr-document"></i> Відкрити</a></td>
+                                <td><a href="https://docs.google.com/document/d/1hDSZ2_UTyS3dYkU3dXC1VrTNp2jbt1nq/edit?usp=sharing" target="_blank" rel="noopener" class="pub-link" aria-label="Відкрити обґрунтування UA-2026-08-19-005091-a"><i class="fi fi-rr-document" aria-hidden="true"></i> Відкрити</a></td>
                             </tr>
                         </tbody>
                     </table>
@@ -688,12 +689,12 @@
             <!-- Safety & Inclusive Environment -->
             <section class="pub-section pub-section--divided">
                 <div class="card-heading-group">
-                    <h2 class="card-main-title"><i class="fi fi-rr-heart"></i> <span data-i18n="pub_safe_title">Безпечне освітнє середовище та інклюзія</span></h2>
+                    <h2 class="card-main-title"><i class="fi fi-rr-heart" aria-hidden="true"></i> <span data-i18n="pub_safe_title">Безпечне освітнє середовище та інклюзія</span></h2>
                 </div>
                 <div class="pub-info-grid">
                     <div class="pub-info-box">
                         <div>
-                            <h3><i class="fi fi-rr-shield-exclamation"></i> Протидія булінгу</h3>
+                            <h3><i class="fi fi-rr-shield-exclamation" aria-hidden="true"></i> Протидія булінгу</h3>
                             <p>
                                 Порядок реагування на випадки цькування, план заходів щодо запобігання та протидії насильству в ліцеї.
                             </p>
@@ -703,7 +704,7 @@
 
                     <div class="pub-info-box">
                         <div>
-                            <h3><i class="fi fi-rr-wheelchair"></i> Умови доступності</h3>
+                            <h3><i class="fi fi-rr-wheelchair" aria-hidden="true"></i> Умови доступності</h3>
                             <p>
                                 Вхід до будівлі обладнано пандусом з нормативним ухилом, дверні отвори забезпечують безперешкодний рух осіб на кріслах колісних.
                             </p>
@@ -712,7 +713,7 @@
 
                     <div class="pub-info-box">
                         <div>
-                            <h3><i class="fi fi-rr-comment-heart"></i> Мова освітнього процесу</h3>
+                            <h3><i class="fi fi-rr-comment-heart" aria-hidden="true"></i> Мова освітнього процесу</h3>
                             <p>
                                 Відповідно до ст. 7 Закону України «Про освіту», мовою освітнього процесу в Комунальному закладі «Полтавський ліцей №38» є державна українська мова.
                             </p>
@@ -725,7 +726,7 @@
 
         <footer class="skyline-footer">
             <div class="skyline-motto" data-i18n="footer_motto">Ліцей №38 — разом до успіху!</div>
-            <img src="../images/poltava_skyline.svg" alt="Панорама Полтави" class="skyline-svg">
+            <img src="../images/poltava_skyline.svg" alt="" aria-hidden="true" class="skyline-svg">
         </footer>
 
     </main>

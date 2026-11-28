@@ -338,6 +338,8 @@
       contacts_lbl_msg: 'Повідомлення *',
       contacts_msg_ph: 'Напишіть ваше повідомлення тут...',
       contacts_send_btn: 'Надіслати звернення',
+      contacts_required_note: '* — обов\'язкові поля',
+      contacts_form_success: 'Дякуємо! Ваше звернення надіслано. Ми зв’яжемося з вами найближчим часом.',
       contacts_map_title: 'Як до нас дістатися',
       contacts_map_tag: 'Зупинки громадського транспорту',
       contacts_routes_title: 'Маршрути транспорту',
@@ -679,6 +681,8 @@
       contacts_lbl_msg: 'Message *',
       contacts_msg_ph: 'Write your message here...',
       contacts_send_btn: 'Send Inquiry',
+      contacts_required_note: '* — required fields',
+      contacts_form_success: 'Thank you! Your message has been sent. We will contact you shortly.',
       contacts_map_title: 'How to Reach Us',
       contacts_map_tag: 'Public Transit Stops',
       contacts_routes_title: 'Transit Routes',
@@ -701,7 +705,13 @@
       const isTarget = el.dataset.langSwitch === lang;
       el.classList.toggle('is-active', isTarget);
       el.classList.toggle('active', isTarget);
-      el.setAttribute('aria-pressed', isTarget ? 'true' : 'false');
+      if (el.tagName === 'A') {
+        if (isTarget) el.setAttribute('aria-current', 'true');
+        else el.removeAttribute('aria-current');
+        el.removeAttribute('aria-pressed');
+      } else {
+        el.setAttribute('aria-pressed', isTarget ? 'true' : 'false');
+      }
     });
 
     // Translate page title

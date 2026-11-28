@@ -66,7 +66,7 @@
         .hs-panel__hint {
             font-size: 0.76rem;
             font-weight: 600;
-            color: #64748b;
+            color: #475569;
         }
 
         /* Left: Interactive History Timeline */
@@ -118,7 +118,7 @@
             height: 30px;
             border-radius: 50%;
             background: #ffffff;
-            border: 2px solid #cbd5e1;
+            border: 2px solid #64748b;
             display: grid;
             place-items: center;
             font-size: 0.72rem;
@@ -217,7 +217,7 @@
         .ht-step-label {
             font-size: 0.78rem;
             font-weight: 700;
-            color: #64748b;
+            color: #475569;
             font-variant-numeric: tabular-nums;
         }
         .ht-nav {
@@ -228,7 +228,7 @@
             width: 34px;
             height: 34px;
             border-radius: 999px;
-            border: 1px solid #cbd5e1;
+            border: 1px solid #64748b;
             background: #ffffff;
             color: var(--text-navy);
             display: inline-flex;
@@ -552,7 +552,7 @@
             width: 42px;
             height: 42px;
             border-radius: 999px;
-            border: 1px solid #cbd5e1;
+            border: 1px solid #64748b;
             background: #ffffff;
             color: var(--text-navy);
             font-size: 1rem;
@@ -704,6 +704,7 @@
     <script>try{if(localStorage.getItem('l38-a11y')==='1')document.documentElement.classList.add('a11y');if(localStorage.getItem('l38-lang')==='en')document.documentElement.lang='en';}catch(e){}</script>
 </head>
 <body>
+<a class="skip-link" href="#main-content" data-i18n="skip_to_content">Перейти до змісту</a>
 
 <div class="portal-layout">
 
@@ -715,53 +716,53 @@
             <span data-i18n="brand_sub">імені Івана Павловського</span>
             <small data-i18n="brand_city">м. Полтава</small>
         </a>
-        <nav class="side__nav">
-            <a href="../index.html"><i class="fi fi-rr-home"></i><span data-i18n="nav_home">Головна</span></a>
-            <a href="about.html" class="is-active" aria-current="page"><i class="fi fi-rr-bank"></i><span data-i18n="nav_about">Про ліцей</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-            <a href="education.html"><i class="fi fi-rr-book-open-cover"></i><span data-i18n="nav_education">Освітній процес</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-            <a href="projects.html"><i class="fi fi-rr-bulb"></i><span data-i18n="nav_projects">Проєктна діяльність</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-            <a href="students.html"><i class="fi fi-rr-graduation-cap"></i><span data-i18n="nav_students">Учням</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-            <a href="admissions.html"><i class="fi fi-rr-users-alt"></i><span data-i18n="nav_admissions">Батькам</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-            <a href="../index.html#news"><i class="fi fi-rr-newspaper"></i><span data-i18n="nav_news">Новини</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-            <a href="public-info.html"><i class="fi fi-rr-document"></i><span data-i18n="nav_public_info">Публічна інформація</span><i class="fi fi-rr-angle-small-right chev"></i></a>
-            <a href="contacts.html"><i class="fi fi-rr-comment-alt"></i><span data-i18n="nav_contacts">Контакти</span><i class="fi fi-rr-angle-small-right chev"></i></a>
+        <nav class="side__nav" aria-label="Основна навігація">
+            <a href="../index.html"><i class="fi fi-rr-home" aria-hidden="true"></i><span data-i18n="nav_home">Головна</span></a>
+            <a href="about.html" class="is-active" aria-current="page"><i class="fi fi-rr-bank" aria-hidden="true"></i><span data-i18n="nav_about">Про ліцей</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
+            <a href="education.html"><i class="fi fi-rr-book-open-cover" aria-hidden="true"></i><span data-i18n="nav_education">Освітній процес</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
+            <a href="projects.html"><i class="fi fi-rr-bulb" aria-hidden="true"></i><span data-i18n="nav_projects">Проєктна діяльність</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
+            <a href="students.html"><i class="fi fi-rr-graduation-cap" aria-hidden="true"></i><span data-i18n="nav_students">Учням</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
+            <a href="admissions.html"><i class="fi fi-rr-users-alt" aria-hidden="true"></i><span data-i18n="nav_admissions">Батькам</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
+            <a href="../index.html#news"><i class="fi fi-rr-newspaper" aria-hidden="true"></i><span data-i18n="nav_news">Новини</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
+            <a href="public-info.html"><i class="fi fi-rr-document" aria-hidden="true"></i><span data-i18n="nav_public_info">Публічна інформація</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
+            <a href="contacts.html"><i class="fi fi-rr-comment-alt" aria-hidden="true"></i><span data-i18n="nav_contacts">Контакти</span><i class="fi fi-rr-angle-small-right chev" aria-hidden="true"></i></a>
         </nav>
         <div class="side__foot">
             <p class="side__quote" data-i18n="sidebar_quote">Освіта — це свобода вибору і можливість змінити світ.</p>
             <div class="side__soc">
-                <a href="https://www.facebook.com/profile.php?id=61566362163102" target="_blank" rel="noopener" aria-label="Facebook"><i class="fi fi-brands-facebook"></i></a>
-                <a href="https://www.youtube.com/@poltavaschool38" target="_blank" rel="noopener" aria-label="YouTube"><i class="fi fi-brands-youtube"></i></a>
-                <a href="mailto:poltava.school38@gmail.com" aria-label="Email"><i class="fi fi-rr-envelope"></i></a>
+                <a href="https://www.facebook.com/profile.php?id=61566362163102" target="_blank" rel="noopener" aria-label="Facebook"><i class="fi fi-brands-facebook" aria-hidden="true"></i></a>
+                <a href="https://www.youtube.com/@poltavaschool38" target="_blank" rel="noopener" aria-label="YouTube"><i class="fi fi-brands-youtube" aria-hidden="true"></i></a>
+                <a href="mailto:poltava.school38@gmail.com" aria-label="Email"><i class="fi fi-rr-envelope" aria-hidden="true"></i></a>
             </div>
         </div>
     </aside>
     <div class="scrim" id="scrim" hidden></div>
 
     <!-- MAIN CONTENT -->
-    <main class="portal-main">
+    <main class="portal-main" id="main-content" tabindex="-1">
 
         <header class="portal-topbar">
             <button class="topbar-menu-toggle" id="menuToggle" aria-label="Відкрити меню" aria-expanded="false" aria-controls="side">
-                <i class="fi fi-rr-menu-burger"></i>
+                <i class="fi fi-rr-menu-burger" aria-hidden="true"></i>
             </button>
             <div class="topbar-search">
-                <i class="fi fi-rr-search"></i>
+                <i class="fi fi-rr-search" aria-hidden="true"></i>
                 <input type="search" placeholder="Пошук..." aria-label="Пошук по сайту" data-i18n-placeholder="search_placeholder">
             </div>
             <div class="topbar-lang">
-                <a href="#" class="active" data-lang-switch="uk" aria-label="Українська версія">UA</a>
+                <a href="#" class="active" data-lang-switch="uk" title="Українська версія">UA</a>
                 <span style="color: #cbd5e1;">|</span>
-                <a href="#" data-lang-switch="en" aria-label="English version">EN</a>
+                <a href="#" data-lang-switch="en" title="English version">EN</a>
             </div>
-            <button type="button" class="top__a11y-btn" id="a11yBtn" aria-pressed="false" title="Версія для людей з порушенням зору" aria-label="Збільшити шрифт і контраст" data-i18n-title="a11y_title" data-i18n-aria="a11y_aria"><i class="fi fi-rr-eye"></i></button>
+            <button type="button" class="top__a11y-btn" id="a11yBtn" aria-pressed="false" title="Версія для людей з порушенням зору" aria-label="Збільшити шрифт і контраст" data-i18n-title="a11y_title" data-i18n-aria="a11y_aria"><i class="fi fi-rr-eye" aria-hidden="true"></i></button>
         </header>
 
         <!-- Subpage Header -->
         <section class="portal-subpage-header">
-            <nav class="portal-breadcrumbs">
+            <nav class="portal-breadcrumbs" aria-label="Навігаційний шлях">
                 <a href="../index.html" data-i18n="nav_home">Головна</a>
-                <span>/</span>
-                <span data-i18n="nav_about">Про ліцей</span>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page" data-i18n="nav_about">Про ліцей</span>
             </nav>
             <h1 class="subpage-title" data-i18n="about_title">Про Ліцей №38</h1>
             <p class="subpage-desc" data-i18n="about_desc">
@@ -793,13 +794,13 @@
             <!-- Teachers & Collective (2 View Modes: Interactive Slider + All 9 Grid) -->
             <section class="portal-section-card mo-wheel-section" id="moSection" tabindex="-1" aria-label="Педагогічний колектив">
                 <div class="mo-heading-row">
-                    <h2 class="card-main-title"><i class="fi fi-rr-graduation-cap"></i> <span data-i18n="about_staff_title">Педагогічний колектив</span></h2>
+                    <h2 class="card-main-title"><i class="fi fi-rr-graduation-cap" aria-hidden="true"></i> <span data-i18n="about_staff_title">Педагогічний колектив</span></h2>
                     <div class="mo-view-switch" role="tablist" aria-label="Режим перегляду кафедр">
                         <button type="button" role="tab" id="moTabArc" class="mo-view-btn" aria-selected="true" data-mo-view="arc">
-                            <i class="fi fi-rr-gallery"></i> <span data-i18n="mo_view_stage">Інтерактивна вітрина</span>
+                            <i class="fi fi-rr-gallery" aria-hidden="true"></i> <span data-i18n="mo_view_stage">Інтерактивна вітрина</span>
                         </button>
                         <button type="button" role="tab" id="moTabGrid" class="mo-view-btn" aria-selected="false" tabindex="-1" data-mo-view="grid">
-                            <i class="fi fi-rr-apps"></i> <span data-i18n="mo_view_grid">Усі 9 кафедр</span>
+                            <i class="fi fi-rr-apps" aria-hidden="true"></i> <span data-i18n="mo_view_grid">Усі 9 кафедр</span>
                         </button>
                     </div>
                 </div>
@@ -814,7 +815,7 @@
                         <button type="button" class="mo-grid-item" data-index="0">
                             <div class="mo-grid-item__media">
                                 <img src="../images/departments/mo_ukr.jpg" alt="Колектив МО української мови та літератури">
-                                <span class="mo-grid-item__zoom" aria-hidden="true"><i class="fi fi-rr-expand"></i></span>
+                                <span class="mo-grid-item__zoom" aria-hidden="true"><i class="fi fi-rr-expand" aria-hidden="true"></i></span>
                             </div>
                             <div class="mo-grid-item__body">
                                 <h3 class="mo-grid-item__title" data-i18n="mo_1_title">МО української мови та літератури</h3>
@@ -825,7 +826,7 @@
                         <button type="button" class="mo-grid-item" data-index="1">
                             <div class="mo-grid-item__media">
                                 <img src="../images/departments/mo_foreign.jpg" alt="Колектив МО іноземних мов" loading="lazy">
-                                <span class="mo-grid-item__zoom" aria-hidden="true"><i class="fi fi-rr-expand"></i></span>
+                                <span class="mo-grid-item__zoom" aria-hidden="true"><i class="fi fi-rr-expand" aria-hidden="true"></i></span>
                             </div>
                             <div class="mo-grid-item__body">
                                 <h3 class="mo-grid-item__title" data-i18n="mo_2_title">МО іноземних мов</h3>
@@ -836,7 +837,7 @@
                         <button type="button" class="mo-grid-item" data-index="2">
                             <div class="mo-grid-item__media">
                                 <img src="../images/departments/mo_math.jpg" alt="Колектив МО математики" loading="lazy">
-                                <span class="mo-grid-item__zoom" aria-hidden="true"><i class="fi fi-rr-expand"></i></span>
+                                <span class="mo-grid-item__zoom" aria-hidden="true"><i class="fi fi-rr-expand" aria-hidden="true"></i></span>
                             </div>
                             <div class="mo-grid-item__body">
                                 <h3 class="mo-grid-item__title" data-i18n="mo_3_title">МО математики</h3>
@@ -847,7 +848,7 @@
                         <button type="button" class="mo-grid-item" data-index="3">
                             <div class="mo-grid-item__media">
                                 <img src="../images/departments/mo_it.jpg" alt="Колектив МО інформатики" loading="lazy">
-                                <span class="mo-grid-item__zoom" aria-hidden="true"><i class="fi fi-rr-expand"></i></span>
+                                <span class="mo-grid-item__zoom" aria-hidden="true"><i class="fi fi-rr-expand" aria-hidden="true"></i></span>
                             </div>
                             <div class="mo-grid-item__body">
                                 <h3 class="mo-grid-item__title" data-i18n="mo_4_title">МО інформатики</h3>
@@ -858,7 +859,7 @@
                         <button type="button" class="mo-grid-item" data-index="4">
                             <div class="mo-grid-item__media">
                                 <img src="../images/departments/mo_humanities.jpg" alt="Колектив МО суспільно-гуманітарних наук" loading="lazy">
-                                <span class="mo-grid-item__zoom" aria-hidden="true"><i class="fi fi-rr-expand"></i></span>
+                                <span class="mo-grid-item__zoom" aria-hidden="true"><i class="fi fi-rr-expand" aria-hidden="true"></i></span>
                             </div>
                             <div class="mo-grid-item__body">
                                 <h3 class="mo-grid-item__title" data-i18n="mo_5_title">МО суспільно-гуманітарних наук</h3>
@@ -869,7 +870,7 @@
                         <button type="button" class="mo-grid-item" data-index="5">
                             <div class="mo-grid-item__media">
                                 <img src="../images/departments/mo_science.jpg" alt="Колектив МО природничих дисциплін" loading="lazy">
-                                <span class="mo-grid-item__zoom" aria-hidden="true"><i class="fi fi-rr-expand"></i></span>
+                                <span class="mo-grid-item__zoom" aria-hidden="true"><i class="fi fi-rr-expand" aria-hidden="true"></i></span>
                             </div>
                             <div class="mo-grid-item__body">
                                 <h3 class="mo-grid-item__title" data-i18n="mo_6_title">МО природничих дисциплін</h3>
@@ -880,7 +881,7 @@
                         <button type="button" class="mo-grid-item" data-index="6">
                             <div class="mo-grid-item__media">
                                 <img src="../images/departments/mo_arts.jpg" alt="Колектив МО мистецтва та зарубіжної літератури" loading="lazy">
-                                <span class="mo-grid-item__zoom" aria-hidden="true"><i class="fi fi-rr-expand"></i></span>
+                                <span class="mo-grid-item__zoom" aria-hidden="true"><i class="fi fi-rr-expand" aria-hidden="true"></i></span>
                             </div>
                             <div class="mo-grid-item__body">
                                 <h3 class="mo-grid-item__title" data-i18n="mo_7_title">МО мистецтва та зарубіжної літератури</h3>
@@ -891,7 +892,7 @@
                         <button type="button" class="mo-grid-item" data-index="7">
                             <div class="mo-grid-item__media">
                                 <img src="../images/departments/mo_primary.jpg" alt="Колектив МО початкових класів та ГПД" loading="lazy">
-                                <span class="mo-grid-item__zoom" aria-hidden="true"><i class="fi fi-rr-expand"></i></span>
+                                <span class="mo-grid-item__zoom" aria-hidden="true"><i class="fi fi-rr-expand" aria-hidden="true"></i></span>
                             </div>
                             <div class="mo-grid-item__body">
                                 <h3 class="mo-grid-item__title" data-i18n="mo_8_title">МО початкових класів та ГПД</h3>
@@ -902,7 +903,7 @@
                         <button type="button" class="mo-grid-item" data-index="8">
                             <div class="mo-grid-item__media">
                                 <img src="../images/departments/mo_sport.jpg" alt="Колектив МО фізичної культури та захисту" loading="lazy">
-                                <span class="mo-grid-item__zoom" aria-hidden="true"><i class="fi fi-rr-expand"></i></span>
+                                <span class="mo-grid-item__zoom" aria-hidden="true"><i class="fi fi-rr-expand" aria-hidden="true"></i></span>
                             </div>
                             <div class="mo-grid-item__body">
                                 <h3 class="mo-grid-item__title" data-i18n="mo_9_title">МО фізичної культури та захисту</h3>
@@ -950,11 +951,11 @@
                             <p class="mo-arc-desc" id="moArcDesc">Плекаємо культуру рідного слова, літературну творчість і готуємо переможців мовних конкурсів імені П. Яцика та Т. Шевченка.</p>
                             <div class="mo-arc-controls">
                                 <button type="button" class="mo-arc-btn" id="moArcPrev" aria-label="Попередня кафедра">
-                                    <i class="fi fi-rr-arrow-small-left"></i>
+                                    <i class="fi fi-rr-arrow-small-left" aria-hidden="true"></i>
                                 </button>
                                 <span class="mo-arc-counter" id="moArcCounter">01 / 09</span>
                                 <button type="button" class="mo-arc-btn" id="moArcNext" aria-label="Наступна кафедра">
-                                    <i class="fi fi-rr-arrow-small-right"></i>
+                                    <i class="fi fi-rr-arrow-small-right" aria-hidden="true"></i>
                                 </button>
                             </div>
                         </div>
@@ -967,15 +968,15 @@
                 <div class="mo-lightbox__backdrop" id="moLightboxBackdrop"></div>
                 <div class="mo-lightbox__dialog">
                     <button type="button" class="mo-lightbox__close" id="moLightboxClose" aria-label="Закрити фото">
-                        <i class="fi fi-rr-cross-small"></i>
+                        <i class="fi fi-rr-cross-small" aria-hidden="true"></i>
                     </button>
                     <div class="mo-lightbox__img-wrap">
                         <button type="button" class="mo-lightbox__nav mo-lightbox__nav--prev" id="moLightboxPrev" aria-label="Попереднє фото">
-                            <i class="fi fi-rr-angle-left"></i>
+                            <i class="fi fi-rr-angle-left" aria-hidden="true"></i>
                         </button>
                         <img id="moLightboxImg" src="../images/departments/mo_ukr.jpg" alt="">
                         <button type="button" class="mo-lightbox__nav mo-lightbox__nav--next" id="moLightboxNext" aria-label="Наступне фото">
-                            <i class="fi fi-rr-angle-right"></i>
+                            <i class="fi fi-rr-angle-right" aria-hidden="true"></i>
                         </button>
                     </div>
                     <div class="mo-lightbox__caption">
@@ -991,7 +992,7 @@
             <!-- Mission & Vision -->
             <section class="portal-section-card">
                 <div class="card-heading-group">
-                    <h2 class="card-main-title"><i class="fi fi-rr-compass-alt"></i> <span data-i18n="about_phil_title">Наша філософія</span></h2>
+                    <h2 class="card-main-title"><i class="fi fi-rr-compass-alt" aria-hidden="true"></i> <span data-i18n="about_phil_title">Наша філософія</span></h2>
                 </div>
                 <div class="sub-grid-2">
                     <div class="sub-card">
@@ -1012,13 +1013,13 @@
             <!-- History & Symbols (Interactive Timeline + SVG Emblem Inspector) -->
             <section class="portal-section-card" id="history">
                 <div class="card-heading-group">
-                    <h2 class="card-main-title"><i class="fi fi-rr-time-past"></i> Історія та символіка закладу</h2>
+                    <h2 class="card-main-title"><i class="fi fi-rr-time-past" aria-hidden="true"></i> Історія та символіка закладу</h2>
                 </div>
                 <div class="hs-grid">
                     <!-- Left: Interactive History Timeline -->
                     <div class="hs-panel" id="historyTimeline">
                         <div class="hs-panel__head">
-                            <h3 class="hs-panel__title"><i class="fi fi-rr-calendar-clock"></i> Віхи історії ліцею</h3>
+                            <h3 class="hs-panel__title"><i class="fi fi-rr-calendar-clock" aria-hidden="true"></i> Віхи історії ліцею</h3>
                             <span class="hs-panel__hint">Оберіть етап</span>
                         </div>
 
@@ -1051,8 +1052,8 @@
                             <div class="ht-foot">
                                 <span class="ht-step-label" id="htStep">Етап 1 із 4</span>
                                 <div class="ht-nav">
-                                    <button type="button" class="ht-nav-btn" id="htPrev" aria-label="Попередній етап"><i class="fi fi-rr-arrow-small-left"></i></button>
-                                    <button type="button" class="ht-nav-btn" id="htNext" aria-label="Наступний етап"><i class="fi fi-rr-arrow-small-right"></i></button>
+                                    <button type="button" class="ht-nav-btn" id="htPrev" aria-label="Попередній етап"><i class="fi fi-rr-arrow-small-left" aria-hidden="true"></i></button>
+                                    <button type="button" class="ht-nav-btn" id="htNext" aria-label="Наступний етап"><i class="fi fi-rr-arrow-small-right" aria-hidden="true"></i></button>
                                 </div>
                             </div>
                         </div>
@@ -1061,7 +1062,7 @@
                     <!-- Right: Interactive Emblem Inspector -->
                     <div class="hs-panel" id="symbolInspector">
                         <div class="hs-panel__head">
-                            <h3 class="hs-panel__title"><i class="fi fi-rr-badge"></i> Інтерактивна символіка</h3>
+                            <h3 class="hs-panel__title"><i class="fi fi-rr-badge" aria-hidden="true"></i> Інтерактивна символіка</h3>
                             <span class="hs-panel__hint">Натисніть на елемент емблеми</span>
                         </div>
 
@@ -1098,7 +1099,7 @@
             <!-- Ivan Pavlovsky Section -->
             <section class="portal-section-card">
                 <div class="card-heading-group">
-                    <h2 class="card-main-title"><i class="fi fi-rr-diploma"></i> <span data-i18n="about_patron_title">Іван Францович Павловський — почесне ім'я ліцею</span></h2>
+                    <h2 class="card-main-title"><i class="fi fi-rr-diploma" aria-hidden="true"></i> <span data-i18n="about_patron_title">Іван Францович Павловський — почесне ім'я ліцею</span></h2>
                 </div>
                 <div class="sub-split-patron">
                     <div style="text-align: center;">
@@ -1114,7 +1115,7 @@
                             Виступав організатором народних читань та недільних шкіл на Полтавщині, є автором понад 150 наукових праць з історії краю XVIII–XIX століть. Будинок історика розташовувався неподалік теперішньої території ліцею. На фасаді нашого закладу відкрито меморіальну дошку в пам'ять про вченого.
                         </p>
                         <div class="sub-note">
-                            <i class="fi fi-rr-check-circle"></i>
+                            <i class="fi fi-rr-check-circle" aria-hidden="true"></i>
                             <span>За підсумками громадського обговорення заклад офіційно отримав почесне ім'я Івана Павловського.</span>
                         </div>
                     </div>
@@ -1124,18 +1125,18 @@
             <!-- Media About Us -->
             <section class="portal-section-card" id="media">
                 <div class="card-heading-group">
-                    <h2 class="card-main-title"><i class="fi fi-rr-signal-alt-2"></i> ЗМІ про нас та офіційні канали</h2>
+                    <h2 class="card-main-title"><i class="fi fi-rr-signal-alt-2" aria-hidden="true"></i> ЗМІ про нас та офіційні канали</h2>
                 </div>
                 <div class="docs-grid">
                     <a href="https://www.youtube.com/@poltavaschool38" target="_blank" rel="noopener" class="doc-download-card">
-                        <div class="doc-icon-box"><i class="fi fi-brands-youtube"></i></div>
+                        <div class="doc-icon-box"><i class="fi fi-brands-youtube" aria-hidden="true"></i></div>
                         <div>
                             <div class="doc-info-title">YouTube-канал Ліцею №38</div>
                             <div class="doc-info-meta">Відеорепортажі, події та проєкти ліцеїстів</div>
                         </div>
                     </a>
                     <a href="https://www.facebook.com/profile.php?id=61566362163102" target="_blank" rel="noopener" class="doc-download-card">
-                        <div class="doc-icon-box"><i class="fi fi-brands-facebook"></i></div>
+                        <div class="doc-icon-box"><i class="fi fi-brands-facebook" aria-hidden="true"></i></div>
                         <div>
                             <div class="doc-info-title">Офіційна сторінка у Facebook</div>
                             <div class="doc-info-meta">Актуальні новини, фотозвіти та публікації</div>
@@ -1147,7 +1148,7 @@
             <!-- Requisites & Charity Support -->
             <section class="portal-section-card">
                 <div class="card-heading-group">
-                    <h2 class="card-main-title"><i class="fi fi-rr-heart"></i> <span data-i18n="about_req_title">Офіційні реквізити та благодійність</span></h2>
+                    <h2 class="card-main-title"><i class="fi fi-rr-heart" aria-hidden="true"></i> <span data-i18n="about_req_title">Офіційні реквізити та благодійність</span></h2>
                 </div>
                 <div class="sub-grid-2">
                     <div class="sub-card sub-card--rect">
@@ -1171,7 +1172,7 @@
 
         <footer class="skyline-footer">
             <div class="skyline-motto" data-i18n="footer_motto">Ліцей №38 — разом до успіху!</div>
-            <img src="../images/poltava_skyline.svg" alt="Панорама Полтави" class="skyline-svg">
+            <img src="../images/poltava_skyline.svg" alt="" class="skyline-svg">
         </footer>
 
     </main>
@@ -1190,7 +1191,12 @@
         };
         menuToggle.addEventListener('click', () => toggleMenu(!side.classList.contains('is-open')));
         if (scrim) scrim.addEventListener('click', () => toggleMenu(false));
-        window.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleMenu(false); });
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && side.classList.contains('is-open')) {
+                toggleMenu(false);
+                menuToggle.focus();
+            }
+        });
         side.addEventListener('click', (e) => {
             if (e.target.closest('a') && window.innerWidth <= 1060) toggleMenu(false);
         });
@@ -1392,6 +1398,20 @@
                 if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
                 else if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(active - 1); }
                 else if (e.key === 'ArrowRight') { e.preventDefault(); goTo(active + 1); }
+                else if (e.key === 'Tab') {
+                    const focusables = [lbClose, lbPrev, lbNext].filter(Boolean);
+                    if (focusables.length) {
+                        const first = focusables[0];
+                        const last = focusables[focusables.length - 1];
+                        if (e.shiftKey && document.activeElement === first) {
+                            e.preventDefault();
+                            last.focus();
+                        } else if (!e.shiftKey && document.activeElement === last) {
+                            e.preventDefault();
+                            first.focus();
+                        }
+                    }
+                }
                 return;
             }
             if (!arcPanel.hidden && section && section.contains(document.activeElement) && document.activeElement !== tabGrid && document.activeElement !== tabArc) {
