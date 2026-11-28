@@ -547,4 +547,35 @@
       });
     });
   }
+
+  /* Scroll to top button */
+  const scrollBtn = document.createElement('button');
+  scrollBtn.type = 'button';
+  scrollBtn.className = 'scroll-top-btn';
+  scrollBtn.id = 'scrollTopBtn';
+  scrollBtn.setAttribute('data-i18n-aria', 'scroll_top_aria');
+  scrollBtn.setAttribute('data-i18n-title', 'scroll_top_aria');
+  scrollBtn.setAttribute('aria-label', 'Повернутися нагору');
+  scrollBtn.setAttribute('title', 'Нагору');
+  scrollBtn.hidden = true;
+  scrollBtn.innerHTML = '<i class="bi bi-arrow-up" aria-hidden="true"></i>';
+  document.body.appendChild(scrollBtn);
+
+  const toggleScrollBtn = () => {
+    const show = window.scrollY > 400;
+    if (show) {
+      scrollBtn.hidden = false;
+      scrollBtn.classList.add('is-visible');
+    } else {
+      scrollBtn.classList.remove('is-visible');
+      scrollBtn.hidden = true;
+    }
+  };
+  addEventListener('scroll', toggleScrollBtn, { passive: true });
+  toggleScrollBtn();
+
+  scrollBtn.addEventListener('click', () => {
+    const instant = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y');
+    window.scrollTo({ top: 0, behavior: instant ? 'auto' : 'smooth' });
+  });
 })();

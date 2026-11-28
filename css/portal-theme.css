@@ -1458,7 +1458,8 @@ body.home .topbar-search input {
 
 @media (max-width: 992px) {
     .portal-main { margin-left: 0; }
-    .portal-topbar { position: static; }
+    .portal-topbar { position: sticky; top: 0; z-index: 900; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 1px 0 rgba(15, 30, 60, 0.08), 0 4px 14px rgba(15, 30, 60, 0.06); }
+    section[id] { scroll-margin-top: 80px; }
     .hero-banner-section { flex-direction: column; padding: 24px 20px 110px; }
     .hero-school-backdrop { -webkit-mask-image: none; mask-image: none; }
     .features-strip { margin: -80px 16px 24px; grid-template-columns: repeat(2, 1fr); }

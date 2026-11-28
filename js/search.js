@@ -139,6 +139,23 @@
       }
     },
     {
+      id: 'useful-links',
+      url: 'index.html#usefulLinks',
+      icon: 'fi-rr-link-alt',
+      uk: {
+        title: 'Корисні посилання та ІСУО Полтавської області',
+        category: 'Головна',
+        summary: 'Офіційні портали: ІСУО Полтавської області (pl.isuo.org), МОН України, УЦОЯО, МАН, STEAM-центр та Департамент освіти.',
+        keywords: 'корисні посилання ісуо полтавська область isuo мон уцояо ман steam департамент освіти портали'
+      },
+      en: {
+        title: 'Useful Links & ISUO Poltava Region',
+        category: 'Home',
+        summary: 'Official portals: ISUO Poltava Region (pl.isuo.org), Ministry of Education, UCEQA, JAS, and STEAM Center.',
+        keywords: 'useful links isuo poltava region mes uceqa jas steam education portals'
+      }
+    },
+    {
       id: 'projects-main',
       url: 'pages/projects.html',
       icon: 'fi-rr-bulb',
@@ -296,18 +313,18 @@
       id: 'about-history',
       url: 'pages/about.html#history',
       icon: 'bi-compass',
-      sectionText: { uk: 'Почесне ім\'я ліцею', en: 'Honorary Name of the Lyceum' },
+      sectionText: { uk: 'Почесне ім\'я ліцею', en: 'Patron of the School' },
       uk: {
         title: 'Історія, символіка та почесне ім\'я Івана Павловського',
         category: 'Про ліцей',
-        summary: 'Історія найменування на честь історика Полтавщини І. Ф. Павловського (1851–1922), меморіальна дошка та символіка.',
-        keywords: 'історія патрон іван павловський символіка емблема герб меморіальна дошка полтавщина 2021 2024'
+        summary: 'Присвоєння у 2024 році почесного імені історика Полтавщини І. Ф. Павловського (1851–1922), меморіальна дошка та символіка.',
+        keywords: 'історія патрон іван павловський символіка емблема герб меморіальна дошка полтавщина 2024'
       },
       en: {
         title: 'History, Symbols & Patron Ivan Pavlovsky',
         category: 'About Us',
-        summary: 'Legacy of historian Ivan Frantsovych Pavlovsky (1851–1922), memorial plaque and school emblem.',
-        keywords: 'history patron ivan pavlovsky symbols emblem plaque poltava heritage'
+        summary: '2024 naming in honor of historian Ivan Frantsovych Pavlovsky (1851–1922), memorial plaque and school emblem.',
+        keywords: 'history patron ivan pavlovsky symbols emblem plaque poltava heritage 2024'
       }
     },
     {
@@ -317,21 +334,21 @@
       uk: {
         title: 'Педагогічний колектив і 9 методичних об’єднань (Галерея)',
         category: 'Про ліцей',
-        summary: 'Інтерактивна вітрина та фотогалерея 9 кафедр: мови, математика, інформатика, природничі науки, мистецтво, початкова школа, спорт.',
-        keywords: 'методичні обєднання мо кафедри вчителі колектив галерея фото українська іноземні математика інформатика початкові класи'
+        summary: '97 педагогів (вища кат. — 51, І — 21, ІІ — 18, спеціаліст — 6; вчитель-методист — 21, старший вчитель — 9) та фотогалерея 9 кафедр.',
+        keywords: 'методичні обєднання мо кафедри вчителі колектив 97 вища категорія вчитель-методист старший вчитель галерея фото українська іноземні математика інформатика початкові класи'
       },
       en: {
         title: 'Teaching Staff & 9 Methodological Departments (Gallery)',
         category: 'About Us',
-        summary: 'Interactive showcase and photo gallery of 9 academic departments and faculty teams.',
-        keywords: 'departments faculty teachers collective gallery photos ukrainian foreign math computer science primary sport'
+        summary: '97 educators (51 Highest Category, 21 Methodologist Teachers, 9 Senior Teachers) and photo gallery of 9 academic departments.',
+        keywords: 'departments faculty teachers collective 97 qualification categories gallery photos ukrainian foreign math computer science primary sport'
       }
     },
     {
       id: 'about-admin',
       url: 'pages/about.html',
       icon: 'bi-building',
-      sectionText: { uk: 'Офіційні реквізити', en: 'Legal Requisites' },
+      sectionText: { uk: 'Офіційні реквізити', en: 'Official Requisites' },
       uk: {
         title: 'Адміністрація, реквізити та благодійний рахунок',
         category: 'Про ліцей',
@@ -350,23 +367,23 @@
       url: 'pages/education.html',
       icon: 'fi-rr-book-open-cover',
       uk: {
-        title: 'Освітній процес і режим роботи (ГПД, бібліотека)',
+        title: 'Освітній процес, навчальні плани і бібліотека',
         category: 'Освітній процес',
-        summary: 'Рівні освіти (2–4, 5–9, 10–11 профільні класи), ГПД 12:00–18:00, бібліотека 08:00–17:00, графік уроків.',
-        keywords: 'освітній процес режим роботи змішана форма гпд група продовженого дня бібліотека графік уроків зміна'
+        summary: 'Рівні освіти та навчальні плани (1–4, 5–11 класи), ГПД 12:00–18:00, бібліотека (фонд 33 159 прим., підручники).',
+        keywords: 'освітній процес навчальні плани освітні програми режим роботи змішана форма гпд група продовженого дня бібліотека 33159 підручники'
       },
       en: {
-        title: 'Academic Process, Aftercare & Library Hours',
+        title: 'Academic Process, Curricula & Library',
         category: 'Academics',
-        summary: 'Education levels (Grades 2–4, 5–9, 10–11 profile classes), aftercare 12:00–18:00, library 08:00–17:00.',
-        keywords: 'academic process education working hours shifts aftercare gpd library schedule'
+        summary: 'Education levels & curricula (Grades 1–4, 5–11), aftercare 12:00–18:00, library (33,159 volumes & textbooks).',
+        keywords: 'academic process curricula programs working hours shifts aftercare gpd library textbooks schedule'
       }
     },
     {
       id: 'edu-forms',
       url: 'pages/education.html#forms',
       icon: 'bi-mortarboard',
-      sectionText: { uk: 'Доступні форми навчання', en: 'Available Forms of Education' },
+      sectionText: { uk: 'Доступні форми', en: 'Available Forms of Education' },
       uk: {
         title: 'Форми навчання: очна, змішана, дистанційна, сімейна',
         category: 'Освітній процес',
@@ -386,16 +403,16 @@
       icon: 'bi-file-earmark-text',
       sectionText: { uk: 'Критерії оцінювання', en: 'Assessment Criteria' },
       uk: {
-        title: 'Критерії оцінювання навчальних досягнень (12-бальна шкала)',
+        title: 'Критерії оцінювання навчальних досягнень (Наказ МОН №1093)',
         category: 'Освітній процес',
-        summary: 'Критерії оцінювання з математики, української та англійської мов, фізики, інформатики, біології, хімії, історії.',
-        keywords: 'критерії оцінювання бали 12-бальна шкала математика українська англійська фізика інформатика біологія хімія історія мон'
+        summary: 'Наказ МОН №1093 від 02.08.2024, 12-бальна шкала та предметні критерії оцінювання з 15 дисциплін.',
+        keywords: 'критерії оцінювання бали 12-бальна шкала наказ мон 1093 нуш математика українська англійська фізика інформатика біологія хімія історія'
       },
       en: {
-        title: 'Academic Assessment Criteria (12-Point Scale)',
+        title: 'Academic Assessment Criteria (MES Order No. 1093)',
         category: 'Academics',
-        summary: 'Subject grading guidelines for mathematics, Ukrainian, English, physics, IT, biology, chemistry and history.',
-        keywords: 'assessment criteria grading scale math ukrainian english physics it biology chemistry history'
+        summary: 'MES Order No. 1093 (02.08.2024), 12-point scale and subject grading guidelines across 15 disciplines.',
+        keywords: 'assessment criteria grading scale order 1093 nus math ukrainian english physics it biology chemistry history'
       }
     },
     {
@@ -419,18 +436,18 @@
       id: 'edu-cert',
       url: 'pages/education.html#certification',
       icon: 'bi-award',
-      sectionText: { uk: 'Атестація педагогів', en: 'Teacher Certification' },
+      sectionText: { uk: 'Атестація педагогічних працівників', en: 'Teacher Certification' },
       uk: {
-        title: 'Атестація педагогів та методична робота 2025–2026',
+        title: 'Атестація педагогічних працівників та підвищення кваліфікації',
         category: 'Освітній процес',
-        summary: 'Графіки засідань атестаційної комісії, підвищення кваліфікації вчителів, методичні об’єднання та STEM.',
-        keywords: 'атестація педагогів вчителі підвищення кваліфікації курси протоколи методичні обєднання stem'
+        summary: 'Графіки засідань атестаційної комісії, накази, протоколи атестації та курси підвищення кваліфікації вчителів.',
+        keywords: 'атестація педагогічних працівників педагогів вчителі підвищення кваліфікації курси протоколи накази'
       },
       en: {
-        title: 'Teacher Certification & Methodological Work 2025–2026',
+        title: 'Teacher Certification & Professional Development',
         category: 'Academics',
-        summary: 'Certification commission schedules, teacher professional development and STEM initiatives.',
-        keywords: 'teacher certification professional development courses methodological departments stem'
+        summary: 'Certification commission schedules, orders, protocols and teacher professional development courses.',
+        keywords: 'teacher certification professional development courses protocols orders'
       }
     },
     {
@@ -528,16 +545,16 @@
       icon: 'bi-heart-pulse',
       sectionText: { uk: 'Психологічна служба', en: 'Psychological Service' },
       uk: {
-        title: 'Психологічна служба та протидія булінгу',
+        title: 'Психологічна служба, протидія булінгу та кібербезпека',
         category: 'Учням',
-        summary: 'Консультації психолога (2 поверх, 08:30–16:00) та соцпедагога, порядок подання заяв щодо булінгу.',
-        keywords: 'психологічна служба психолог соцпедагог стоп булінг цькування безпечне середовище консультація'
+        summary: 'Психолог Ілик І. П., соцпедагог Нестеренко О. Ю., ЗДВР Корнієнко Ж. А., Положення про протидію насильству та кібербезпека.',
+        keywords: 'психологічна служба психолог ілик соцпедагог нестеренко корнієнко стоп булінг насильство кібербезпека ла страда консультація'
       },
       en: {
-        title: 'Psychological Service & Anti-Bullying Support',
+        title: 'Psychological Service, Anti-Bullying & Cybersecurity',
         category: 'For Students',
-        summary: 'School counselor & social worker consultations (2nd floor, 08:30–16:00) and bullying reporting procedure.',
-        keywords: 'psychological service counselor psychologist stop bullying safe space consultation'
+        summary: 'Psychologist Ivanna Ilyk, social worker Oksana Nesterenko, violence prevention policy, and online safety guides.',
+        keywords: 'psychological service counselor ilyk nesterenko korniienko stop bullying cybersecurity safe space consultation'
       }
     },
     {
@@ -548,14 +565,14 @@
       uk: {
         title: 'Батькам / Вступ 2027 — Профільна школа',
         category: 'Вступ та батькам',
-        summary: 'Набір до 10-х профільних класів, порядок переведення, документи та безпекові умови ліцею.',
-        keywords: 'вступ 2027 батькам батьківська спільнота приймальна кампанія набір 10 клас переведення'
+        summary: 'Набір до 10-х профільних класів, порядок переведення, рішення ПМР щодо 1-х класів та безпекові умови ліцею.',
+        keywords: 'вступ 2027 батькам батьківська спільнота приймальна кампанія набір 10 клас 1 клас переведення'
       },
       en: {
         title: 'Parents & Profile Admissions 2027',
         category: 'Admissions',
         summary: 'Enrollment details for 10th profile grades, transfer rules, documents and campus safety conditions.',
-        keywords: 'admissions 2027 parents community enrollment campaign 10th grade transfer'
+        keywords: 'admissions 2027 parents community enrollment campaign 10th grade 1st grade transfer'
       }
     },
     {
@@ -580,34 +597,34 @@
       url: 'pages/admissions.html#documents',
       icon: 'fi-rr-folder-open',
       uk: {
-        title: 'Порядок зарахування та перелік документів',
+        title: 'Порядок зарахування, документи та 1-ші класи',
         category: 'Вступ та батькам',
-        summary: 'Документи для вступу до 10-го класу, умови переведення, територія обслуговування та правила доступу.',
-        keywords: 'документи зарахування заява 086/о свідоцтво переведення територія обслуговування правила доступу канцелярія'
+        summary: 'Документи для вступу до 10-го класу, переведення, рішення 79-ї сесії ПМР щодо призупинення набору до 1-х класів та територія обслуговування.',
+        keywords: 'документи зарахування заява 086/о свідоцтво переведення 1 клас рішення сесії територія обслуговування правила доступу канцелярія'
       },
       en: {
-        title: 'Enrollment Procedure & Required Documents',
+        title: 'Enrollment Procedure, Documents & 1st Grade Notice',
         category: 'Admissions',
-        summary: 'Documents for 10th-grade admission, student transfers, service territory, and campus access rules.',
-        keywords: 'documents enrollment application medical certificate transfer service territory access rules'
+        summary: 'Documents for 10th-grade admission, student transfers, City Council resolution on 1st-grade intake, and service territory.',
+        keywords: 'documents enrollment application medical certificate transfer 1st grade service territory access rules'
       }
     },
     {
       id: 'admissions-safety',
       url: 'pages/admissions.html#safety',
       icon: 'bi-shield-check',
-      sectionText: { uk: 'Безпека: Укриття', en: 'Safety: Shelters' },
+      sectionText: { uk: 'Безпека: укриття', en: 'Safety: Shelters' },
       uk: {
-        title: 'Безпека в ліцеї: сертифіковане укриття та живлення',
+        title: 'Безпека, укриття, їдальня та медичний кабінет',
         category: 'Вступ та батькам',
-        summary: 'Облаштоване укриття з вентиляцією, двома виходами, запасом води та портативними зарядними станціями.',
-        keywords: 'безпека укриття сховище тривога аварійне живлення світло зарядні станції'
+        summary: 'Сертифіковане укриття (вхід з вул. УПА), резервне живлення, офіцер СОБ, гаряче харчування (їдальня на 170 місць) та медкабінет.',
+        keywords: 'безпека укриття сховище вул упа тривога аварійне живлення зарядні станції їдальня харчування медичний кабінет офіцер соб'
       },
       en: {
-        title: 'Safety: Certified Shelter & Backup Power',
+        title: 'Safety, Shelter, Cafeteria & Medical Office',
         category: 'Admissions',
-        summary: 'Ventilated civil defense shelter with two exits, water supply and portable backup power stations.',
-        keywords: 'safety shelter bunker air raid backup power stations lighting'
+        summary: 'Certified shelter (UPA St. access), backup power, school safety officer, 170-seat cafeteria, and medical office.',
+        keywords: 'safety shelter air raid backup power cafeteria meals medical office security officer'
       }
     },
     {
@@ -618,14 +635,14 @@
       uk: {
         title: 'Публічна інформація — Прозорість та відкритість',
         category: 'Публічна інформація',
-        summary: 'Документи за ст. 30 ЗУ «Про освіту»: освітні програми, підручники, кадри та вакансії, матеріально-технічна база.',
-        keywords: 'публічна інформація прозорість стаття 30 закон про освіту кадри вакансії підручники освітні програми матеріальна база'
+        summary: 'Документи за ст. 30 ЗУ «Про освіту»: ліцензований обсяг (1296), мережа (1711 учнів), кадровий склад (Додаток 44), вакансії, правила поведінки.',
+        keywords: 'публічна інформація прозорість стаття 30 закон про освіту кадри вакансії 1296 1711 додаток 44 правила поведінки підручники освітні програми матеріальна база'
       },
       en: {
         title: 'Public Information & Transparency (Art. 30)',
         category: 'Public Info',
-        summary: 'Statutory disclosures: educational programs, textbooks, staffing & vacancies, and facilities overview.',
-        keywords: 'public information transparency article 30 law education staffing vacancies textbooks programs facilities'
+        summary: 'Statutory disclosures: licensed capacity (1296), enrollment (1711), staffing (Annex 44), vacancies, and student conduct rules.',
+        keywords: 'public information transparency article 30 law education staffing vacancies 1296 1711 conduct rules textbooks programs facilities'
       }
     },
     {
@@ -654,13 +671,13 @@
       uk: {
         title: 'Фінансова звітність, кошторис та моніторинг якості освіти',
         category: 'Публічна інформація',
-        summary: 'Кошторис, надходження і використання бюджетних коштів, річний звіт директора та результати моніторингу якості.',
+        summary: 'Кошторис, звіт фінансово-господарської діяльності, річний звіт директора та результати моніторингу якості.',
         keywords: 'фінансова звітність кошторис фінанси бюджет моніторинг якості освіти річний звіт директора'
       },
       en: {
         title: 'Financial Statements, Budget & Quality Monitoring',
         category: 'Public Info',
-        summary: 'School budget, revenue and expenditure reports, principal annual report and educational quality monitoring.',
+        summary: 'School budget, financial activity reports, principal annual report and educational quality monitoring.',
         keywords: 'financial statements budget finance monitoring quality annual report'
       }
     },
@@ -672,14 +689,14 @@
       uk: {
         title: 'Публічні закупівлі Prozorro 2026 — Реєстр обґрунтувань',
         category: 'Публічна інформація',
-        summary: 'Обґрунтування закупівель 2026 за постановою КМУ №710: ремонт вентиляції укриття, санвузлів, кабінетів 60–62, ноутбуки, меблі, зарядна станція.',
-        keywords: 'закупівлі державні публічні prozorro прозорро 710 постанова обґрунтування тендери ремонти меблі ua-2026'
+        summary: 'Обґрунтування закупівель 2026 за постановою КМУ №710: ремонт вентиляції укриття, санвузлів, кабінетів 60–62, ноутбуки, інвертори, меблі, зарядна станція.',
+        keywords: 'закупівлі державні публічні prozorro прозорро 710 постанова обґрунтування тендери ремонти меблі інвертори ноутбуки ua-2026'
       },
       en: {
         title: 'Public Procurement (Prozorro 2026) — Justification Registry',
         category: 'Public Info',
-        summary: '2026 procurement justifications pursuant to CMU Resolution No. 710: shelter ventilation, classrooms 60–62, laptops, furniture, power station.',
-        keywords: 'public procurement prozorro resolution 710 tenders repairs computers furniture ua-2026'
+        summary: '2026 procurement justifications pursuant to CMU Resolution No. 710: shelter ventilation, classrooms 60–62, laptops, inverters, furniture, power station.',
+        keywords: 'public procurement prozorro resolution 710 tenders repairs computers inverters furniture ua-2026'
       }
     },
     {
@@ -688,16 +705,16 @@
       icon: 'bi-shield-check',
       sectionText: { uk: 'Безпечне освітнє середовище', en: 'Safe Educational Environment' },
       uk: {
-        title: 'Інклюзія, доступність, стоп-булінг та мова навчання',
+        title: 'Інклюзія, безбар’єрність, стоп-булінг та мова навчання',
         category: 'Публічна інформація',
-        summary: 'Умови доступності (пандус для маломобільних груп), гаряча лінія 116 111 / 1545 та українська мова освітнього процесу.',
-        keywords: 'інклюзія доступність пандус маломобільні булінг гаряча лінія 116111 1545 мова українська'
+        summary: 'Картка безбар’єрності, пандус, підйомник Vimec V64, Положення про протидію насильству, гарячі лінії (102, 15-47, 116 111) та українська мова.',
+        keywords: 'інклюзія доступність безбарєрність пандус підйомник vimec маломобільні булінг гаряча лінія 102 1547 116111 1545 мова українська'
       },
       en: {
         title: 'Inclusion, Accessibility, Anti-Bullying & Language',
         category: 'Public Info',
-        summary: 'Wheelchair accessibility ramp, anti-bullying hotline 116 111 / 1545, and Ukrainian language of instruction.',
-        keywords: 'inclusion accessibility ramp wheelchair bullying hotline 116111 1545 ukrainian language'
+        summary: 'Accessibility card, ramp, Vimec V64 stairlift, violence prevention policy, hotlines (102, 15-47, 116 111), and Ukrainian language.',
+        keywords: 'inclusion accessibility ramp vimec stairlift wheelchair bullying hotline 102 1547 116111 1545 ukrainian language'
       }
     },
     {
@@ -726,14 +743,14 @@
       uk: {
         title: 'Графік прийому громадян та адміністрація',
         category: 'Контакти',
-        summary: 'Прийом директора (Веркалець Т. Я.), заступників (Старостенко Н. А.) та канцелярії щодо видачі довідок.',
-        keywords: 'графік прийому громадян директор веркалець старостенко заступники канцелярія секретар довідки години'
+        summary: 'Директор Веркалець Т. Я.; ЗДНВР Носуля Б. М., Артюшенко В. В., Сич О. В.; ЗДВР Корнієнко Ж. А.; ЗДГЧ Нестеренко О. М. (за попереднім записом).',
+        keywords: 'графік прийому громадян директор веркалець носуля артюшенко сич корнієнко нестеренко заступники канцелярія секретар довідки попередній запис'
       },
       en: {
         title: 'Citizen Reception Hours & Administration',
         category: 'Contacts',
-        summary: 'Office hours for Principal Tetiana Verkalets, Vice Principals, and Chancellery certificate issuance.',
-        keywords: 'reception office hours principal verkalets vice principal chancellery secretary certificates'
+        summary: 'Principal Tetiana Verkalets, Vice Principals Bohdan Nosulia, V. Artiushenko, O. Sych, Zhanna Korniienko, Olha Nesterenko (by prior appointment).',
+        keywords: 'reception office hours principal verkalets nosulia artiushenko sych korniienko nesterenko vice principal chancellery appointment'
       }
     },
     {
@@ -742,16 +759,16 @@
       icon: 'bi-chat-dots',
       sectionText: { uk: 'Як до нас дістатися', en: 'How to Reach Us' },
       uk: {
-        title: 'Як дістатися — Карта та громадський транспорт',
+        title: 'Як дістатися — Карта, вхід та громадський транспорт',
         category: 'Контакти',
-        summary: 'Тролейбуси №1, №4, №12 (зупинка «вул. Юліана Матвійчука» / «Парк Перемоги»), маршрутки та карта проїзду.',
-        keywords: 'як дістатися карта транспорт тролейбуси 1 4 12 маршрутки зупинка парк перемоги проїзд'
+        summary: 'Тролейбуси №1, №4, №12 (зуп. «вул. Юліана Матвійчука» / «Парк Перемоги»), центральний вхід з боку вул. Капітана Володимира Кісельова.',
+        keywords: 'як дістатися карта транспорт тролейбуси 1 4 12 маршрутки зупинка парк перемоги центральний вхід капітана володимира кісельова пандус'
       },
       en: {
-        title: 'How to Reach Us — Map & Transit Routes',
+        title: 'How to Reach Us — Map, Entrance & Transit Routes',
         category: 'Contacts',
-        summary: 'Trolleybuses No. 1, 4, 12 (Yuliana Matviychuka St. / Peremohy Park stops), minibuses and interactive map.',
-        keywords: 'how to reach map directions public transit trolleybus bus stops peremohy park'
+        summary: 'Trolleybuses No. 1, 4, 12 (Yuliana Matviychuka St. / Peremohy Park), main entrance on Kapitana Volodymyra Kiselova St.',
+        keywords: 'how to reach map directions public transit trolleybus bus stops peremohy park main entrance kiselova ramp'
       }
     }
   ];

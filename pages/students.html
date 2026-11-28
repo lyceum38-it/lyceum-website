@@ -19,7 +19,9 @@
         .topbar-search input, .topbar-lang, .topbar-lang a, .portal-action-pill { clip-path: none !important; border-radius: 999px !important; }
         .portal-subpage-header { background: transparent; border: none; border-bottom: 1px solid var(--border-light); box-shadow: none; clip-path: none; border-radius: 0; padding: 8px 0 22px; }
         .portal-section-card { clip-path: none; border-radius: 12px; }
-        .portal-action-pill:focus-visible, .sub-card__link:focus-visible { outline: 2px solid var(--primary-blue); outline-offset: 2px; }
+        .doc-download-card { clip-path: none; border-radius: 10px; background: #ffffff; }
+        .doc-icon-box { clip-path: none; border-radius: 8px; }
+        .portal-action-pill:focus-visible, .sub-card__link:focus-visible, .doc-download-card:focus-visible { outline: 2px solid var(--primary-blue); outline-offset: 2px; }
         .sub-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
         .sub-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
         .sub-card { background: transparent; padding: 16px 0 0; border: none; border-top: 2px solid var(--border-light); clip-path: none; border-radius: 0; display: flex; flex-direction: column; height: 100%; }
@@ -214,7 +216,7 @@
                             <i class="fi fi-rr-trophy sub-card__icon" aria-hidden="true"></i>
                             <h3>Спортивні секції</h3>
                         </div>
-                        <p>Волейбол, баскетбол, настільний теніс та шахи на базі двох спортивних залів ліцею.</p>
+                        <p>Волейбол, баскетбол, настільний теніс та шахи на базі фізкультурно-спортивної зали ліцею.</p>
                     </div>
 
                     <div class="sub-card sub-card--white">
@@ -274,10 +276,16 @@
                             <h3>Протидія булінгу та насиллю</h3>
                         </div>
                         <p>
-                            Якщо ви стали свідком або жертвою цькування, повідомте класного керівника, шкільного психолога або дирекцію закладу конфіденційно.
+                            Якщо ви стали свідком або жертвою цькування, повідомте класного керівника, шкільного психолога або дирекцію закладу конфіденційно. Відповідальна особа за запобігання та протидію булінгу — заступник директора з виховної роботи <strong>Корнієнко Жанна Анатоліївна</strong>.
                         </p>
-                        <a href="https://drive.google.com/file/d/1dUvLsJ2iGzJBSviovL85N3-NRNq1CzQk/view?usp=sharing" target="_blank" rel="noopener" class="sub-card__link">
-                            Порядок подання та розгляду заяв про булінг
+                        <span class="sub-card__meta">
+                            Гарячі лінії: Поліція 102 · Урядова 15-47 · «Ла Страда» 116 111 / 116 123 (0 800 500 335) · БПД 0 800 213 103 · ПМЦСС 050 441 9919, 050 441 9912 · Служба у справах дітей (0532) 56-96-77 · Центр допомоги врятованим +38 (097) 944 96 01
+                        </span>
+                        <a href="../docs/polozhennia-protydiia-nasylstvu-2025.pdf" target="_blank" rel="noopener" class="sub-card__link">
+                            Положення про запобігання та протидію насильству в Ліцеї №38 (PDF)
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/15zcMAQHsyM_YH8w0mOoOamFZIlHfB2UL?usp=sharing" target="_blank" rel="noopener" class="sub-card__link">
+                            Зразки заяв про булінг та інформаційні буклети (Google Drive)
                         </a>
                     </div>
 
@@ -287,12 +295,48 @@
                             <h3>Консультації психолога та соцпедагога</h3>
                         </div>
                         <p>
-                            Індивідуальні бесіди щодо адаптації до школи, подолання тривожності, профорієнтації випускників та взаєморозуміння з однолітками.
+                            Індивідуальні бесіди щодо адаптації до школи, подолання тривожності, профорієнтації та взаєморозуміння з однолітками. Практичний психолог — <strong>Ілик Іванна Петрівна</strong>; соціальний педагог — <strong>Нестеренко Оксана Юріївна</strong>.
+                        </p>
+                        <p style="margin-top: 8px;">
+                            Техніки саморегуляції при стресі й тривозі: заземлення <strong>«5-4-3-2-1»</strong> (5 речей, які бачиш · 4 на дотик · 3 звуки · 2 запахи · 1 смак) та дихальна вправа <strong>«Обійми метелика»</strong>.
                         </p>
                         <span class="sub-card__meta">
                             Кабінет психолога: 2 поверх (щодня 08:30 – 16:00)
                         </span>
+                        <a href="https://www.youtube.com/watch?v=UJ0FvBHsDLg" target="_blank" rel="noopener" class="sub-card__link">
+                            Відеопрактика саморегуляції «Mindfulness. Обійми метелика» (YouTube)
+                        </a>
                     </div>
+                </div>
+                <div class="docs-grid" style="margin-top: 22px;">
+                    <a href="https://drive.google.com/drive/folders/1pbI7yRy7rsIfRgPylNiUiCdBG6CIqtVZ?usp=sharing" target="_blank" rel="noopener" class="doc-download-card">
+                        <div class="doc-icon-box"><i class="fi fi-rr-shield-keyhole" aria-hidden="true"></i></div>
+                        <div>
+                            <div class="doc-info-title">Як захистити себе в мережі Інтернет</div>
+                            <div class="doc-info-meta">Папка матеріалів із кібербезпеки та протидії кібербулінгу (Google Drive)</div>
+                        </div>
+                    </a>
+                    <a href="https://la-strada.org.ua/download/psyhosotsialna-pidtrymka-uchasnykiv-osvitnogo-protsesu" target="_blank" rel="noopener" class="doc-download-card">
+                        <div class="doc-icon-box"><i class="fi fi-rr-book-alt" aria-hidden="true"></i></div>
+                        <div>
+                            <div class="doc-info-title">Психосоціальна підтримка учасників освітнього процесу</div>
+                            <div class="doc-info-meta">Методичний посібник ГО «Ла Страда – Україна»</div>
+                        </div>
+                    </a>
+                    <a href="https://la-strada.org.ua/download/vyrishennya-konfliktiv-myrnym-shlyahom-bazovi-navychky-mediatsiyi-odnolitkiv" target="_blank" rel="noopener" class="doc-download-card">
+                        <div class="doc-icon-box"><i class="fi fi-rr-users-alt" aria-hidden="true"></i></div>
+                        <div>
+                            <div class="doc-info-title">Вирішення конфліктів мирним шляхом та медіація</div>
+                            <div class="doc-info-meta">Посібник із базових навичок медіації однолітків («Ла Страда – Україна»)</div>
+                        </div>
+                    </a>
+                    <a href="https://la-strada.org.ua/download/yak-dopomogty-sobi-spravytysya-z-naslidkamy-stresu" target="_blank" rel="noopener" class="doc-download-card">
+                        <div class="doc-icon-box"><i class="fi fi-rr-comment-heart" aria-hidden="true"></i></div>
+                        <div>
+                            <div class="doc-info-title">Як допомогти собі справитися з наслідками стресу</div>
+                            <div class="doc-info-meta">Практичний порадник із психологічної самодопомоги («Ла Страда – Україна»)</div>
+                        </div>
+                    </a>
                 </div>
             </section>
 

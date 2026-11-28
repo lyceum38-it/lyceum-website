@@ -404,7 +404,8 @@ html.a11y .links-strip__item{background:#ffffff;border:2px solid #030b18}
   .side{transform:translateX(calc(-100% - 24px));transition:transform .4s var(--ease);z-index:90}
   .side.is-open{transform:none}
   .main{margin-left:0}
-  .top{justify-content:space-between;padding:14px 20px;gap:12px}
+  .top{position:sticky;top:0;z-index:900;justify-content:space-between;padding:14px 20px;gap:12px;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 1px 0 rgba(15,30,60,.08),0 4px 14px rgba(15,30,60,.06)}
+  section[id]{scroll-margin-top:80px}
   .top__menu{display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:10px;clip-path:none;background:rgba(255,255,255,.9);font-size:24px;color:var(--navy)}
   .top__brand{display:flex;align-items:center;gap:8px;text-decoration:none;font:800 17px var(--f-head);color:var(--navy);margin-right:auto}
   .top__search{width:180px}
@@ -743,3 +744,11 @@ html[data-season="autumn"] .leaf--foot{filter:sepia(.58) hue-rotate(-24deg) satu
   html[data-season="spring"] .spring-blossom--mid{width:210px}
   html[data-season="spring"] .spring-blossom--foot{width:240px;bottom:-40px}
 }
+
+/* ---------- Scroll to top button ---------- */
+.scroll-top-btn{position:fixed;right:16px;bottom:20px;z-index:850;width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;background:var(--primary-blue,#155ec0);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 6px 18px rgba(15,30,60,.22);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s ease,transform .25s ease,background-color .2s ease}
+.scroll-top-btn.is-visible{opacity:1;transform:translateY(0);pointer-events:auto}
+.scroll-top-btn:hover{background:#0f4a9c}
+.scroll-top-btn:focus-visible{outline:3px solid var(--navy,#0f1e3c);outline-offset:3px}
+html.a11y .scroll-top-btn{background:#030b18;color:#fff;border:2px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.45)}
+@media (prefers-reduced-motion:reduce){.scroll-top-btn{transition:none}}
