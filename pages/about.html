@@ -474,7 +474,10 @@
             inset: auto 16px 3px;
             border-block-end: 2px solid var(--primary-blue);
         }
-        .mo-wheel-lead { color: #334155; font-size: 0.92rem; line-height: 1.65; margin: 0 0 12px; max-width: 740px; }
+        .mo-wheel-lead { color: #334155; font-size: 0.92rem; line-height: 1.65; margin: 0 0 12px; width: 100%; max-width: none; text-align: justify; }
+        .mo-wheel-lead p { margin: 0 0 8px; }
+        .mo-wheel-lead p:last-child { margin-bottom: 0; }
+        @media (max-width: 640px) { .mo-wheel-lead { text-align: left; } }
 
         /* View 1: Arc Stage */
         .mo-arc-stage {
@@ -765,9 +768,6 @@
                 <span aria-current="page" data-i18n="nav_about">Про ліцей</span>
             </nav>
             <h1 class="subpage-title" data-i18n="about_title">Про Ліцей №38</h1>
-            <p class="subpage-desc" data-i18n="about_desc">
-                Комунальний заклад «Полтавський ліцей №38 імені Івана Павловського Полтавської міської ради» — простір успішних дітей, відкритих педагогів та щасливих родин.
-            </p>
 
             <div class="stats-badge-strip">
                 <div class="stat-badge">
@@ -805,9 +805,10 @@
                     </div>
                 </div>
 
-                <p class="mo-wheel-lead" data-i18n="about_staff_lead">
-                    У нашому ліцеї працюють 97 педагогічних працівників (зокрема 4 сумісники): кваліфікаційну категорію «спеціаліст вищої категорії» мають 51 учитель, «спеціаліст першої категорії» — 21, «спеціаліст другої категорії» — 18, «спеціаліст» — 6; педагогічне звання «вчитель-методист» — 21, «старший вчитель» — 9. Навчальний процес координується 9 фаховими кафедрами:
-                </p>
+                <div class="mo-wheel-lead" data-i18n-html="about_mo_lead">
+                    <p>У нашому ліцеї працюють <strong>97</strong> педагогічних працівників (зокрема 4 сумісники): кваліфікаційну категорію «спеціаліст вищої категорії» мають <strong>51</strong> учитель, «спеціаліст першої категорії» — <strong>21</strong>, «спеціаліст другої категорії» — <strong>18</strong>, «спеціаліст» — <strong>6</strong>; педагогічне звання «вчитель-методист» — <strong>21</strong>, «старший вчитель» — <strong>9</strong>.</p>
+                    <p>Навчальний процес координується <strong>9</strong> фаховими кафедрами:</p>
+                </div>
 
                 <!-- Panel 1: All 9 Departments Grid (Simultaneous View) -->
                 <div id="moGridPanel" role="tabpanel" aria-labelledby="moTabGrid" hidden>
